@@ -7,13 +7,13 @@ import { createPortal } from 'react-dom';
 
     <Note text={<>the extra info, can include <em>markup</em></>}>the word</Note>
 
-  Mouse: opens after a short pause on hover and stays open while the pointer is on the word or
+  Mouse: opens right away on hover and stays open while the pointer is on the word or
   the box. Touch: a tap opens it, a tap anywhere else closes it. Keyboard: focus opens it,
   Escape or moving focus away closes it. The box is placed under the word, or above it when
   there is no room below, and kept inside the window.
 */
-const OPEN_MS = 120;
-const CLOSE_MS = 180;
+const OPEN_MS = 0;
+const CLOSE_MS = 90; // just long enough to cross the gap into the box
 const GAP = 8;
 const EDGE = 12;
 
@@ -34,15 +34,19 @@ function useHoverPopup() {
     const t = trigger.current?.getBoundingClientRect();
     const b = box.current;
     if (!t || !b) return;
-    const w = b.offsetWidth;
-    const h = b.offsetHeight;
     const vw = document.documentElement.clientWidth;
     const vh = window.innerHeight;
-    let left = t.left + t.width / 2 - w / 2;
-    left = Math.max(EDGE, Math.min(left, vw - w - EDGE));
-    const below = t.bottom + GAP;
-    const above = t.top - GAP - h;
-    const top = below + h <= vh - EDGE || above < EDGE ? below : above;
+    // Under the word if it fits, else above, else whichever side has more room. Never over the word:
+    // when neither side fits, --note-room tells a photo how tall the box may be (index.css).
+    const roomBelow = vh - EDGE - (t.bottom + GAP);
+    const roomAbove = t.top - GAP - EDGE;
+    b.style.removeProperty('--note-room');
+    const under = b.offsetHeight <= roomBelow || (b.offsetHeight > roomAbove && roomBelow >= roomAbove);
+    const room = under ? roomBelow : roomAbove;
+    if (b.offsetHeight > room) b.style.setProperty('--note-room', `${Math.floor(room)}px`);
+    const w = b.offsetWidth;
+    const left = Math.max(EDGE, Math.min(t.left + t.width / 2 - w / 2, vw - w - EDGE));
+    const top = under ? t.bottom + GAP : t.top - GAP - b.offsetHeight;
     setPos({ left, top });
   }, []);
 
@@ -98,6 +102,7 @@ function Box({ id, boxProps, children, container }) {
 export function Note({ text, children }) {
   const id = useId();
   const { open, setOpen, triggerProps, boxProps, container } = useHoverPopup();
+  const wasOpen = useRef(false); // a tap focuses (which opens) before it clicks, so toggle from before the tap
   return (
     <>
       {/* A span, not a <button>: buttons can't wrap across lines, and a note can be a phrase. */}
@@ -107,7 +112,8 @@ export function Note({ text, children }) {
         className="hover-note"
         aria-describedby={open ? id : undefined}
         aria-expanded={open}
-        onClick={(e) => { if (e.nativeEvent.pointerType !== 'mouse') setOpen((v) => !v); }}
+        onPointerDown={() => { wasOpen.current = open; }}
+        onClick={(e) => { if (e.nativeEvent.pointerType !== 'mouse') setOpen(!wasOpen.current); }}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen((v) => !v); } }}
         {...triggerProps}
       >

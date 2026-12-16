@@ -3,6 +3,7 @@
 
     shortDate(raw)  lists and the nav: "Oct 7" (the year is added only when it isn't this year)
     longDate(raw)   the head of a page: "April 21, 2026", never a clock time
+    stamp(raw)      the top of /now only: "10:26pm, Dec 15th, 2026"
     years(period)   work rows: "2026 – now", "2025 – 26", "2025"
     span(period)    "Sep 2026 - Present" -> "Sep 2026 – Present" (a proper en dash)
 
@@ -34,6 +35,14 @@ export function shortDate(raw, now = new Date()) {
 export function longDate(raw) {
   const d = parts(raw);
   return d ? `${MONTHS[d.month]} ${d.day}, ${d.year}` : String(raw || '');
+}
+
+export function stamp(raw) {
+  const d = parts(raw);
+  if (!d) return String(raw || '');
+  const time = /\d{1,2}:\d{2}\s*[ap]m/i.exec(raw)?.[0];
+  const th = (d.day % 100 > 10 && d.day % 100 < 14) ? 'th' : { 1: 'st', 2: 'nd', 3: 'rd' }[d.day % 10] || 'th';
+  return `${time ? `${time}, ` : ''}${MONTHS[d.month].slice(0, 3)} ${d.day}${th}, ${d.year}`;
 }
 
 // Machine-readable, for <time dateTime>.

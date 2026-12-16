@@ -93,8 +93,8 @@ export default function Experience() {
   return (
     <>
       <h1 className="page-title">Involvements</h1>
-      <p className="page-lede">
-        My <a href={linkedinUrl} {...ext}>LinkedIn</a> with a little zhuzh
+      <p className="page-lede lede-plain">
+        My <a href={linkedinUrl} {...ext}>LinkedIn</a>, but with a little zhuzh
       </p>
       <ul className="plain work">
         {experiences.filter((e) => e.highlight).map((e) => <Role key={e.id} e={e} />)}

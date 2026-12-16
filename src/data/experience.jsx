@@ -1,8 +1,22 @@
 import React from 'react';
 import { links } from './profile';
-import PhotoLink from '../components/PhotoLink.jsx';
+import { Note } from '../components/HoverNote.jsx';
+import Tele from '../components/Tele.jsx';
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
+
+// The two Nvidia charts in the JC's PCs entry (Jason's screenshots).
+const NVDA_SOLD = '/involvements/nvda-sold-nov-2021.jpg';
+const NVDA_SINCE = '/involvements/nvda-since.jpg';
+const nvdaSold = <img className="note-chart note-chart-big" src={NVDA_SOLD} width="1408" height="977" style={{ '--ratio': 1.441 }} alt="Nvidia's share price, 2018 to 2022, up 677% to its November 2021 peak" />;
+const nvdaSince = <img className="note-chart note-chart-big" src={NVDA_SINCE} width="1408" height="849" style={{ '--ratio': 1.658 }} alt="Nvidia's share price through 2026: the November 2021 peak of about $33 looks tiny next to the later climb past $225" />;
+const party = <Note text={nvdaSold}>🎉</Note>;
+const pcBoxes = (
+  <>
+    <img className="note-photo" src="/involvements/pc-boxes.jpg" width="750" height="1000" alt="Jason on the basement floor, leaning back against a couch piled with PC part boxes" />
+    The end of an era, Aug 2023
+  </>
+);
 
 export const linkedinUrl = links.linkedin;
 
@@ -63,9 +77,10 @@ export const experiences = [
       <>
         <span className="work-part"><strong>Fellow</strong>, Fall &rsquo;25. Received mentorship, community, and funding crucial for establishing VAISI.</span>
         <span className="work-part"><strong>Mentor</strong>, Fall &rsquo;26. Mentoring university group founders at BYU, Dartmouth, and UNC.</span>
+        <span className="work-part"><strong>Mentor</strong>, Spring &rsquo;26. Mentoring university group founders at Cornell and GMU.</span>
       </>
     ),
-    short: "Fellow in Fall '25 (mentorship and funding for VAISI); mentor in Fall '26 for founders at BYU, Dartmouth, and UNC.",
+    short: "Fellow in Fall '25 (mentorship and funding for VAISI); mentor in Fall '26 for founders at BYU, Dartmouth, and UNC, and in Spring '26 at Cornell and GMU.",
     link: 'https://pathfinder.kairos-project.org/',
     orgUrl: 'https://kairos-project.org/',
     kind: 'work',
@@ -127,8 +142,24 @@ export const experiences = [
     role: 'Founder + Operator',
     company: "JC's PCs",
     period: 'Aug 2019 - Aug 2022',
-    description: 'Launched custom PC business ($6k revenue). Mentored peers in PC building and hardware troubleshooting.',
-    short: 'Launched custom PC business ($6k revenue); mentored peers.',
+    description: (
+      <>
+        <span className="work-part">Flipping gaming PCs in my <Note text={pcBoxes}>basement</Note>.</span>
+        <span className="work-part work-para">I made ~6k, got to upgrade my rig for &ldquo;free&rdquo; a bunch of times, and had my fair share of sketchy fb marketplace buying and selling experiences <Tele word=":)">:) Such a great high school hobby. Would highly recommend!</Tele></span>
+        <span className="work-part work-para">
+        Funnily enough, I first started investing for fun at the time, and my knowledge of companies was quite limited to PC part makers. I invested in Nvidia{' '}
+        {/* One step per click: the underlined words open the next ones. */}
+        <Tele word="in 2020" preload={[NVDA_SOLD, NVDA_SINCE]}>
+          in 2020, then sold it in November{' '}
+          <Tele word="2021" after={<> {party}</>}>
+            2021 {party} I thought I was{' '}
+            <Tele word="him">him, then <Note text={nvdaSince}>📈</Note></Tele>
+          </Tele>
+        </Tele>.
+        </span>
+      </>
+    ),
+    short: 'Flipping gaming PCs in my basement.',
     kind: 'work',
     current: false,
     highlight: false,
@@ -145,15 +176,20 @@ export const experiences = [
         {' · '}
         <a href="https://doi.org/10.1145/3675094.3678495" {...ext}>Extraneous research</a>
         <br />
-        VAISI, Dsig, Trigon, chess club, and founding member of the Boomsticks (
-        <PhotoLink
-          images={['/now/Boomsticks_AFC.jpg', '/now/boomsticks_beach_outside_grad.JPG']}
-          alt="The Boomsticks"
-          alts={['The Boomsticks on the banner at the AFC', 'The Boomsticks on the beach court at graduation']}
+        VAISI, Dsig, Trigon, chess club, and founding member of the{' '}
+        <Note
+          text={(
+            <>
+              <img className="note-photo" src="/now/Boomsticks_AFC_small.jpg" width="750" height="1000" alt="The Boomsticks on the banner at the AFC" />
+              Find us in the AFC!
+              <br />
+              (3x IM Co-ed Volleyball Champs)
+            </>
+          )}
         >
-          3x IM Co-ed Volleyball Champs
-        </PhotoLink>
-        ).
+          Boomsticks
+        </Note>
+        .
       </>
     ),
     short: 'Capstone + Thesis, research; VAISI, Dsig, Trigon, chess club, and the Boomsticks.',
@@ -168,8 +204,8 @@ export const experiences = [
     company: 'Ramapo High School',
     orgUrl: 'https://ramapo.rih.org/',
     period: 'Sep 2018 - Jun 2022',
-    description: 'GPA: 3.8/4.0. Chess Club President, Varsity Tennis Co-Captain.',
-    short: 'GPA 3.8/4.0; Chess Club President, Varsity Tennis Co-Captain.',
+    description: 'Chess Club President, Varsity Tennis Co-Captain.',
+    short: 'Chess Club President, Varsity Tennis Co-Captain.',
     kind: 'education',
     current: false,
     highlight: false,

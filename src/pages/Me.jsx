@@ -1,6 +1,8 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { Note } from '../components/HoverNote.jsx';
 import Jasoning from '../components/Jasoning.jsx';
+import Tele from '../components/Tele.jsx';
 import useTitle from '../lib/useTitle.js';
 
 /* About me (/about, alias /me). Jason's own words (Nov 2026): a hello ("my corner of the internet"), the AI safety bit, and a
@@ -8,24 +10,41 @@ import useTitle from '../lib/useTitle.js';
    onto the sacking photo. No visible page title; the h1 is for screen readers only. */
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 const A = ({ href, children }) => <a href={href} {...ext}>{children}</a>;
+const TIMELINES_CHART = '/about/aifp-timelines-to-ted-ai.jpg';
+// TED-AI's note; "AIFP's timelines" inside it has a note of its own, the chart.
+const chart = (
+  <img
+    className="note-chart" src={TIMELINES_CHART} width="1000" height="525"
+    alt="Chart: the AI Futures Project forecasters' dates for Top-Expert-Dominating AI, April 2025 to November 2026. They drift later, then converge on September 2027 to September 2028."
+  />
+);
+const TED_AI = (
+  <>
+    Top-Expert-Dominating AI. AI that is at or above the level of the best human expert at almost all
+    cognitive tasks. <Note text={chart}>AIFP&rsquo;s timelines</Note>
+  </>
+);
 const GAMES = ['krillion.io', 'maptap.gg', 'eraly.io', 'dailyorbs.com'];
 
 export default function Me() {
   useTitle('About me');
   const jas = useRef(null);
+  useEffect(() => { new Image().src = TIMELINES_CHART; }, []); // so the chart is there as soon as it's hovered
   return (
     <>
       <h1 className="visually-hidden">About me</h1>
       <div className="about">
         <div className="about-text">
-          <p className="about-hello"><span>Hi, welcome to my corner of the internet!</span><br /><span>Here&rsquo;s a little about me:</span></p>
-          <p>
-            I&rsquo;m a recent grad trying to do my part in making AI go well. Currently, I&rsquo;m working on{' '}
+          <p className="about-hello"><span>Welcome to my corner of the internet!</span></p>
+          <p className="about-bio">
+            I graduated from UVA in May and now live in Boston, working as an{' '}
             <A href="https://80000hours.org/ai/">AI safety</A>{' '}
-            <A href="https://80000hours.org/career-reviews/ai-safety-fieldbuilding/">field-building</A> in Boston.
-            I was quite bullish on <A href="https://kairos-project.org/">strengthening</A> and{' '}
-            <A href="https://aisafetyseeding.org/">growing</A> the early-career talent ecosystem.{' '}
-            <Link to="/now">Now</Link> I&rsquo;m a bit less sure.
+            <A href="https://80000hours.org/career-reviews/ai-safety-fieldbuilding/">field-builder</A>. I found AI safety rather{' '}
+            <Note text="half listening to a podcast while cementing a stone wall on a homestead in rural Spain">fortuitously</Note>{' '}
+            in July 2025 and soon thereafter got heavily <Link to="/involvements">involved</Link>, mostly in
+            the early-career talent ecosystem. <Link to="/now">Now</Link> I&rsquo;m reorienting to shorter{' '}
+            <Tele word="timelines">timelines until <Note text={TED_AI}>TED-AI</Note>, the implications of which I expect will
+            massively change society</Tele>.
           </p>
           <p>Here are some non-AI safety things I enjoy in no particular order:</p>
           <ul className="enjoy">
@@ -50,6 +69,7 @@ export default function Me() {
             <li>slop bowls</li>
             <li>obtaining books wayyy faster than I read them</li>
             <li>single speed bikes</li>
+            <li>climbing</li>
           </ul>
         </div>
         <Jasoning ref={jas} />

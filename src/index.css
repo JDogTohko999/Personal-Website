@@ -429,6 +429,7 @@ html[data-page='inner'] body { background: var(--sky); }
   color: var(--muted);
   font-style: italic;
 }
+.lede-plain { font-style: normal; }
 .section-title {
   margin: 3rem 0 1rem;
   font-size: 1.1875rem;
@@ -516,11 +517,17 @@ html[data-page='inner'] body { background: var(--sky); }
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 /* Jason-ing (the reel, ported from trail): photo, then "Jason-ing", the reel, and ← spin →. */
-.jasoning { margin: 0.35rem 0 0; flex: none; width: 11rem; } /* level with the opening line (the page has no visible title now) */
+.jasoning { margin: 0.35rem 0 0; flex: none; width: 13rem; } /* level with the opening line (the page has no visible title now) */
 .about-text { flex: 1; min-width: 0; }
 .about-text p { margin: 0 0 1rem; }
-.about-hello { font-size: min(1.25em, 5vw); } /* two lines, each kept whole; shrinks on phones so line one fits */
-.about-hello span { white-space: nowrap; }
+.about-text .about-bio { margin-bottom: 2.8rem; } /* the usual gap plus one blank line */
+.about-hello { container-type: inline-size; } /* the welcome scales with its line */
+.about-hello span { display: block; white-space: nowrap; font-size: 1.25em; font-size: 6.35cqi; line-height: 1.3; } /* one size under filling the line (6.85 fills it exactly) */
+.tele { display: inline; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.tele:hover { color: var(--link-hover); }
+.tele-more { outline: none; animation: tele-in 0.7s ease; }
+@keyframes tele-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tele-more { animation: none; } }
 .enjoy { margin: 0; padding-left: 1.2rem; list-style: disc; }
 .enjoy > li { margin: 0 0 0.35rem; padding-left: 0.2rem; }
 .enjoy > li::marker { color: var(--muted); }
@@ -530,7 +537,7 @@ html[data-page='inner'] body { background: var(--sky); }
 .enjoy-more summary { list-style: none; }
 .enjoy-more summary::-webkit-details-marker { display: none; }
 .enjoy-more summary::after { content: ' +'; color: var(--muted); text-decoration: none; display: inline-block; margin-left: 0.3em; }
-.enjoy-more[open] summary::after { content: ' 3'; }
+.enjoy-more[open] summary::after { content: ' –'; }
 .enjoy-more ul { margin: 0.3rem 0 0.2rem; padding-left: 1.2rem; list-style: circle; }
 .enjoy-more ul li { margin: 0 0 0.2rem; }
 .enjoy-spin { padding: 0; font-size: inherit; }
@@ -539,7 +546,7 @@ html[data-page='inner'] body { background: var(--sky); }
   width: 100%;
   aspect-ratio: 1;
   padding: 0;
-  border: 0;
+  border: 1px solid var(--muted);
   background: var(--surface);
   cursor: pointer;
   overflow: hidden;
@@ -553,7 +560,7 @@ html[data-page='inner'] body { background: var(--sky); }
 .jasoning-reel {
   display: block;
   position: relative;
-  height: 1.9rem;
+  height: 2rem;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
@@ -572,7 +579,7 @@ html[data-page='inner'] body { background: var(--sky); }
 /* Phones: the photo goes under the bio, a little wider. */
 @media (max-width: 40rem) {
   .about { flex-direction: column; }
-  .jasoning { width: min(15rem, 100%); align-self: center; margin-top: -0.25rem; }
+  .jasoning { width: min(17rem, 100%); align-self: center; margin-top: -0.25rem; }
 }
 
 .posts > li { margin: 0 0 1.1rem; }
@@ -694,6 +701,12 @@ html[data-page='inner'] body { background: var(--sky); }
 /* ---------- now ---------- */
 
 details#now-bonus summary { cursor: pointer; color: var(--link); }
+.past-now { margin-top: 2.5rem; }
+.past-now + .past-now { margin-top: 0.5rem; }
+.past-now summary { display: inline-block; list-style: none; cursor: pointer; font-size: 0.875rem; color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.past-now summary::-webkit-details-marker { display: none; }
+.past-now summary:hover { color: var(--link-hover); }
+.past-now[open] summary { margin-bottom: 1.25rem; }
 
 
 @media (prefers-reduced-motion: reduce) {
@@ -949,15 +962,16 @@ details#now-bonus summary { cursor: pointer; color: var(--link); }
 .prose-body h2 { font-size: 1.1875rem; }
 .prose-body p[id^='fn'] { font-size: 0.875rem; }
 .prose-body figure > figcaption { font-size: 0.875rem !important; }
-.jasoning-label { font-size: 0.8125rem; }
-.jasoning-word { font-size: 0.9375rem; }
-.jasoning-steps { font-size: 0.9375rem; }
+.jasoning-label { font-size: 0.9375rem; }
+.jasoning-word { font-size: 1.0625rem; }
+.jasoning-steps { font-size: 1.0625rem; }
 .post-link { font-size: 1.125rem; }
 .post-date, .post-meta, .post-back, .post-foot { font-size: 0.8125rem; }
 .post-foot em { font-size: 0.75rem; }
 .work-role { font-size: 0.9375rem; }
 .work-org { font-size: 0.8125rem; }
 .work-meta, .work-date { font-size: 0.75rem; }
+.vaisi-site + .work-meta, .vaisi-strip + .work-meta { font-size: 0.9375rem; } /* the VAISI row's two links: same size as .work-role */
 .map-controls { font-size: 0.8125rem; }
 .map-place { font-size: 1.0625rem; }
 .map-key { font-size: 0.75rem; }
@@ -1093,6 +1107,7 @@ details#now-bonus summary { cursor: pointer; color: var(--link); }
 /* One row, two roles (Pathfinder fellow, then mentor): each on its own line with a little air. */
 .work-part { display: block; }
 .work-part + .work-part { margin-top: 0.55em; }
+.work-part + .work-para { margin-top: 1lh; } /* a full blank line between paragraphs */
 
 /* Writing: a little air between the title and the list of posts. */
 .posts { margin-top: 1.6rem; }
@@ -1102,12 +1117,12 @@ details#now-bonus summary { cursor: pointer; color: var(--link); }
 .hover-note {
   display: inline; padding: 0 0.18em; margin: 0 -0.05em; border: 0; border-radius: 3px;
   font: inherit; color: inherit; cursor: help; text-decoration: none;
-  background: var(--note-bg, rgba(150, 118, 166, 0.24)); /* heather (Jason's pick) */
+  background: var(--note-bg, rgba(78, 90, 48, 0.17)); /* moss green (Jason's pick, Dec 2026; was heather) */
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  transition: background-color 0.15s;
+  transition: background-color 0.05s;
 }
 .hover-note:hover, .hover-note[aria-expanded='true'], .hover-note:focus-visible {
-  background: var(--note-bg-hover, rgba(150, 118, 166, 0.38));
+  background: var(--note-bg-hover, rgba(78, 90, 48, 0.3));
 }
 .hover-note-box {
   position: fixed; z-index: 60; display: block; box-sizing: border-box;
@@ -1118,6 +1133,23 @@ details#now-bonus summary { cursor: pointer; color: var(--link); }
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
 }
 .hover-note-box a { color: var(--link); }
+.note-chart { display: block; width: min(18rem, (var(--note-room, 200vh) - 1.4rem) * 1.9); max-width: 100%; height: auto; } /* about the area of a jasoning photo */
+.hover-note-box:has(.note-chart-big) { max-width: min(42.25rem, calc(100vw - 24px)); }
+.note-chart-big { /* the Nvidia screenshots: both as tall as the wider one (1.658) is at 40.5rem or the window's width */
+  --tall: min(min(40.5rem, 100vw - 24px - 1.6rem - 2px) / 1.658, var(--note-room, 200vh) - 1.4rem);
+  width: calc(var(--tall) * var(--ratio, 1.5));
+}
+/* Photos in notes shrink when the window is too short to fit them beside the word (--note-room). */
+.note-photo { display: block; width: min(var(--wide, 20rem), (var(--note-room, 200vh) - 4.7rem) * var(--ratio, 0.749)); max-width: 100%; height: auto; margin-bottom: 0.45rem; }
+.note-photo-only { margin-bottom: 0; } /* no caption under it */
+.hover-note-box:has(.note-video) { max-width: min(32rem, calc(100vw - 24px)); }
+.note-video { display: block; border: 0; aspect-ratio: 16 / 9; width: min(30rem, 100vw - 24px - 1.6rem - 2px, (var(--note-room, 200vh) - 1.4rem) * 1.777); }
+.hover-note-box:has(.note-pair) { max-width: min(38rem, calc(100vw - 24px)); }
+.note-pair { /* two photos side by side, same height (widths add up to 1.75 times it) */
+  --tall: min(20rem, (100vw - 24px - 1.6rem - 2px - 0.5rem) / 1.75, var(--note-room, 200vh) - 4.7rem);
+  display: flex; gap: 0.5rem; margin-bottom: 0.45rem;
+}
+.note-pair img { display: block; height: var(--tall); width: auto; max-width: none; }
 
 /* Jason, Dec 2026: everything on the home page 10% bigger (not the photo). Zooming the caption's
    children scales the name, icons, links and their spacing together, in every media query above,
