@@ -316,6 +316,23 @@ html[data-page='home'] body { overflow: hidden; }
   .sky-nav-stack .sky-nav-out { margin-top: 0; }
 }
 
+/* ---------- home: click Jason on the hill to zoom the photo out (components/useHomeZoom.jsx) ---------- */
+
+.zoomed { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.zoomed[data-on] { visibility: visible; }
+.zoomed img { position: absolute; max-width: none; user-select: none; }
+.zoom-me {
+  position: absolute; z-index: 1; padding: 0; border: 0; border-radius: 50%; background: none;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.zoom-me::before { /* the real tap area: never smaller than a fingertip on touch screens */
+  content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: max(100%, 28px); height: max(100%, 28px);
+}
+@media (pointer: coarse) { .zoom-me::before { width: max(100%, 44px); height: max(100%, 44px); } }
+.zoom-me[data-outline] { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85); }
+.zoom-me:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
 /* ---------- inner pages: the band and the sheet ---------- */
 
 /*

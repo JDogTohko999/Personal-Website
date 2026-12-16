@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
 import Me from './pages/Me.jsx';
@@ -43,6 +43,7 @@ export default function App() {
         ))}
         {/* Review page for the map colours (not in the nav). */}
         {/* Colour review pages: dev server only, not on the live site. */}
+        {import.meta.env.DEV && <Route path="/zoom-prototype" element={<Navigate to="/?outline" replace />} />}
         {import.meta.env.DEV && <Route path="/map-colours" element={<Suspense fallback={null}><MapPalettes /></Suspense>} />}
         {import.meta.env.DEV && <Route path="/globe-colours" element={<Suspense fallback={null}><GlobeColours /></Suspense>} />}
         {import.meta.env.DEV && <Route path="/fonts" element={<Suspense fallback={null}><FontChoices /></Suspense>} />}

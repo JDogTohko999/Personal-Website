@@ -2,6 +2,7 @@ import React from 'react';
 import { profile } from '../data/profile.jsx';
 import SkyNav from '../components/SkyNav.jsx';
 import SocialIcons from '../components/SocialIcons.jsx';
+import useHomeZoom from '../components/useHomeZoom.jsx';
 import useTitle from '../lib/useTitle.js';
 
 /*
@@ -12,9 +13,11 @@ import useTitle from '../lib/useTitle.js';
 */
 export default function Home() {
   useTitle('');
+  const { layer, rise } = useHomeZoom(); // click Jason on the hill and the photo zooms out
   return (
     <main id="content" className="home">
-      <div className="caption veil">
+      {layer}
+      <div className="caption veil" style={rise ? { translate: `0 ${rise}px` } : undefined}>
         <h1 className="caption-name">{profile.name}</h1>
         <SocialIcons className="socials--name" />
         <SkyNav className="sky-nav-stack" />

@@ -1,0 +1,5 @@
+import {read} from './lib.mjs';import fs from 'fs';// composite vs live in the feather band, 30px block means: shows any visible step
+for(const n of ['wide','tall']){const O=read(`full-${n}.bmp`);const{ax,ay}=JSON.parse(fs.readFileSync(n+'.json'));const I=read(n+'.bmp');const x0=Math.round(ax[2]),y0=Math.round(ay[2]);let worst=0,ws='';
+const mean=(x,y)=>{const t=[0,0,0];for(let j=0;j<30;j++)for(let i=0;i<30;i++)for(let c=0;c<3;c++)t[c]+=O.d[3*((y+j)*O.w+x+i)+c];return t.map(v=>v/900)},lm=(x,y)=>{const t=[0,0,0];for(let j=0;j<30;j++)for(let i=0;i<30;i++)for(let c=0;c<3;c++)t[c]+=I.d[3*((y+j)*I.w+x+i)+c];return t.map(v=>v/900)};
+const ds=[];const chk=(x,y)=>{const a=mean(x+x0,y+y0),b=lm(x,y);const d=Math.max(...a.map((v,c)=>Math.abs(v-b[c])));ds.push(d);if(d>worst){worst=d;ws=`${x},${y}`}};
+for(let x=5;x<I.w-40;x+=30){if(y0>5)chk(x,5);chk(x,I.h-38)}for(let y=5;y<I.h-40;y+=30){chk(5,y);chk(I.w-38,y)}ds.sort((a,b)=>a-b);console.log(n,'edge colour difference (0-255): median',ds[ds.length>>1].toFixed(1),'p95',ds[ds.length*.95|0].toFixed(1),'worst',worst.toFixed(1),ws)}
