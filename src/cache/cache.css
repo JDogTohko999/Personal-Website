@@ -44,6 +44,7 @@
 .gc-sign label span { display: block; font-size: 1rem; }
 .gc-sign input { box-sizing: border-box; width: 100%; padding: 0.15rem 0; border: 0; border-bottom: 1.5px solid #1b2620; border-radius: 0; background: none; color: inherit; font: inherit; font-size: 1.25rem; }
 .gc-sign input:focus-visible { outline: none; box-shadow: 0 1.5px 0 #1b2620; }
+.gc-sign a { color: inherit; text-underline-offset: 0.2em; }
 .gc-sign p { padding: 0.15rem 0 0.35rem; border-bottom: 1.5px solid transparent; }
 
 .gc-tag { position: absolute; z-index: 9; box-sizing: border-box; width: max-content; translate: -50% calc(-100% - 8px); padding: 0.6rem 0.85rem; background: #1b2620; color: #eef0e2; border-radius: 3px; font-size: 1.0625rem; line-height: 1.35; overflow-wrap: anywhere; pointer-events: none; }

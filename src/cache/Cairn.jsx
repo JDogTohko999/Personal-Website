@@ -3,6 +3,7 @@ import { useNavigate, useOutletContext } from 'react-router-dom';
 import { SCAN, Tag, calm, clamp, homeView, size, toScan, toScreen, useCamera } from './shared.jsx';
 import { GROUND, STONES } from './stones.js';
 import { PLAN } from './plan.js';
+import { REPLY, RULES, rude } from './rude.js';
 import { Stones, call, put, topOf } from './useCairn.jsx';
 
 /*
@@ -128,6 +129,8 @@ export default function Cairn() {
   const save = async (e) => {
     e.preventDefault();
     if (!initials || mode !== 'placed') return;
+    const scold = () => { setSay(REPLY); setMode('placed'); };
+    if (rude(initials)) { scold(); return; }
     setMode('saving'); setSay('');
     try {
       const { stone } = await call({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ turn: stones.length, initials }) });
@@ -135,6 +138,7 @@ export default function Cairn() {
       setStones(list); setMine(stone); setHeld(null); setMode('done');
       if (topOf(list) < topOf(stones)) fly(viewOf(list), 700);
     } catch (err) {
+      if (err.rude) { scold(); return; }
       if (!err.stones) { setSay(err.message); setMode('placed'); return; }
       setStones(err.stones);
       if (topOf(err.stones) < topOf(stones)) fly(viewOf(err.stones), 500);
@@ -200,9 +204,9 @@ export default function Cairn() {
       {(mode === 'placed' || mode === 'saving') && (
         <form className="gc-foot gc-sign" onSubmit={save}>
           <label><span>Initials</span>
-            <input ref={first} value={initials} onChange={(e) => setInitials(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3))} autoComplete="off" autoCapitalize="characters" spellCheck={false} />
+            <input ref={first} value={initials} onChange={(e) => { setSay(''); setInitials(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3)); }} autoComplete="off" autoCapitalize="characters" spellCheck={false} />
           </label>
-          <p role="status">{say || day(Date.now())}</p>
+          <p role="status">{say || day(Date.now())}{say === REPLY && <> (<a href={RULES.href} target="_blank" rel="noreferrer">{RULES.label}</a>)</>}</p>
           <button type="submit" className="gc-go" disabled={!initials || mode === 'saving'}>Leave the stone</button>
         </form>
       )}

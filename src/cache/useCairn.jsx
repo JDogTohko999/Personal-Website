@@ -10,7 +10,7 @@ export const put = (p) => `translate(${p.x}px, ${p.y}px) rotate(${p.a}rad)`;
 export async function call(options) {
   const res = await fetch('/api/cairn', options);
   const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw Object.assign(new Error(body.error || 'The cairn couldn’t be reached. Try again in a moment.'), { stones: body.stones });
+  if (!res.ok) throw Object.assign(new Error(body.error || 'The cairn couldn’t be reached. Try again in a moment.'), { stones: body.stones, rude: body.rude });
   return body;
 }
 

@@ -1,5 +1,6 @@
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { PLAN } from '../src/cache/plan.js';
+import { REPLY, rude } from '../src/cache/rude.js';
 
 /*
   The cairn's API, shared by the live site (api/cairn.js, Upstash Redis) and the dev server
@@ -7,6 +8,8 @@ import { PLAN } from '../src/cache/plan.js';
     GET                the stones, oldest first
     POST               leave one: {turn, initials}. turn is how many stones the visitor saw. The
                        stone and its place come from the plan, so if someone got there first it's refused
+                       Rude initials (src/cache/rude.js) are refused. If the list grows later, a stone it now
+                       covers is dropped if it's the newest, and otherwise shown unsigned
     DELETE ?id=        blank someone's initials (the stone stays, since others may rest on it);
                        needs the CAIRN_ADMIN_KEY. See scripts/geocache/wipe.mjs
 */
@@ -24,16 +27,27 @@ const isAdmin = (req, key) => {
   return want.length > 0 && given.length === want.length && timingSafeEqual(given, want);
 };
 
+// The stones as visitors should see them. Rude ones on top don't count; rude ones lower down, which
+// others rest on, lose their initials.
+const shown = (stones) => {
+  const keep = [...stones];
+  while (keep.length && rude(keep.at(-1).initials)) keep.pop();
+  return keep.map((s) => (rude(s.initials) ? { ...s, initials: '' } : s));
+};
+
 export async function handleCairn(req, { store, ip, adminKey }) {
   if (!store) return json(503, { error: 'The cairn has no database yet.' });
   try {
-    if (req.method === 'GET') return json(200, { stones: await store.all() });
+    if (req.method === 'GET') return json(200, { stones: shown(await store.all()) });
 
     if (req.method === 'POST') {
       const s = parse(await req.json().catch(() => null));
       if (!s) return json(400, { error: 'That stone couldn’t be read. Add your initials and try again.' });
+      if (rude(s.initials)) return json(400, { error: REPLY, rude: true });
       return await store.locked(async () => {
-        const stones = await store.all();
+        const all = await store.all();
+        const stones = shown(all);
+        await Promise.all(all.slice(stones.length).map((gone) => store.remove(gone.id))); // rude ones on top go for good
         const next = PLAN[stones.length];
         if (!next) return json(409, { error: 'Someone else just placed the last stone. The cairn is finished.', stones });
         if (s.turn !== stones.length) return json(409, { error: 'Someone else just placed that stone. Here’s the one after it.', stones });
@@ -78,6 +92,7 @@ export function redisStore(env) {
   return {
     all: async () => byDate((await run('HVALS', 'cairn:stones')).map((s) => JSON.parse(s))),
     save: (s) => run('HSET', 'cairn:stones', s.id, JSON.stringify(s)),
+    remove: (id) => run('HDEL', 'cairn:stones', id),
     count: async (who) => {
       const key = `cairn:day:${new Date().toISOString().slice(0, 10)}:${who}`;
       const n = await run('INCR', key);
@@ -106,6 +121,7 @@ export async function fileStore(path) {
   return {
     all: async () => byDate(await read()),
     save: async (s) => { await mkdir(dirname(path), { recursive: true }); await writeFile(path, JSON.stringify([...(await read()).filter((o) => o.id !== s.id), s], null, 1)); },
+    remove: async (id) => { await writeFile(path, JSON.stringify((await read()).filter((o) => o.id !== id), null, 1)); },
     count: async () => 1, // no daily limit while testing
     locked(job) { const next = last.then(job); last = next.catch(() => {}); return next; },
   };
