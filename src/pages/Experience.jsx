@@ -88,7 +88,7 @@ function OtherThings({ id }) {
 
 export default function Experience() {
   useTitle('Time spendings');
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const othersId = useId();
   return (
     <>
