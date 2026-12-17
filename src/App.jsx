@@ -12,6 +12,7 @@ import NotFound from './pages/NotFound.jsx';
 
 // The map page pulls in d3-geo + topojson; keep it out of the main bundle.
 const MapPage = lazy(() => import('./pages/MapPage.jsx'));
+const Cairn = lazy(() => import('./cache/Cairn.jsx')); // only needed once it's found
 const MapPalettes = import.meta.env.DEV ? lazy(() => import('./pages/MapPalettes.jsx')) : null;
 const GlobeColours = import.meta.env.DEV ? lazy(() => import('./pages/GlobeColours.jsx')) : null;
 const FontChoices = import.meta.env.DEV ? lazy(() => import('./pages/FontChoices.jsx')) : null;
@@ -21,7 +22,10 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Home />}>
+          {/* The hidden geocache, drawn over the home page. Nothing links to it. */}
+          <Route path="cache" element={<Suspense fallback={null}><Cairn /></Suspense>} />
+        </Route>
         {/* "about me" is the nav word; /me stays as an alias. */}
         <Route path="/about" element={<Me />} />
         <Route path="/me" element={<Me />} />

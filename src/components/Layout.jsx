@@ -12,7 +12,7 @@ import SkyNav from './SkyNav.jsx';
 */
 export default function Layout() {
   const { pathname, hash } = useLocation();
-  const home = pathname === '/';
+  const home = pathname === '/' || pathname.startsWith('/cache'); // the geocache opens over the home page
 
   // New page: start at the top (unless the URL points at an anchor, e.g. a footnote).
   useEffect(() => {

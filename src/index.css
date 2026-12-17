@@ -316,7 +316,7 @@ html[data-page='home'] body { overflow: hidden; }
   .sky-nav-stack .sky-nav-out { margin-top: 0; }
 }
 
-/* ---------- home: click Jason on the hill to zoom the photo out (components/useHomeZoom.jsx) ---------- */
+/* ---------- home: click Jason on the saddle to zoom the photo out (components/useHomeZoom.jsx) ---------- */
 
 .zoomed { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
 .zoomed[data-on] { visibility: visible; }
@@ -330,8 +330,12 @@ html[data-page='home'] body { overflow: hidden; }
   width: max(100%, 28px); height: max(100%, 28px);
 }
 @media (pointer: coarse) { .zoom-me::before { width: max(100%, 44px); height: max(100%, 44px); } }
-.zoom-me[data-outline] { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85); }
-.zoom-me:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.zoomed-plane { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.cairn-me { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.caption { transition: opacity 0.4s; }
+.caption[data-away] { opacity: 0; z-index: 6; }
+.zoom-me[data-outline], .cairn-me[data-outline] { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85); }
+.zoom-me:focus-visible, .cairn-me:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* ---------- inner pages: the band and the sheet ---------- */
 

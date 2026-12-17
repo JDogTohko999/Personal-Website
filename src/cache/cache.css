@@ -1,0 +1,59 @@
+/* The hidden geocache at /cache (src/cache/Cairn.jsx). Everything is prefixed gc-. */
+.gc { position: absolute; inset: 0; z-index: 5; overflow: hidden; color: #1b2620; }
+.gc button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.gc button:disabled { cursor: default; opacity: 0.45; }
+.gc :focus-visible { outline: 2px solid #1b2620; outline-offset: 3px; }
+.gc-plane { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.gc-plane > img { display: block; max-width: none; user-select: none; }
+.gc-lifted { width: 0; height: 0; }
+.gc .gc-pile { position: absolute; }
+
+/* The saddle fades to the pale sky near the ridge, the lightest colour in the photo, so the dark stones stand out. */
+.gc-backdrop { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s ease 0.35s; background: radial-gradient(90% 80% at 50% 62%, #c9d3bd 0%, #abbdad 55%, #7f9b94 100%); }
+.gc[data-stage='up'] .gc-backdrop { opacity: 1; transition: opacity 0.8s ease 0.2s; }
+.gc-shade { position: absolute; height: 60px; opacity: 0; transition: opacity 0.5s; background: radial-gradient(50% 50% at 50% 50%, rgba(38, 40, 22, 0.75), rgba(38, 40, 22, 0)); }
+.gc[data-stage='up'] .gc-shade { opacity: 1; transition-delay: 0.5s; }
+.gc-stones { position: absolute; max-width: none; pointer-events: none; }
+.gc .gc-pile, .gc .gc-stones { filter: brightness(1); transition: filter 0.7s; }
+.gc[data-stage='up'] .gc-pile, .gc[data-stage='up'] .gc-stones { filter: brightness(1.3) saturate(0.85); }
+
+/* A stone hangs off its own centre, so it can turn about it. */
+.gc-stone { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.gc-stone > div { position: absolute; }
+.gc .gc-stone button { position: absolute; inset: 0; outline: none; }
+.gc .gc-stone button:not(.gc-take):hover, .gc .gc-stone button:not(.gc-take):focus-visible { background: rgba(255, 244, 196, 0.16); }
+.gc-stone[data-held] { z-index: 2; }
+.gc-stone[data-grab] { cursor: grab; touch-action: none; }
+.gc-stone[data-grab]:active { cursor: grabbing; }
+.gc .gc-stone .gc-take { inset: -14px; cursor: inherit; touch-action: none; border-radius: 8px; }
+.gc .gc-stone .gc-take:focus-visible { outline: 1.5px solid #1b2620; }
+.gc-place { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+.gc-place polygon { fill: rgba(27, 38, 32, 0.14); stroke: #1b2620; stroke-width: 1.2; stroke-dasharray: 4 3; stroke-linejoin: round; }
+/* Initials look scratched into the stone: a handwritten face, in the greenish grey of the sky. */
+.gc-mark { position: absolute; inset: 0; display: grid; place-items: center; font: 400 27px/1 'Reenie Beanie', cursive; color: #a3b29e; text-shadow: 0 -1px 1px rgba(20, 18, 4, 0.9), 0 0 3px rgba(20, 18, 4, 0.6); pointer-events: none; }
+
+.gc .gc-close { position: absolute; z-index: 20; top: 1.25rem; right: 1.5rem; min-height: 2.75rem; font-size: 1.125rem; text-decoration: underline; text-underline-offset: 0.2em; }
+.gc-foot { position: absolute; z-index: 8; left: 50%; bottom: 1.1rem; translate: -50% 0; box-sizing: border-box; width: max-content; max-width: calc(100vw - 2rem); display: grid; justify-items: center; gap: 0.5rem; text-align: center; animation: gc-in 0.35s; }
+@keyframes gc-in { from { opacity: 0; } }
+.gc-foot p { margin: 0; font-size: 1.25rem; line-height: 1.35; }
+.gc .gc-go { min-height: 2.75rem; padding: 0.4rem 1rem; background: #1b2620; color: #eef0e2; border-radius: 3px; font-size: 1.125rem; }
+.gc .gc-go:not(:disabled):hover { background: #33443a; }
+
+.gc .gc-sign { display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: 0.7rem 1.6rem; }
+.gc-sign label { width: 4.5rem; text-align: left; }
+.gc-sign label span { display: block; font-size: 1rem; }
+.gc-sign input { box-sizing: border-box; width: 100%; padding: 0.15rem 0; border: 0; border-bottom: 1.5px solid #1b2620; border-radius: 0; background: none; color: inherit; font: inherit; font-size: 1.25rem; }
+.gc-sign input:focus-visible { outline: none; box-shadow: 0 1.5px 0 #1b2620; }
+.gc-sign p { padding: 0.15rem 0 0.35rem; border-bottom: 1.5px solid transparent; }
+
+.gc-tag { position: absolute; z-index: 9; box-sizing: border-box; width: max-content; translate: -50% calc(-100% - 8px); padding: 0.6rem 0.85rem; background: #1b2620; color: #eef0e2; border-radius: 3px; font-size: 1.0625rem; line-height: 1.35; overflow-wrap: anywhere; pointer-events: none; }
+.gc-tag[data-below] { translate: -50% 110px; }
+.gc-tag p { margin: 0; }
+.gc-tag b { font: 400 2.1rem/0.9 'Reenie Beanie', cursive; color: #a3b29e; }
+
+/* Dev server only. */
+.gc .gc-clear { position: absolute; z-index: 20; top: 1.25rem; left: 1.5rem; min-height: 2.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gc, .gc *, .gc *::before { transition: none !important; animation: none !important; }
+}

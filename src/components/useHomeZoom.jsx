@@ -12,6 +12,8 @@ import React, { useEffect, useState } from 'react';
   Backdrop's crops sits in it, and `at` is the object-position index.css gives that crop.
 */
 const STEP = 35; // Jason's pick
+// The cairn, which opens the hidden geocache (src/cache). Out of frame until the photo is zoomed out.
+const CAIRN = { x0: 575, x1: 985, bottom: 1645 };
 const SCAN = { w: 2620, h: 1738 };
 const HIKER = { x: 2129, y: 813, w: 20, h: 42 }; // his centre and size in the scan
 const CROPS = {
@@ -20,6 +22,7 @@ const CROPS = {
 };
 // Dev server only: open /?outline to see the clickable outline around him.
 const SHOW_OUTLINE = () => import.meta.env.DEV && new URLSearchParams(window.location.search).has('outline');
+const CAIRN_LEFT = 440; // the last click shows the scan from here or further left, so the cairn is in it
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
 
 // The widest window of shape `aspect` that fits in w x h (what object-fit: cover shows).
@@ -49,7 +52,7 @@ function useSettled() {
   return settled;
 }
 
-export default function useHomeZoom() {
+export default function useHomeZoom({ onCairn, cairnTop, onCairnNear, children } = {}) {
   const win = useWindowSize();
   const settled = useSettled();
   const [clicks, setClicks] = useState(0);
@@ -67,20 +70,29 @@ export default function useHomeZoom() {
   const viewW = Math.min(today + 2 * STEP * n, most);
   const viewH = viewW / aspect;
   const k = win.w / viewW; // screen pixels per scan pixel
-  // Keep him on the spot he has before any click, as far as the photo's edges allow.
+  // Phones keep him on the spot he has before any click, as far as the photo's edges allow. Wider
+  // windows ease him, a little each click, to where the last one shows the photo's bottom edge and the
+  // cairn: what doesn't fit is cut from the sky.
   const todayLeft = crop.x + (crop.w - today) * crop.at[0];
   const todayTop = crop.y + (crop.h - today / aspect) * crop.at[1];
   const fx = (HIKER.x - todayLeft) / today;
   const fy = (HIKER.y - todayTop) / (today / aspect);
-  const left = clamp(HIKER.x - fx * viewW, 0, SCAN.w - viewW);
-  const top = clamp(HIKER.y - fy * viewH, 0, SCAN.h - viewH);
+  const done = tall ? 0 : n / total || 0;
+  const endX = (HIKER.x - clamp(HIKER.x - fx * most, 0, Math.min(CAIRN_LEFT, SCAN.w - most))) / most;
+  const endY = (HIKER.y - (SCAN.h - most / aspect)) / (most / aspect);
+  const left = clamp(HIKER.x - (fx + (endX - fx) * done) * viewW, 0, SCAN.w - viewW);
+  const top = clamp(HIKER.y - (fy + (endY - fy) * done) * viewH, 0, SCAN.h - viewH);
 
-  // On phones the hill climbs toward the links as the photo zooms out, so the caption rises with it.
+  // On phones the saddle climbs toward the links as the photo zooms out, so the caption rises with it.
   const rise = tall ? Math.min(0, (HIKER.y - top) * k - fy * win.h) : 0;
 
   // The button hugs him; index.css gives it a roomier invisible tap area for fingers.
   const w = HIKER.w * k + 8;
   const h = HIKER.h * k + 8;
+  const c = { left: (CAIRN.x0 - left) * k, top: (cairnTop - top) * k, width: (CAIRN.x1 - CAIRN.x0) * k, height: (CAIRN.bottom - cairnTop) * k };
+  const cairnShows = n > 0 && c.left > -c.width * 0.3 && c.top + c.height * 0.6 < win.h;
+  const near = n > 0 && !tall;
+  useEffect(() => { if (near) onCairnNear?.(); }, [near, onCairnNear]); // time to fetch the stones
   const layer = (
     <>
       {(settled || clicks > 0) && (
@@ -89,6 +101,7 @@ export default function useHomeZoom() {
             key={crop.full} src={crop.full} alt="" draggable={false} onLoad={() => setLoaded(crop.full)}
             style={{ left: -left * k, top: -top * k, width: SCAN.w * k, height: SCAN.h * k }}
           />
+          <div className="zoomed-plane" style={{ transform: `translate(${-left * k}px, ${-top * k}px) scale(${k})` }}>{children}</div>
           <div className="grain" />
         </div>
       )}
@@ -98,7 +111,8 @@ export default function useHomeZoom() {
           style={{ left: (HIKER.x - left) * k - w / 2, top: (HIKER.y - top) * k - h / 2, width: w, height: h }}
         />
       )}
+      {cairnShows && <button type="button" className="cairn-me" data-outline={SHOW_OUTLINE() || undefined} aria-label="A cairn" onClick={onCairn} style={c} />}
     </>
   );
-  return { layer, rise };
+  return { layer, rise, frame: { left, top, k, full: crop.full } };
 }
