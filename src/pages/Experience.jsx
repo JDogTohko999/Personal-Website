@@ -87,14 +87,14 @@ function OtherThings({ id }) {
 }
 
 export default function Experience() {
-  useTitle('Involvements');
+  useTitle('Time spendings');
   const [open, setOpen] = useState(true);
   const othersId = useId();
   return (
     <>
-      <h1 className="page-title">Involvements</h1>
+      <h1 className="page-title">Time spendings</h1>
       <p className="page-lede lede-plain">
-        My <a href={linkedinUrl} {...ext}>LinkedIn</a>, but with a little zhuzh
+        (basically just my <a href={linkedinUrl} {...ext}>linkedin</a>)
       </p>
       <ul className="plain work">
         {experiences.filter((e) => e.highlight).map((e) => <Role key={e.id} e={e} />)}
@@ -103,8 +103,6 @@ export default function Experience() {
         <button type="button" className="word" aria-expanded={open} aria-controls={othersId} onClick={() => setOpen((v) => !v)}>
           {open ? 'hide other things' : "other things I've done"}
         </button>
-        <span className="muted"> · </span>
-        <a href={linkedinUrl} {...ext}>LinkedIn</a>
       </p>
       {open && (
         <section>

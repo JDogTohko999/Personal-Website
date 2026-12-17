@@ -24,7 +24,7 @@ function Moving({ moving, onChange }) {
 }
 
 export default function MapPage() {
-  useTitle('Travels');
+  useTitle('Places');
   const [params, setParams] = useSearchParams();
   const globe = useRef(null);
   const figure = useRef(null);
@@ -62,7 +62,7 @@ export default function MapPage() {
 
   return (
     <>
-      <h1 className="page-title" style={{ marginBottom: '0.5rem' }}>Travels</h1>
+      <h1 className="page-title" style={{ marginBottom: '0.5rem' }}>Places</h1>
       <p className="travels-note">In progress, more info to be added soon.</p>
       <ul className="plain map-key map-key--top" aria-label="Map colours">
         <li><i style={{ background: 'var(--globe-glow)' }} />been</li>

@@ -27,12 +27,12 @@ const TED_AI = (
 const GAMES = ['krillion.io', 'maptap.gg', 'eraly.io', 'dailyorbs.com'];
 
 export default function Me() {
-  useTitle('About me');
+  useTitle('About');
   const jas = useRef(null);
   useEffect(() => { new Image().src = TIMELINES_CHART; }, []); // so the chart is there as soon as it's hovered
   return (
     <>
-      <h1 className="visually-hidden">About me</h1>
+      <h1 className="visually-hidden">About</h1>
       <div className="about">
         <div className="about-text">
           <p className="about-hello"><span>Welcome to my corner of the internet!</span></p>
@@ -42,7 +42,7 @@ export default function Me() {
             <A href="https://80000hours.org/career-reviews/ai-safety-fieldbuilding/">field-builder</A>. I found AI safety rather{' '}
             <Note text="half listening to a podcast while cementing a stone wall on a homestead in rural Spain">fortuitously</Note>{' '}
             in July 2025 and soon thereafter got heavily <Link to="/involvements">involved</Link>, mostly in
-            the early-career talent ecosystem. <Link to="/now">Now</Link> I&rsquo;m reorienting to shorter{' '}
+            the early-career talent ecosystem. <Link to="/now">Now</Link> I&rsquo;m trying to reason about and reorient to shorter{' '}
             <Tele word="timelines">timelines until <Note text={TED_AI}>TED-AI</Note>, the implications of which I expect will
             massively change society</Tele>.
           </p>
