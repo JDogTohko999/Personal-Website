@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 
 /*
   Click the tiny standing hiker (Jason) on the home page and the photo zooms out, in one smooth
-  move that speeds up and slows down, until as much of it as fits is showing.
+  move that speeds up and slows down, until as much of it as fits is showing. Click him again out
+  there and it zooms back in the same way.
 
   Before the first click the page is untouched: Backdrop.jsx draws the photo and this only adds an
   invisible button over him. From click 1 on it draws the full photo (public/bg5) on top, which has
@@ -54,7 +55,8 @@ function useSettled() {
 export default function useHomeZoom({ onCairn, cairnTop, onCairnNear, children } = {}) {
   const win = useWindowSize();
   const settled = useSettled();
-  const [asked, setAsked] = useState(false); // he's been clicked
+  const [asked, setAsked] = useState(false); // he's been clicked at least once
+  const [want, setWant] = useState(0); // where the photo is headed: 1 is all the way out, 0 is back in
   const [out, setOut] = useState(0); // how far out the photo is, 0 to 1
   const at = useRef(0);
   const [loaded, setLoaded] = useState(''); // the full photo that is in
@@ -68,18 +70,19 @@ export default function useHomeZoom({ onCairn, cairnTop, onCairnNear, children }
   const ready = asked && loaded === crop.full;
   const seconds = clamp((most - today) / 500, ...SECONDS);
   useEffect(() => {
-    if (!ready || at.current >= 1) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { at.current = 1; setOut(1); return undefined; }
+    if (!ready || at.current === want) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { at.current = want; setOut(want); return undefined; }
     let id; let last = performance.now();
     const step = (now) => {
-      at.current = Math.min(1, at.current + Math.min(now - last, 50) / 1000 / seconds); // a stalled frame doesn't skip ahead
+      const moved = Math.min(now - last, 50) / 1000 / seconds; // a stalled frame doesn't skip ahead
+      at.current = want ? Math.min(1, at.current + moved) : Math.max(0, at.current - moved);
       last = now;
       setOut(at.current);
-      if (at.current < 1) id = requestAnimationFrame(step);
+      if (at.current !== want) id = requestAnimationFrame(step);
     };
     id = requestAnimationFrame(step);
     return () => cancelAnimationFrame(id);
-  }, [ready, seconds]);
+  }, [ready, seconds, want]);
   const n = ready ? out : 0;
   const eased = n < 0.5 ? 4 * n ** 3 : 1 - (-2 * n + 2) ** 3 / 2; // speeds up, then slows down
 
@@ -121,9 +124,9 @@ export default function useHomeZoom({ onCairn, cairnTop, onCairnNear, children }
           <div className="grain" />
         </div>
       )}
-      {!asked && most > today && (
+      {n === want && most > today && (
         <button
-          type="button" className="zoom-me" data-outline={SHOW_OUTLINE() || undefined} aria-label="Zoom the photo out" onClick={() => setAsked(true)}
+          type="button" className="zoom-me" data-outline={SHOW_OUTLINE() || undefined} aria-label={want ? 'Zoom the photo back in' : 'Zoom the photo out'} onClick={() => { setAsked(true); setWant(want ? 0 : 1); }}
           style={{ left: (HIKER.x - left) * k - w / 2, top: (HIKER.y - top) * k - h / 2, width: w, height: h }}
         />
       )}
