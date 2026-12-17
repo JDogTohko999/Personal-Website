@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 /*
-  Click the tiny standing hiker (Jason) on the home page and the photo jumps out by STEP photo
-  pixels on every side. No animation, on purpose. He stays clickable at each new size until the
-  whole photo is showing.
+  Click the tiny standing hiker (Jason) on the home page and the photo zooms out, in one smooth
+  move that speeds up and slows down, until as much of it as fits is showing.
 
   Before the first click the page is untouched: Backdrop.jsx draws the photo and this only adds an
   invisible button over him. From click 1 on it draws the full photo (public/bg5) on top, which has
@@ -11,7 +10,7 @@ import React, { useEffect, useState } from 'react';
   Positions are in pixels of the mirrored film scan (2620x1738); x/y/w/h say where each of the
   Backdrop's crops sits in it, and `at` is the object-position index.css gives that crop.
 */
-const STEP = 35; // Jason's pick
+const SECONDS = [1.6, 2.6]; // the zoom takes between these, longer the further there is to go
 // The cairn, which opens the hidden geocache (src/cache). Out of frame until the photo is zoomed out.
 const CAIRN = { x0: 575, x1: 985, bottom: 1645 };
 const SCAN = { w: 2620, h: 1738 };
@@ -55,7 +54,9 @@ function useSettled() {
 export default function useHomeZoom({ onCairn, cairnTop, onCairnNear, children } = {}) {
   const win = useWindowSize();
   const settled = useSettled();
-  const [clicks, setClicks] = useState(0);
+  const [asked, setAsked] = useState(false); // he's been clicked
+  const [out, setOut] = useState(0); // how far out the photo is, 0 to 1
+  const at = useRef(0);
   const [loaded, setLoaded] = useState(''); // the full photo that is in
 
   const aspect = win.w / win.h;
@@ -63,21 +64,36 @@ export default function useHomeZoom({ onCairn, cairnTop, onCairnNear, children }
   const crop = tall ? CROPS.tall : CROPS.wide;
   const today = coverWidth(crop, aspect); // how much of the scan the page shows before any click
   const most = coverWidth(SCAN, aspect); // how much the whole scan can show
-  const total = Math.ceil((most - today) / (2 * STEP) - 1e-6);
   // A click made before the photo is in waits for it.
-  const n = loaded === crop.full ? Math.min(clicks, total) : 0;
+  const ready = asked && loaded === crop.full;
+  const seconds = clamp((most - today) / 500, ...SECONDS);
+  useEffect(() => {
+    if (!ready || at.current >= 1) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { at.current = 1; setOut(1); return undefined; }
+    let id; let last = performance.now();
+    const step = (now) => {
+      at.current = Math.min(1, at.current + Math.min(now - last, 50) / 1000 / seconds); // a stalled frame doesn't skip ahead
+      last = now;
+      setOut(at.current);
+      if (at.current < 1) id = requestAnimationFrame(step);
+    };
+    id = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(id);
+  }, [ready, seconds]);
+  const n = ready ? out : 0;
+  const eased = n < 0.5 ? 4 * n ** 3 : 1 - (-2 * n + 2) ** 3 / 2; // speeds up, then slows down
 
-  const viewW = Math.min(today + 2 * STEP * n, most);
+  const viewW = today + (most - today) * eased;
   const viewH = viewW / aspect;
   const k = win.w / viewW; // screen pixels per scan pixel
-  // Phones keep him on the spot he has before any click, as far as the photo's edges allow. Wider
-  // windows ease him, a little each click, to where the last one shows the photo's bottom edge and the
+  // Phones keep him on the spot he has before the click, as far as the photo's edges allow. Wider
+  // windows move him, as it zooms, to where the end shows the photo's bottom edge and the
   // cairn: what doesn't fit is cut from the sky.
   const todayLeft = crop.x + (crop.w - today) * crop.at[0];
   const todayTop = crop.y + (crop.h - today / aspect) * crop.at[1];
   const fx = (HIKER.x - todayLeft) / today;
   const fy = (HIKER.y - todayTop) / (today / aspect);
-  const done = tall ? 0 : n / total || 0;
+  const done = tall ? 0 : eased;
   const endX = (HIKER.x - clamp(HIKER.x - fx * most, 0, Math.min(CAIRN_LEFT, SCAN.w - most))) / most;
   const endY = (HIKER.y - (SCAN.h - most / aspect)) / (most / aspect);
   const left = clamp(HIKER.x - (fx + (endX - fx) * done) * viewW, 0, SCAN.w - viewW);
@@ -90,12 +106,12 @@ export default function useHomeZoom({ onCairn, cairnTop, onCairnNear, children }
   const w = HIKER.w * k + 8;
   const h = HIKER.h * k + 8;
   const c = { left: (CAIRN.x0 - left) * k, top: (cairnTop - top) * k, width: (CAIRN.x1 - CAIRN.x0) * k, height: (CAIRN.bottom - cairnTop) * k };
-  const cairnShows = n > 0 && c.left > -c.width * 0.3 && c.top + c.height * 0.6 < win.h;
+  const cairnShows = n >= 1 && c.left > -c.width * 0.3 && c.top + c.height * 0.6 < win.h;
   const near = n > 0 && !tall;
   useEffect(() => { if (near) onCairnNear?.(); }, [near, onCairnNear]); // time to fetch the stones
   const layer = (
     <>
-      {(settled || clicks > 0) && (
+      {(settled || asked) && (
         <div className="zoomed" data-on={n > 0 || undefined} aria-hidden="true">
           <img
             key={crop.full} src={crop.full} alt="" draggable={false} onLoad={() => setLoaded(crop.full)}
@@ -105,9 +121,9 @@ export default function useHomeZoom({ onCairn, cairnTop, onCairnNear, children }
           <div className="grain" />
         </div>
       )}
-      {clicks < total && (
+      {!asked && most > today && (
         <button
-          type="button" className="zoom-me" data-outline={SHOW_OUTLINE() || undefined} aria-label="Zoom the photo out" onClick={() => setClicks(Math.min(clicks, total) + 1)}
+          type="button" className="zoom-me" data-outline={SHOW_OUTLINE() || undefined} aria-label="Zoom the photo out" onClick={() => setAsked(true)}
           style={{ left: (HIKER.x - left) * k - w / 2, top: (HIKER.y - top) * k - h / 2, width: w, height: h }}
         />
       )}
