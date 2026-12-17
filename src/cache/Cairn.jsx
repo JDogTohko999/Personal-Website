@@ -40,6 +40,9 @@ export default function Cairn() {
   const [mode, setMode] = useState('wait'); // wait, idle, locking, placed, saving, done
   const [held, setHeld] = useState(null); // the stone in hand
   const [say, setSay] = useState('');
+  const [rolled, setRolled] = useState(false); // the "banned list" is playing
+  const rolledNow = useRef(false);
+  rolledNow.current = rolled;
   const [initials, setInitials] = useState('');
   const [reading, setReading] = useState(null);
   const [mine, setMine] = useState(null);
@@ -148,7 +151,10 @@ export default function Cairn() {
   };
 
   useEffect(() => {
-    const down = (e) => { if (e.key === 'Escape') latest.current.close(); };
+    const down = (e) => {
+      if (e.key !== 'Escape') return;
+      if (rolledNow.current) setRolled(false); else latest.current.close();
+    };
     window.addEventListener('keydown', down);
     return () => window.removeEventListener('keydown', down);
   }, []);
@@ -206,13 +212,19 @@ export default function Cairn() {
           <label><span>Initials</span>
             <input ref={first} value={initials} onChange={(e) => { setSay(''); setInitials(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3)); }} autoComplete="off" autoCapitalize="characters" spellCheck={false} />
           </label>
-          <p role="status">{say || day(Date.now())}{say === REPLY && <> (<a href={RULES.href} target="_blank" rel="noreferrer">{RULES.label}</a>)</>}</p>
+          <p role="status">{say || day(Date.now())}{say === REPLY && <a className="gc-rules" href={RULES.href} target="_blank" rel="noreferrer" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); setRolled(true); }}>{RULES.label}</a>}</p>
           <button type="submit" className="gc-go" disabled={!initials || mode === 'saving'}>Leave the stone</button>
         </form>
       )}
       {mode === 'done' && <div className="gc-foot"><p role="status">Your stone is part of the cairn.</p><button type="button" className="gc-go" onClick={close}>Put it back on the saddle</button></div>}
       {calmNow && reading && <Tag at={spot(reading)} title={reading.initials || 'Unsigned'}><p>{day(reading.at)}</p></Tag>}
       {stage === 'up' && <button type="button" className="gc-close" onClick={close}>Back to the saddle</button>}
+      {rolled && (
+        <div className="gc-roll" role="dialog" aria-modal="true" aria-label="The banned list" onClick={() => setRolled(false)}>
+          <iframe src={RULES.embed} title="The banned list" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+          <button type="button" autoFocus onClick={() => setRolled(false)}>Close</button>
+        </div>
+      )}
       {import.meta.env.DEV && stage === 'up' && (
         <button type="button" className="gc-clear" onClick={async () => { await fetch('/api/cairn?all', { method: 'DELETE' }); setMine(null); setStones([]); setSay(''); offer([]); fly(viewOf([]), 500); }}>Clear stones</button>
       )}

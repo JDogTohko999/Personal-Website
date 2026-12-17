@@ -22,4 +22,10 @@ export const rude = (initials) => {
 
 // What someone who tries gets, followed by a link that claims to be the list.
 export const REPLY = 'hahahaaaaa 😐';
-export const RULES = { label: 'banned list', href: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' };
+// It plays on the page, in YouTube's embedded player, which starts at once and skips the ads the
+// site itself runs first. href is where the link goes if it's opened in a new tab instead.
+export const RULES = {
+  label: 'See the banned list',
+  href: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1',
+  embed: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0&playsinline=1',
+};

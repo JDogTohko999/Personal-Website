@@ -44,7 +44,15 @@
 .gc-sign label span { display: block; font-size: 1rem; }
 .gc-sign input { box-sizing: border-box; width: 100%; padding: 0.15rem 0; border: 0; border-bottom: 1.5px solid #1b2620; border-radius: 0; background: none; color: inherit; font: inherit; font-size: 1.25rem; }
 .gc-sign input:focus-visible { outline: none; box-shadow: 0 1.5px 0 #1b2620; }
-.gc-sign a { color: inherit; text-underline-offset: 0.2em; }
+/* The "banned list" link: outlined like a second button, so it reads as the thing to press. */
+.gc .gc-rules { display: inline-block; margin-left: 0.7rem; padding: 0.2rem 0.75rem; border: 1.5px solid #1b2620; border-radius: 3px; color: #1b2620; font-size: 1.125rem; text-decoration: none; animation: gc-nudge 0.5s 0.25s both; }
+.gc .gc-rules:hover, .gc .gc-rules:focus-visible { background: #1b2620; color: #eef0e2; }
+/* The list itself: a video over the whole page. */
+.gc-roll { position: fixed; inset: 0; z-index: 40; display: grid; place-content: center; justify-items: end; gap: 0.6rem; background: rgba(20, 28, 23, 0.86); }
+.gc-roll iframe { width: min(92vw, 60rem, 150vh); aspect-ratio: 16 / 9; border: 0; background: #000; }
+.gc .gc-roll button { min-height: 2.75rem; color: #eef0e2; font-size: 1.125rem; text-decoration: underline; text-underline-offset: 0.2em; }
+@keyframes gc-nudge { 0% { opacity: 0; translate: -0.4rem 0; } 100% { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .gc .gc-rules { animation: none; } }
 .gc-sign p { padding: 0.15rem 0 0.35rem; border-bottom: 1.5px solid transparent; }
 
 .gc-tag { position: absolute; z-index: 9; box-sizing: border-box; width: max-content; translate: -50% calc(-100% - 8px); padding: 0.6rem 0.85rem; background: #1b2620; color: #eef0e2; border-radius: 3px; font-size: 1.0625rem; line-height: 1.35; overflow-wrap: anywhere; pointer-events: none; }
