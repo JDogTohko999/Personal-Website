@@ -87,12 +87,12 @@ function OtherThings({ id }) {
 }
 
 export default function Experience() {
-  useTitle('Time spendings');
+  useTitle('Work');
   const [open, setOpen] = useState(false);
   const othersId = useId();
   return (
     <>
-      <h1 className="page-title">Time spendings</h1>
+      <h1 className="page-title">Work</h1>
       <p className="page-lede lede-plain">
         (basically just my <a href={linkedinUrl} {...ext}>linkedin</a>)
       </p>

@@ -3,14 +3,14 @@ import { NavLink, useLocation } from 'react-router-dom';
 
 /*
   The tiny lowercase links, the same words on every page, in Jason's order:
-  now, about, time spendings, writing, places (the URLs stay /involvements and /travels). The account icons (and the calendar for
+  now, about, work, writing, places (the URLs stay /involvements and /travels). The account icons (and the calendar for
   meeting) sit directly under the name instead (SocialIcons, in Home and the inner header).
   (Places and VAISI still have pages at /places and /vaisi; they're just not in the nav.)
 */
 export const PAGES = [
   ['/now', 'now'],
   ['/about', 'about'],
-  ['/involvements', 'time spendings'],
+  ['/involvements', 'work'],
   ['/blog', 'writing'],
   ['/travels', 'places'],
 ];
