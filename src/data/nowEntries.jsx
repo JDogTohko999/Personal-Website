@@ -150,7 +150,7 @@ export const nowEntry = {
         </Tele>.
       </p>
       <p className="pt-2">
-        I went to <Note text={<A href="https://www.aihorizonsforum.org">AI Horizons Forum</A>}>AIHF</Note> this past weekend. I caught up with friends and learned more about California's newly introduced <Note text={CA_BILLS}>AI&nbsp;safety&nbsp;bills</Note>. These bills seem extremely promising at first glance, and I'm now trying to scope out whether I should drop everything to help with the California advocacy efforts behind them. I hope to have written and pushed the impact case for this by tomorrow night. I made a <Note text={PREDICTION}>naive&nbsp;prediction</Note> about this last{' '}
+        I went to <Note text={<A href="https://www.aihorizonsforum.org">AI Horizons Forum</A>}>AIHF</Note> this past weekend. I caught up with friends and learned more about California's newly introduced <Note text={CA_BILLS}>AI&nbsp;safety&nbsp;bills</Note>. These bills seem extremely promising at first glance, and I'm now trying to scope out whether I should drop everything to help with the California advocacy efforts behind them. I hope to have written and pushed the impact case for this by tomorrow night. I made a <Note text={PREDICTION}>bold&nbsp;prediction</Note> about this last{' '}
         <Tele word="night" after=".">night. Let's see how it ages!</Tele>
       </p>
       <p className="pt-2">
