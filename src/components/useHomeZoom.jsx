@@ -5,13 +5,17 @@ import React, { useEffect, useRef, useState } from 'react';
   move that speeds up and slows down, until as much of it as fits is showing. Click him again out
   there and it zooms back in the same way.
 
+  While it moves, nothing is laid out or drawn again: the photo is one layer that the graphics card
+  slides and scales, and React only hears about the start and the end. Keep it that way, or the
+  zoom drops frames on big screens.
+
   Before the first click the page is untouched: Backdrop.jsx draws the photo and this only adds an
   invisible button over him. From click 1 on it draws the full photo (public/bg5) on top, which has
   today's background set into it and everything around it graded to match (scripts/zoom-photo).
   Positions are in pixels of the mirrored film scan (2620x1738); x/y/w/h say where each of the
   Backdrop's crops sits in it, and `at` is the object-position index.css gives that crop.
 */
-const SECONDS = [1.6, 2.6]; // the zoom takes between these, longer the further there is to go
+const SECONDS = [1.1, 1.5]; // the zoom takes between these, longer the further there is to go
 // The cairn, which opens the hidden geocache (src/cache). Out of frame until the photo is zoomed out.
 const CAIRN = { x0: 575, x1: 985, bottom: 1645 };
 const SCAN = { w: 2620, h: 1738 };
@@ -57,81 +61,111 @@ export default function useHomeZoom({ onCairn, cairnTop, onCairnNear, children }
   const settled = useSettled();
   const [asked, setAsked] = useState(false); // he's been clicked at least once
   const [want, setWant] = useState(0); // where the photo is headed: 1 is all the way out, 0 is back in
-  const [out, setOut] = useState(0); // how far out the photo is, 0 to 1
-  const at = useRef(0);
+  const [rest, setRest] = useState(0); // where it has stopped, or null while it moves
+  const at = useRef(0); // how far out it is right now, 0 to 1
   const [loaded, setLoaded] = useState(''); // the full photo that is in
+  const box = useRef(null);
+  const img = useRef(null);
+  const plane = useRef(null);
 
   const aspect = win.w / win.h;
   const tall = aspect <= 4 / 5; // the same switch as Backdrop.jsx
   const crop = tall ? CROPS.tall : CROPS.wide;
   const today = coverWidth(crop, aspect); // how much of the scan the page shows before any click
   const most = coverWidth(SCAN, aspect); // how much the whole scan can show
-  // A click made before the photo is in waits for it.
-  const ready = asked && loaded === crop.full;
   const seconds = clamp((most - today) / 500, ...SECONDS);
+
+  // What the window shows when the photo is n of the way out: the scan pixel in its top left
+  // corner, screen pixels per scan pixel, and how far the caption has risen.
+  const view = (n) => {
+    const eased = n < 0.5 ? 4 * n ** 3 : 1 - (-2 * n + 2) ** 3 / 2; // speeds up, then slows down
+    const viewW = today + (most - today) * eased;
+    const viewH = viewW / aspect;
+    const k = win.w / viewW;
+    // Phones keep him on the spot he has before the click, as far as the photo's edges allow. Wider
+    // windows move him, as it zooms, to where the end shows the photo's bottom edge and the
+    // cairn: what doesn't fit is cut from the sky.
+    const todayLeft = crop.x + (crop.w - today) * crop.at[0];
+    const todayTop = crop.y + (crop.h - today / aspect) * crop.at[1];
+    const fx = (HIKER.x - todayLeft) / today;
+    const fy = (HIKER.y - todayTop) / (today / aspect);
+    const done = tall ? 0 : eased;
+    const endX = (HIKER.x - clamp(HIKER.x - fx * most, 0, Math.min(CAIRN_LEFT, SCAN.w - most))) / most;
+    const endY = (HIKER.y - (SCAN.h - most / aspect)) / (most / aspect);
+    const left = clamp(HIKER.x - (fx + (endX - fx) * done) * viewW, 0, SCAN.w - viewW);
+    const top = clamp(HIKER.y - (fy + (endY - fy) * done) * viewH, 0, SCAN.h - viewH);
+    // On phones the saddle climbs toward the links as the photo zooms out, so the caption rises with it.
+    const rise = tall ? Math.min(0, (HIKER.y - top) * k - fy * win.h) : 0;
+    return { left, top, k, rise };
+  };
+  // The photo is laid out once, at its closest, and only ever shrunk from there, so it stays sharp.
+  const k0 = win.w / today;
+  const place = (n) => {
+    const v = view(n);
+    const move = `translate3d(${-v.left * v.k}px, ${-v.top * v.k}px, 0)`;
+    if (img.current) img.current.style.transform = `${move} scale(${v.k / k0})`;
+    if (plane.current) plane.current.style.transform = `${move} scale(${v.k})`;
+    box.current?.closest('.home')?.style.setProperty('--rise', `${v.rise}px`);
+    return v;
+  };
+  const placeNow = useRef(place);
+  placeNow.current = place;
+
+  // A click made before the photo is in and decoded waits for it.
+  const ready = asked && loaded === crop.full;
   useEffect(() => {
-    if (!ready || at.current === want) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { at.current = want; setOut(want); return undefined; }
+    if (!ready || at.current === want) { if (ready) setRest(want); return undefined; }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { at.current = want; placeNow.current(want); setRest(want); return undefined; }
+    setRest(null);
     let id; let last = performance.now();
     const step = (now) => {
       const moved = Math.min(now - last, 50) / 1000 / seconds; // a stalled frame doesn't skip ahead
       at.current = want ? Math.min(1, at.current + moved) : Math.max(0, at.current - moved);
       last = now;
-      setOut(at.current);
-      if (at.current !== want) id = requestAnimationFrame(step);
+      placeNow.current(at.current);
+      if (at.current === want) setRest(want);
+      else id = requestAnimationFrame(step);
     };
     id = requestAnimationFrame(step);
     return () => cancelAnimationFrame(id);
   }, [ready, seconds, want]);
-  const n = ready ? out : 0;
-  const eased = n < 0.5 ? 4 * n ** 3 : 1 - (-2 * n + 2) ** 3 / 2; // speeds up, then slows down
 
-  const viewW = today + (most - today) * eased;
-  const viewH = viewW / aspect;
-  const k = win.w / viewW; // screen pixels per scan pixel
-  // Phones keep him on the spot he has before the click, as far as the photo's edges allow. Wider
-  // windows move him, as it zooms, to where the end shows the photo's bottom edge and the
-  // cairn: what doesn't fit is cut from the sky.
-  const todayLeft = crop.x + (crop.w - today) * crop.at[0];
-  const todayTop = crop.y + (crop.h - today / aspect) * crop.at[1];
-  const fx = (HIKER.x - todayLeft) / today;
-  const fy = (HIKER.y - todayTop) / (today / aspect);
-  const done = tall ? 0 : eased;
-  const endX = (HIKER.x - clamp(HIKER.x - fx * most, 0, Math.min(CAIRN_LEFT, SCAN.w - most))) / most;
-  const endY = (HIKER.y - (SCAN.h - most / aspect)) / (most / aspect);
-  const left = clamp(HIKER.x - (fx + (endX - fx) * done) * viewW, 0, SCAN.w - viewW);
-  const top = clamp(HIKER.y - (fy + (endY - fy) * done) * viewH, 0, SCAN.h - viewH);
+  const n = rest ?? at.current;
+  const { left, top, k, rise } = view(ready ? n : 0);
+  useEffect(() => { placeNow.current(ready ? at.current : 0); }); // after a resize or a re-render, back where it was
 
-  // On phones the saddle climbs toward the links as the photo zooms out, so the caption rises with it.
-  const rise = tall ? Math.min(0, (HIKER.y - top) * k - fy * win.h) : 0;
+  // The stones on the saddle are held still while the photo moves, so drawing them can't stall it.
+  const held = useRef(children);
+  if (rest !== null) held.current = children;
 
   // The button hugs him; index.css gives it a roomier invisible tap area for fingers.
   const w = HIKER.w * k + 8;
   const h = HIKER.h * k + 8;
   const c = { left: (CAIRN.x0 - left) * k, top: (cairnTop - top) * k, width: (CAIRN.x1 - CAIRN.x0) * k, height: (CAIRN.bottom - cairnTop) * k };
-  const cairnShows = n >= 1 && c.left > -c.width * 0.3 && c.top + c.height * 0.6 < win.h;
-  const near = n > 0 && !tall;
-  useEffect(() => { if (near) onCairnNear?.(); }, [near, onCairnNear]); // time to fetch the stones
+  const cairnShows = ready && rest === 1 && c.left > -c.width * 0.3 && c.top + c.height * 0.6 < win.h;
+  const warm = () => { if (!tall) onCairnNear?.(); }; // time to fetch the stones: before the click, not during the zoom
   const layer = (
     <>
       {(settled || asked) && (
-        <div className="zoomed" data-on={n > 0 || undefined} aria-hidden="true">
+        <div className="zoomed" ref={box} data-on={(ready && rest !== 0) || undefined} aria-hidden="true">
           <img
-            key={crop.full} src={crop.full} alt="" draggable={false} onLoad={() => setLoaded(crop.full)}
-            style={{ left: -left * k, top: -top * k, width: SCAN.w * k, height: SCAN.h * k }}
+            key={crop.full} ref={img} src={crop.full} alt="" draggable={false}
+            onLoad={(e) => { const el = e.currentTarget; (el.decode ? el.decode().catch(() => {}) : Promise.resolve()).then(() => setLoaded(crop.full)); }}
+            style={{ width: SCAN.w * k0, height: SCAN.h * k0 }}
           />
-          <div className="zoomed-plane" style={{ transform: `translate(${-left * k}px, ${-top * k}px) scale(${k})` }}>{children}</div>
+          <div className="zoomed-plane" ref={plane}>{held.current}</div>
           <div className="grain" />
         </div>
       )}
-      {n === want && most > today && (
+      {rest !== null && most > today && (
         <button
-          type="button" className="zoom-me" data-outline={SHOW_OUTLINE() || undefined} aria-label={want ? 'Zoom the photo back in' : 'Zoom the photo out'} onClick={() => { setAsked(true); setWant(want ? 0 : 1); }}
+          type="button" className="zoom-me" data-outline={SHOW_OUTLINE() || undefined} aria-label={want ? 'Zoom the photo back in' : 'Zoom the photo out'}
+          onPointerEnter={warm} onFocus={warm} onClick={() => { warm(); setAsked(true); setWant(want ? 0 : 1); }}
           style={{ left: (HIKER.x - left) * k - w / 2, top: (HIKER.y - top) * k - h / 2, width: w, height: h }}
         />
       )}
       {cairnShows && <button type="button" className="cairn-me" data-outline={SHOW_OUTLINE() || undefined} aria-label="A cairn" onClick={onCairn} style={c} />}
     </>
   );
-  return { layer, rise, frame: { left, top, k, full: crop.full } };
+  return { layer, frame: { left, top, k, full: crop.full } };
 }

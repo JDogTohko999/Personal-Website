@@ -20,14 +20,14 @@ export default function Home() {
   const cairn = useCairn(); // the stones visitors have left, drawn on the saddle too
   const [tucked, setTucked] = useState(false);
   // Click Jason on the saddle and the photo zooms out, until the cairn shows.
-  const { layer, rise, frame } = useHomeZoom({
+  const { layer, frame } = useHomeZoom({
     onCairn: () => go('/cache'), onCairnNear: cairn.load, cairnTop: topOf(cairn.stones),
     children: <Stones list={cairn.stones} art={cairn.art} />,
   });
   return (
     <main id="content" className="home">
       <div inert={inCache ? '' : undefined}>{layer}</div>
-      <div className="caption veil" data-away={(inCache && !tucked) || undefined} inert={inCache ? '' : undefined} style={rise ? { translate: `0 ${rise}px` } : undefined}>
+      <div className="caption veil" data-away={(inCache && !tucked) || undefined} inert={inCache ? '' : undefined} style={{ translate: '0 var(--rise, 0px)' }}>
         <h1 className="caption-name">{profile.name}</h1>
         <SocialIcons className="socials--name" />
         <SkyNav className="sky-nav-stack" />

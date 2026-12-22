@@ -320,7 +320,7 @@ html[data-page='home'] body { overflow: hidden; }
 
 .zoomed { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
 .zoomed[data-on] { visibility: visible; }
-.zoomed img { position: absolute; max-width: none; user-select: none; }
+.zoomed img { position: absolute; left: 0; top: 0; max-width: none; user-select: none; transform-origin: 0 0; will-change: transform; }
 .zoom-me {
   position: absolute; z-index: 1; padding: 0; border: 0; border-radius: 50%; background: none;
   cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
@@ -330,7 +330,7 @@ html[data-page='home'] body { overflow: hidden; }
   width: max(100%, 28px); height: max(100%, 28px);
 }
 @media (pointer: coarse) { .zoom-me::before { width: max(100%, 44px); height: max(100%, 44px); } }
-.zoomed-plane { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.zoomed-plane { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 .cairn-me { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .caption { transition: opacity 0.4s; }
 .caption[data-away] { opacity: 0; z-index: 6; }
