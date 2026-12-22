@@ -146,7 +146,7 @@ export const nowEntry = {
         I'm currently sitting in the MAIA{' '}
         <Tele word="office">
           office. <Note text="two of the most sociable and AGI-pilled people I know, such a fun — and productivity-sucking — combo 😁">Thomas and David</Note>{' '}
-          are in the other room <Tele word="chatting">chatting. Whatever they're talking about is probably sci-fi to most people</Tele>
+          are in the other room <Tele word="chatting">chatting. Whatever they're talking about probably sounds completely sci-fi to most people</Tele>
         </Tele>.
       </p>
       <p className="pt-2">
