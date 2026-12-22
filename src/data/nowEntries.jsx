@@ -84,7 +84,7 @@ const ImageLink = ({ children, images }) => {
   );
 };
 
-// The three bills (all introduced Dec 7, 2026), then two explainers.
+// The three bills (all introduced Dec 7, 2026), then two explainers (Zvi; the Dec 21 80,000 Hours episode).
 const A = ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 const bill = (id) => `https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280${id}`;
 const CA_BILLS = (
@@ -93,7 +93,7 @@ const CA_BILLS = (
     <br />
     <A href="https://thezvi.substack.com/p/rtfb-california-bills-ab-1-and-sb">Write-up by Zvi</A>
     <br />
-    <A href="https://80000hours.org/podcast/episodes/california-state-ai-governance-plan/">15-minute video explainer from Rob Wiblin</A>
+    <A href="https://80000hours.org/podcast/episodes/nick-beckstead-california-ai-regulation/">80,000 Hours podcast with Nick Beckstead, a co-sponsor</A>
   </>
 );
 const PREDICTION = (
