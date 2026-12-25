@@ -16,9 +16,6 @@ const ICONS = {
   substack: (
     <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" />
   ),
-  x: (
-    <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z" />
-  ),
   instagram: (
     <>
       <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="5.5" fill="none" stroke="currentColor" strokeWidth="2.2" />
@@ -58,7 +55,6 @@ export const ACCOUNTS = [
   { id: 'linkedin', label: 'LinkedIn', href: links.linkedin },
   { id: 'meet', label: 'Meet with me', href: links.savvycal, aria: 'Meet with me: book a time on SavvyCal' },
   { id: 'substack', label: 'Substack', href: links.substack },
-  { id: 'x', label: 'X (Twitter)', href: 'https://x.com/JasonChin098' },
   { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/jasonchin999/' },
   { id: 'spotify', label: 'Spotify', href: 'https://open.spotify.com/user/jdog152nj?si=2e6a32bd30434630' },
   { id: 'curius', label: 'Curius', href: 'https://curius.app/jason-chin' },
