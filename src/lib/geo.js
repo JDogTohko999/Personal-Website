@@ -13,7 +13,7 @@ import { geoUrl, cities, getCountryCategory } from '../data/places.js';
     splitOverseas(features)  splits French Guiana off France (see below)
     DRAW_LAST         feature ids to paint after the rest (overlapped outlines)
     categoryOf(feature)      'visited' | 'goingSoon' | 'bucketList' | null, safe for split pieces
-    loadWorld()       Promise<GeoJSON Feature[]> of countries, fetched once and shared
+    loadWorld(detail) Promise<GeoJSON Feature[]> of countries, fetched once and shared ('110m' or '50m')
 */
 
 // ISO_A3 -> [continent, display name] for every country with a pin.
@@ -117,20 +117,21 @@ export const DRAW_LAST = new Set(['732']);
 const PIECES = new Set([...Object.values(OVERSEAS), ...Object.values(CUTS)].map((r) => r.id));
 export const categoryOf = (f) => (PIECES.has(f.id) ? null : getCountryCategory(f));
 
-// The world, fetched once and shared by every map/globe on the page.
-let worldPromise;
-export function loadWorld() {
-  if (!worldPromise) {
-    worldPromise = fetch(geoUrl)
+// The world, fetched once per detail level and shared by every map/globe on the page.
+// '110m' is the light outline; '50m' is the finer one the flat map uses when zoomed in.
+const worlds = {};
+export function loadWorld(detail = '110m') {
+  if (!worlds[detail]) {
+    worlds[detail] = fetch(geoUrl.replace('110m', detail))
       .then((r) => {
         if (!r.ok) throw new Error(`world map: ${r.status}`);
         return r.json();
       })
       .then((topo) => splitOverseas(feature(topo, topo.objects.countries).features))
       .catch((err) => {
-        worldPromise = undefined; // let a later visit retry
+        delete worlds[detail]; // let a later visit retry
         throw err;
       });
   }
-  return worldPromise;
+  return worlds[detail];
 }

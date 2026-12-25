@@ -25,7 +25,7 @@ npm run build
 | `src/theme/useTheme.js` | `ThemeProvider`, `useTheme()`, `palettes`, plain `setTheme()`/`cycle()`; the no-flash scripts live in `index.html`. |
 | `src/theme/PaletteSwitcher.jsx` | Minimal reference switcher: round swatches in an accessible radiogroup. |
 | `src/components/TourGlobe.jsx` | The touring globe (API below). |
-| `src/components/tourMotion.js` | The globe's camera path (pure functions: legs, van Wijk zoom, blending). |
+| `src/components/tourMotion.js` | The globe's camera path (pure functions: legs at a steady zoom, blending). |
 | `scripts/check-contrast.mjs` | Parses `themes.css`, prints every text pair's contrast, fails below 4.5:1. |
 | `src/components/webImage.js` | `full()`, `thumb()`, `tiny()`, `srcSet()` for web-sized photo copies. |
 | `src/components/Lightbox.jsx` | Minimal full-image overlay (Esc closes, arrows step). |
@@ -204,10 +204,7 @@ Ref handle: `flyTo(idOrPlace)`, `next()`, `prev()`, `pause()`, `play()`.
 
 **Motion.** The camera drifts continuously through the tour places in order and never stops at
 one. Each leg is a single path (`tourMotion.js`): `d3.geoInterpolate` along the great circle for
-the rotation, and van Wijk & Nuij's smooth zoom (the path behind `d3.interpolateZoom`, with
-u = arc length and w = 2/zoom, ρ = 1.5) so it zooms out further on longer legs (to ~1.5 for
-Marrakesh → Kingston, ~2.4 for short hops; very short hops are treated as 0.6 rad so every leg
-breathes out a little). Progress eases in and out over the leg, and consecutive legs overlap by
+the rotation, and the zoom is held steady, so the camera never pulls out and back in between places. Progress eases in and out over the leg, and consecutive legs overlap by
 0.4 × `legMs` and are cross-faded with a smoothstep weight, so the camera rounds each place (peak
 zoom ~3.5) with continuous velocity. In a Node simulation of the default tour the perceived
 speed never reaches zero (slowest ~0.025 vs a median of 0.23 globe-widths/s, at the apex of the

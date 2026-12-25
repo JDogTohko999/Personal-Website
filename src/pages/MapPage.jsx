@@ -1,102 +1,80 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import React, { useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import TourGlobe from '../components/TourGlobe.jsx';
+import MapKey from '../components/MapKey.jsx';
 import Photos from '../components/Photos.jsx';
-import { cities, homePlace, tourPlaces } from '../data/places.js';
+import { cities } from '../data/places.js';
 import { placesByCountry } from '../lib/geo.js';
 import useTitle from '../lib/useTitle.js';
 
 /*
-  /places (alias /map). The framed globe drifts through the tour; under it, the place it is
-  passing and what Jason wrote about it; then every place, a word each, grouped by country.
-  Picking a word or a pin sets ?place=<id>, flies there and stays. The Bay has photos.
-  ?motion=reduce forces the reduced-motion path. Structure borrowed from hearth's MapPage.
-
-  The text under the globe follows the drift but is not a live region (the globe announces
-  only places the visitor asked for); between places it dims rather than going stale.
+  /places (nav: "places", at /travels). A globe to turn by hand; under it, the picked place with what
+  Jason wrote and its photos; then every place, grouped by country. Picking a word or a dot sets
+  ?place=<id> and turns the globe there. Nothing moves on its own: Jason dropped the tour (Dec 2026).
+  ?motion=reduce forces the reduced-motion path. The flat map is kept in Places.jsx (/places/flat, dev).
 */
 const finePointer = () => typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches;
 const stillMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function Moving({ moving, onChange }) {
-  useEffect(() => { onChange(moving); }, [moving, onChange]);
-  return null;
-}
 
 export default function MapPage() {
   useTitle('Places');
   const [params, setParams] = useSearchParams();
   const globe = useRef(null);
   const figure = useRef(null);
-  const [stop, setStop] = useState(homePlace || tourPlaces[0] || cities[0]);
-  const [paused, setPaused] = useState(false);
-  const [moving, setMoving] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
 
   const selectedId = Number(params.get('place')) || null;
   const selected = cities.find((c) => c.id === selectedId) || null;
-  const shown = selected || stop;
   const forced = params.get('motion') === 'reduce' ? true : undefined;
-  const still = forced || stillMotion();
 
   const pick = (place) => {
     const next = new URLSearchParams(params);
     if (place) next.set('place', String(place.id));
     else next.delete('place');
     setParams(next, { replace: true, preventScrollReset: true });
-    if (place) figure.current?.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+    if (place) figure.current?.scrollIntoView({ block: 'nearest', behavior: forced || stillMotion() ? 'auto' : 'smooth' });
   };
-  const step = (dir) => {
-    if (dir > 0) globe.current?.next();
-    else globe.current?.prev();
+  const showAll = () => {
     if (selected) pick(null);
-  };
-  const arrive = (place) => {
-    setStop(place);
-    if (selected && place && place.id !== selected.id) pick(null);
-  };
-  const toggle = () => {
-    if (paused) globe.current?.play();
-    else globe.current?.pause();
-    setPaused(!paused);
+    globe.current?.whole();
   };
 
   return (
     <>
       <h1 className="page-title" style={{ marginBottom: '0.5rem' }}>Places</h1>
       <p className="travels-note">In progress, more info to be added soon.</p>
-      <ul className="plain map-key map-key--top" aria-label="Map colours">
-        <li><i style={{ background: 'var(--globe-glow)' }} />been</li>
-        <li><i style={{ background: 'var(--globe-bucket)' }} />someday</li>
-      </ul>
+      {import.meta.env.DEV && (
+        <p className="map-controls map-trying">
+          <span>only on your Mac:</span>
+          <Link to="/places/flat">flat map</Link>
+          <Link to={selected ? `/places/edit?place=${selected.id}` : '/places/edit'}>add info and photos</Link>
+        </p>
+      )}
+      <MapKey />
 
       <figure ref={figure} style={{ margin: 0 }}>
         <TourGlobe
           ref={globe}
+          tour={false}
           aspect="4 / 3"
           showControls={false}
+          showCaption={false}
           classNames={{ frame: 'globe-frame' }}
           zoomable={finePointer()}
           reducedMotion={forced}
           selectedId={selected ? selected.id : null}
-          onStop={arrive}
           onPick={pick}
-          renderCaption={(_, { moving: m }) => <Moving moving={m} onChange={setMoving} />}
+          onZoomed={setZoomed}
         />
         <figcaption>
-          <p className="map-controls">
-            <button type="button" className="word" onClick={() => step(-1)}>previous</button>
-            <button type="button" className="word" onClick={() => step(1)}>next</button>
-            {!still && (selected ? (
-              <button type="button" className="word" onClick={() => pick(null)}>back to the tour</button>
-            ) : (
-              <button type="button" className="word" onClick={toggle}>{paused ? 'play' : 'pause'}</button>
-            ))}
+          <p className="map-controls" style={{ visibility: zoomed ? undefined : 'hidden' }}>
+            <button type="button" className="word" onClick={showAll}>whole globe</button>
           </p>
-          {shown && (
-            <div className="map-shown" data-moving={(!selected && moving) || undefined}>
-              <h2 className="map-place">{shown.name}</h2>
-              <p>{shown.description}</p>
-              {shown.images?.length > 0 && <Photos images={shown.images} alt={shown.name} />}
+          {selected && (
+            <div className="map-shown">
+              <h2 className="map-place">{selected.name}</h2>
+              {selected.description.split(/\n+/).map((p, i) => <p key={i} className="map-text">{p}</p>)}
+              {selected.images.length > 0 && <Photos key={selected.id} images={selected.images} alt={selected.name} />}
             </div>
           )}
         </figcaption>

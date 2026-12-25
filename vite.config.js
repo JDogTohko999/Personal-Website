@@ -1,8 +1,10 @@
+import { existsSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { fileStore, handleCairn } from "./server/cairn.js";
+import { placesApi } from "./server/places.js";
 
 // On the dev server /api/cairn (the hidden geocache) keeps its stones in .data/. Delete that
 // folder to start over. The live site runs the same code from api/cairn.js with a real database.
@@ -26,8 +28,20 @@ const cairnApi = {
   },
 };
 
+// /api/places saves what Jason adds on /places/edit into the files here.
+// src/local/server.js, if there is one, is kept only on this computer. Dev server only.
+const placesEditor = {
+  name: "places-editor",
+  apply: "serve",
+  async configureServer(server) {
+    server.middlewares.use("/api/places", placesApi(fileURLToPath(new URL(".", import.meta.url))));
+    const local = new URL("src/local/server.js", import.meta.url);
+    if (existsSync(local)) (await import(local.href)).default(server);
+  },
+};
+
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), cairnApi],
+  plugins: [react(), cairnApi, placesEditor],
   server: { watch: { ignored: ["**/.data/**"] } },
 });

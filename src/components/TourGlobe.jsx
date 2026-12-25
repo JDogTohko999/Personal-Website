@@ -2,6 +2,7 @@ import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef, useSt
 import { geoCentroid, geoDistance, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo';
 import { cities, homePlace, tourPlaces as defaultTour } from '../data/places.js';
 import { DRAW_LAST, categoryOf, loadWorld } from '../lib/geo.js';
+import wheelOwner from '../lib/wheelOwner.js';
 import { copyCam, evalPlan, makePlan, nearestNext, targetIndex } from './tourMotion.js';
 
 /**
@@ -10,13 +11,14 @@ import { copyCam, evalPlan, makePlan, nearestNext, targetIndex } from './tourMot
  * By default the sphere sits in a framed rectangle (a camera looking at a globe): zoomed out, the
  * whole sphere fits with a margin; zoomed in, it grows past the frame and is cropped by it. The
  * camera moves continuously from place to place, never stopping: each leg zooms out, travels and
- * zooms in along one smooth path (great circle + van Wijk zoom, see ./tourMotion.js), and
+ * zooms in along one smooth path (great circle at a steady zoom, see ./tourMotion.js), and
  * consecutive legs overlap so the velocity never drops to zero. The caption changes as the camera
  * passes closest to each place, then fades. Colours come from the --globe-* tokens and update
  * live when data-theme changes.
  *
  * Props (all optional):
- * @param {boolean}  tour=true          Run the automatic tour.
+ * @param {boolean}  tour=true          Run the automatic tour. false: the globe stays put until it is
+ *                                      dragged or a place is picked, and arrow keys turn it.
  * @param {object[]} places=cities      Pins to draw ({ id, name, coordinates:[lon,lat], description }).
  * @param {object[]} tourPlaces         Places to drift through, in order (default: places.js `tourPlaces`).
  * @param {boolean}  frame=true         Draw inside a framed rectangle. false: the old frameless disc.
@@ -40,7 +42,8 @@ import { copyCam, evalPlan, makePlan, nearestNext, targetIndex } from './tourMot
  *                                      (Name kept from the version that stopped.)
  * @param {function} onPick             (place) when a pin is clicked/tapped (not on drags).
  * @param {number}   selectedId         Fly to this place and stay; null resumes the tour.
- * @param {number}   homeId             Pin drawn as home (default: the `home: true` place).
+ * @param {function} onZoomed           (boolean) when the globe goes in from, or back to, its whole view.
+ * @param {number}   homeId             The place a reduced-motion tour sits on (default: the `home: true` place).
  * @param {boolean}  reducedMotion      Override prefers-reduced-motion (true/false); default follows it.
  * @param {string}   className          Root element class.
  * @param {object}   classNames         Slots { frame, caption, captionTitle, captionText, controls,
@@ -50,7 +53,9 @@ import { copyCam, evalPlan, makePlan, nearestNext, targetIndex } from './tourMot
  * @param {object}   style              Root inline style (e.g. { height: 480, aspectRatio: 'auto' }).
  * @param {string}   ariaLabel          Accessible name (a default describing the tour is used).
  *
- * Ref handle: { flyTo(idOrPlace), next(), prev(), pause(), play() }.
+ * Pins: places with `lived` in one colour, the rest in another. Bucket list countries are only filled.
+ *
+ * Ref handle: { whole(), flyTo(idOrPlace), next(), prev(), pause(), play() }.
  *
  * Behaviour: hovering eases the drift down to a slow crawl (HOVER_RATE) and back up when the
  * pointer leaves, but a flight the visitor asked for (pin, prev/next, flyTo, selection) always
@@ -72,17 +77,17 @@ import { copyCam, evalPlan, makePlan, nearestNext, targetIndex } from './tourMot
 const CATS = ['base', 'bucketList', 'goingSoon', 'visited'];
 const TOKENS = {
   ocean: '--globe-ocean', base: '--globe-land', visited: '--globe-visited', goingSoon: '--globe-going',
-  bucketList: '--globe-bucket', border: '--globe-border', pin: '--globe-pin', home: '--globe-pin-home',
+  bucketList: '--globe-bucket', border: '--globe-border', pin: '--globe-pin', lived: '--globe-pin-home',
   halo: '--globe-halo', limb: '--globe-limb', glow: '--globe-glow',
 };
 const FALLBACK = {
   ocean: '#fefae1', base: '#e8c998', visited: '#c29665', goingSoon: '#8b8a5a', bucketList: '#d9b28f',
-  border: '#f9ead5', pin: '#752c13', home: '#4e5230', halo: 'rgba(0,0,0,0.08)', limb: 'rgba(0,0,0,0.07)',
+  border: '#f9ead5', pin: '#752c13', lived: '#4e5230', halo: 'rgba(0,0,0,0.08)', limb: 'rgba(0,0,0,0.07)',
   glow: '',
 };
 // Glow mode (set --globe-glow to a hex colour): visited countries keep the plain land colour and
-// each city glows softly inside its own country instead, the live site's idea. Unset = fills.
-const GLOW_DEG = 9;            // halo radius on the sphere
+// each place Jason has lived glows softly inside its own country instead. Unset = fills.
+const GLOW_DEG = 2.5;            // halo radius on the sphere
 const GLOW_STOPS = [[0, 0.9], [0.3, 0.6], [0.62, 0.22], [1, 0]];
 const hexA = (hex, a) => {
   const h = hex.replace('#', '');
@@ -91,6 +96,7 @@ const hexA = (hex, a) => {
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
 };
 const MAX_TILT = 75;
+const OPENING = { lon: -50, lat: 28, k: 1 }; // without the tour: the Americas and Europe both in view
 const HOVER_RATE = 0.12;       // hover: ease down to 12% speed (a crawl), not a stop
 const RATE_TAU = 450;          // ms time constant for easing the speed up/down
 const HOVER_RESUME_MS = 1200;
@@ -136,9 +142,9 @@ function prepareWorld(features) {
     const cv = new Float64Array(3);
     toXYZ(c[0], c[1], cv, 0);
     const cat = categoryOf(f) || 'base';
-    // Cities inside this country, as unit vectors, for glow mode.
+    // Places lived in inside this country, as unit vectors, for glow mode.
     const here = cat === 'visited'
-      ? cities.filter((ct) => (ct.countryCode[1] || ct.countryCode[0]) === f.id || ct.countryCode[0] === f.properties?.ISO_A3)
+      ? cities.filter((ct) => ct.lived && ((ct.countryCode[1] || ct.countryCode[0]) === f.id || ct.countryCode[0] === f.properties?.ISO_A3))
       : [];
     const glow = new Float64Array(here.length * 3);
     here.forEach((ct, i) => toXYZ(ct.coordinates[0], ct.coordinates[1], glow, i * 3));
@@ -186,6 +192,7 @@ const TourGlobe = forwardRef(function TourGlobe(
     renderCaption,
     onStop,
     onPick,
+    onZoomed,
     selectedId = null,
     homeId = homePlace?.id,
     reducedMotion,
@@ -206,7 +213,7 @@ const TourGlobe = forwardRef(function TourGlobe(
   const [failed, setFailed] = useState(false);
 
   const propsRef = useRef({});
-  propsRef.current = { tour, places, tourPlaces, legMs, flyMs, zoomIn, maxZoom, interactive, zoomable, onStop, onPick, homeId, frame };
+  propsRef.current = { tour, places, tourPlaces, legMs, flyMs, zoomIn, maxZoom, interactive, zoomable, onStop, onPick, onZoomed, homeId, frame };
 
   const home = places.find((p) => p.id === homeId) || tourPlaces[0] || places[0];
 
@@ -218,12 +225,12 @@ const TourGlobe = forwardRef(function TourGlobe(
     s.current = {
       reduced,
       // Reduced: sit on home, zoomed in. Otherwise start zoomed out, a little east of the first place.
-      cam: reduced && home
+      cam: !tour ? { ...OPENING } : reduced && home
         ? { lon: home.coordinates[0], lat: home.coordinates[1], k: zoomIn }
         : { lon: (first?.coordinates[0] ?? 0) + 35, lat: 15, k: 1 },
       drawn: { lon: NaN, lat: NaN, k: NaN },
       clock: 0, rate: 1, plan: null, started: false, introAt: 0, capFadeAt: 0, capPlace: null, boostUntil: -1,
-      vel: [0, 0], drag: null, pinch: null, pointers: new Map(),
+      vel: [0, 0], zoomed: false, pins: [], drag: null, pinch: null, pointers: new Map(),
       hovering: false, manual: false, resumeAt: 0, userPaused: false, pinned: null,
       hover: null, screen: [], screenN: 0, world: null, pinVecs: null, colors: FALLBACK, grad: null,
       size: { w: 0, h: 0, dpr: 1 }, dirty: true, pinsDirty: true, visible: true,
@@ -298,7 +305,17 @@ const TourGlobe = forwardRef(function TourGlobe(
     if (!v && st.plan?.terminal && !st.pinned) st.plan = null; // resume the tour from here
   };
 
+  // Ease back out to the whole globe, staying over the same spot.
+  const whole = () => {
+    st.plan = null;
+    st.vel = [0, 0];
+    st.manual = true;
+    st.resumeAt = performance.now() + MANUAL_RESUME_MS;
+    st.zoom = { k: 1, x: st.size.w / 2, y: st.size.h / 2, tau: 220 };
+  };
+
   useImperativeHandle(ref, () => ({
+    whole,
     flyTo(idOrPlace) {
       const place = typeof idOrPlace === 'object' ? idOrPlace : propsRef.current.places.find((p) => p.id === idOrPlace);
       flyToPlace(place, false);
@@ -325,16 +342,18 @@ const TourGlobe = forwardRef(function TourGlobe(
 
   useEffect(() => { if (reducedMotion != null) st.reduced = reducedMotion; st.pinsDirty = true; }, [reducedMotion, st]);
   useEffect(() => {
-    st.pinVecs = new Float64Array(places.length * 3);
-    places.forEach((p, i) => toXYZ(p.coordinates[0], p.coordinates[1], st.pinVecs, i * 3));
-    st.screen = places.map(() => ({ pin: null, x: 0, y: 0 }));
+    // Later pins are painted over earlier ones.
+    st.pins = [...places.filter((p) => !p.lived), ...places.filter((p) => p.lived)];
+    st.pinVecs = new Float64Array(st.pins.length * 3);
+    st.pins.forEach((p, i) => toXYZ(p.coordinates[0], p.coordinates[1], st.pinVecs, i * 3));
+    st.screen = st.pins.map(() => ({ pin: null, x: 0, y: 0 }));
     st.pinsDirty = true;
   }, [places, homeId, st]);
   useEffect(() => { st.dirty = true; }, [frame, st]);
 
   // Under reduced motion, show home's caption straight away.
   useEffect(() => {
-    if (st.reduced && home && !st.pinned) passed(home, false);
+    if (tour && st.reduced && home && !st.pinned) passed(home, false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -543,7 +562,6 @@ const TourGlobe = forwardRef(function TourGlobe(
 
     const drawPins = () => {
       const { w, h, dpr } = st.size;
-      const p = propsRef.current;
       const C = st.colors;
       const ctx = tctx;
       const { cx, cy, r, Ex, Ey, Nx, Ny, Nz, Cx, Cy, Cz } = V;
@@ -556,18 +574,18 @@ const TourGlobe = forwardRef(function TourGlobe(
       let n = 0;
       let label = null;
       const minDepth = Math.sin(0.03); // hide pins right at the horizon
-      for (let i = 0; i < p.places.length; i++) {
+      for (let i = 0; i < st.pins.length; i++) {
         const x3 = pv[i * 3]; const y3 = pv[i * 3 + 1]; const z3 = pv[i * 3 + 2];
         const depth = x3 * Cx + y3 * Cy + z3 * Cz;
         if (depth < minDepth) continue;
         const x = cx + r * (x3 * Ex + y3 * Ey);
         const y = cy - r * (x3 * Nx + y3 * Ny + z3 * Nz);
         if (x < -20 || y < -20 || x > w + 20 || y > h + 20) continue;
-        const pin = p.places[i];
-        const isHome = pin.id === p.homeId;
+        const pin = st.pins[i];
+        const fill = pin.lived ? C.lived : C.pin;
         const isCur = current && pin.id === current.id;
         const isHover = st.hover && st.hover.id === pin.id;
-        const pr = (isHome ? 4.6 : 3.3) * scale * (isHover ? 1.3 : 1);
+        const pr = (pin.lived ? 4.2 : 3.3) * scale * (isHover ? 1.3 : 1);
         const sp = st.screen[n++];
         sp.pin = pin; sp.x = x; sp.y = y;
         ctx.globalAlpha = clamp((Math.PI / 2 - Math.acos(depth)) / 0.3, 0.3, 1);
@@ -577,13 +595,13 @@ const TourGlobe = forwardRef(function TourGlobe(
         ctx.fill();
         ctx.beginPath();
         ctx.arc(x, y, pr, 0, Math.PI * 2);
-        ctx.fillStyle = isHome ? C.home : C.pin;
+        ctx.fillStyle = fill;
         ctx.fill();
         if (isCur) {
           ctx.beginPath();
           ctx.arc(x, y, pr + 5, 0, Math.PI * 2);
           ctx.lineWidth = 1.3;
-          ctx.strokeStyle = isHome ? C.home : C.pin;
+          ctx.strokeStyle = fill;
           ctx.stroke();
         }
         ctx.globalAlpha = 1;
@@ -615,6 +633,8 @@ const TourGlobe = forwardRef(function TourGlobe(
     const render = () => {
       const c = st.cam; const d = st.drawn;
       if (c.lon !== d.lon || c.lat !== d.lat || c.k !== d.k) { st.dirty = true; copyCam(c, d); }
+      const zoomed = c.k > 1.05;
+      if (zoomed !== st.zoomed) { st.zoomed = zoomed; propsRef.current.onZoomed?.(zoomed); }
       if (!st.dirty && !st.pinsDirty) return false;
       setView();
       if (st.dirty) { drawMap(); st.dirty = false; }
@@ -645,6 +665,25 @@ const TourGlobe = forwardRef(function TourGlobe(
       const dt = clamp(raw, 0, 60);                 // physics (inertia, speed easing)
       const tdt = raw > 200 ? 1000 / 60 : raw;       // tour clock: a long gap never jumps the camera
       const p = propsRef.current;
+
+      // The wheel sets a zoom to ease towards, turning the globe to keep what's under the cursor there.
+      if (st.zoom && (!st.manual || st.drag || st.pinch)) st.zoom = null;
+      if (st.zoom) {
+        const { k, x, y } = st.zoom;
+        setView();
+        const was = projection.invert([x, y]);
+        const near = Math.abs(Math.log(k / st.cam.k)) < 0.003;
+        st.cam.k = near || st.reduced ? k : st.cam.k * (k / st.cam.k) ** (1 - Math.exp(-dt / (st.zoom.tau || 70)));
+        setView();
+        const is = projection.invert([x, y]);
+        const onDisc = Math.hypot(x - V.cx, y - V.cy) < V.r * 0.85;
+        if (onDisc && was && is && was.every(Number.isFinite) && is.every(Number.isFinite)) {
+          st.cam.lon += ((was[0] - is[0] + 540) % 360) - 180;
+          st.cam.lat = clamp(st.cam.lat + was[1] - is[1], -MAX_TILT, MAX_TILT);
+        }
+        st.resumeAt = now + MANUAL_RESUME_MS;
+        if (near || st.reduced) st.zoom = null;
+      }
 
       if (st.drag || st.pinch) {
         // the visitor is steering
@@ -835,20 +874,26 @@ const TourGlobe = forwardRef(function TourGlobe(
       if (st.hover) { st.hover = null; st.pinsDirty = true; }
     };
 
+    const owner = wheelOwner(() => st.cam.k < 1.02 && !(st.zoom?.k > 1.02));
     const wheel = (e) => {
       const p = propsRef.current;
       if (!p.zoomable || !p.interactive) return;
       const [x, y] = local(e);
-      if (!onGlobe(x, y)) return;
+      if (!onGlobe(x, y) || owner.isPages(e)) return;
       e.preventDefault();
       takeOver();
-      st.cam.k = clamp(st.cam.k * Math.exp(-e.deltaY * 0.0015), 1, p.maxZoom);
+      const turned = clamp(e.deltaY * (e.deltaMode === 1 ? 16 : 1), -120, 120);
+      const goal = clamp((st.zoom ? st.zoom.k : st.cam.k) * Math.exp(-turned * (e.ctrlKey ? 0.01 : 0.002)), 1, p.maxZoom);
+      st.zoom = { k: goal, x, y };
     };
 
     const key = (e) => {
       const p = propsRef.current;
       if (!p.interactive || e.altKey || e.ctrlKey || e.metaKey) return;
-      if (e.key === 'ArrowRight') step(1);
+      if (!p.tour && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        takeOver();
+        st.cam.lon += (e.key === 'ArrowRight' ? 12 : -12) / st.cam.k;
+      } else if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'ArrowLeft') step(-1);
       else if (p.zoomable && (e.key === '+' || e.key === '=' || e.key === '-' || e.key === '_')) {
         takeOver();
@@ -872,6 +917,7 @@ const TourGlobe = forwardRef(function TourGlobe(
       ro.disconnect();
       io.disconnect();
       mo.disconnect();
+      owner.stop();
       mq?.removeEventListener?.('change', onMq);
       overlay?.remove();
       top.removeEventListener('pointerdown', down);
@@ -918,7 +964,7 @@ const TourGlobe = forwardRef(function TourGlobe(
       />
       <p id={descId} style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', margin: 0 }}>
         {tour && tourPlaces.length > 0 && `The globe drifts through: ${tourPlaces.map((t) => t.name).join(', ')}. `}
-        {interactive && 'Left and right arrow keys step through the places. Drag to spin. '}
+        {interactive && `Left and right arrow keys ${tour ? 'step through the places' : 'turn it'}. Drag to spin. `}
         {zoomable && 'Plus and minus zoom. '}
         All places are also listed in text on the map page.
       </p>

@@ -9,10 +9,11 @@ import { geoDistance, geoInterpolate } from 'd3-geo';
 
   Each leg is one smooth path from where it starts to a place, zoomed in to `zoomIn`:
     - rotation: d3.geoInterpolate along the great circle;
-    - zoom: van Wijk & Nuij's "smooth and efficient zooming and panning" (the path behind
-      d3.interpolateZoom), with u = arc length on the unit sphere and w = 2 / k. It pans where it
-      is zoomed out, so zoom-out depth grows with the angular distance. Very short hops are
-      treated as at least D_FLOOR radians for the zoom profile, so every leg breathes out a little.
+    - zoom: held steady. It only changes if a leg starts at another zoom than it ends at, and then
+      goes straight from one to the other. It never pulls out and back in between two places: Jason
+      disliked that, in the tour as much as after a click;
+    - duration: grows with distance, by the length of van Wijk & Nuij's zoom path (D_FLOOR is the
+      shortest distance it counts);
     - progress along the path eases in and out (sine) over the leg's duration.
   Consecutive legs overlap by `overlap` ms and are cross-faded with a smoothstep weight: the
   outgoing leg is decelerating into the place while the next is accelerating out of it, so the
@@ -23,8 +24,8 @@ import { geoDistance, geoInterpolate } from 'd3-geo';
   cross-fades from the old plan, which keeps running underneath, over `blendMs`; again C1.
 */
 
-export const RHO = 1.5;           // van Wijk curvature: larger zooms out further on long legs
-export const D_FLOOR = 0.6;       // radians: the shortest distance used for the zoom profile
+export const RHO = 1.5;           // van Wijk curvature: sets how fast durations grow with distance
+export const D_FLOOR = 0.6;       // radians: the shortest distance used for a leg's duration
 export const OVERLAP = 0.4;       // fraction of legMs that consecutive legs overlap
 const MIN_K = 0.85;               // never zoom out past this while touring
 
@@ -90,19 +91,23 @@ export function nearestNext(tour, lon, lat, onIt = 0.08) {
   return bestD < onIt ? (best + 1) % tour.length : best;
 }
 
+/** The path of a leg: straight across, with the zoom held (or going steadily from k0 to k1). w = 2 / k. */
+const glidePath = (k0, k1) => ({ at(p, out) { out.u = p; out.w = 2 / (k0 * (k1 / k0) ** p); } });
+
 function makeLeg(plan, from, k0, place, idx, T) {
   const to = place.coordinates;
   const d = geoDistance(from, to);
-  const vw = vanWijk(Math.max(d, D_FLOOR), 2 / k0, 2 / plan.zoomIn);
+  const { S } = vanWijk(Math.max(d, D_FLOOR), 2 / k0, 2 / plan.zoomIn);
   const base = plan.terminal ? plan.flyMs : plan.legMs;
-  const I = base * clamp(0.35 + (0.65 * vw.S) / plan.sref, 0.5, 1.2);
+  const I = base * clamp(0.35 + (0.65 * S) / plan.sref, 0.5, 1.2);
   const O = plan.terminal ? 0 : plan.overlap;
   return {
     place, idx, T, I, D: I + O,
     passAt: plan.terminal ? T + I : T + I + O / 2,
     passed: false,
     interp: geoInterpolate(from, to),
-    vw,
+    // A picked place zooms in only from (nearly) the whole globe; after that it keeps the visitor's zoom.
+    path: glidePath(k0, plan.terminal && k0 > 1.6 ? k0 : plan.zoomIn),
   };
 }
 
@@ -118,7 +123,7 @@ function addNext(plan, last) {
 const uw = { u: 0, w: 1 };
 function evalLeg(L, t, out) {
   const p = sineInOut(clamp((t - L.T) / L.D, 0, 1));
-  L.vw.at(p, uw);
+  L.path.at(p, uw);
   const ll = L.interp(clamp(uw.u, 0, 1));
   out.lon = ll[0];
   out.lat = ll[1];

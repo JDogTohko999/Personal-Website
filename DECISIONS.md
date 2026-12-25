@@ -335,3 +335,18 @@ Jason asked for a version over `background_screen saver_NOLS_2ppl_cropped.jpg` (
 - Boston (home) pin is heather (#a083ad), since that's where Jason lives now; the legend reads been / home / someday.
 - "Going soon" dropped; Armenia joined the bucket list.
 - The /map-colours and /globe-colours review pages exist on the dev server only.
+
+## Things page (Dec 2026)
+- New "things" page at /things, last in the nav after "places": one wall of songs, videos, art, memes and other media Jason likes, after Christine Corry's scrapbook, with a shuffle. Called "misc" for its first day. Pieces live in `src/data/things.jsx`. Songs show a small cover and play a 30-second preview on the page when clicked (Apple's clips, as on Christine's; Spotify's for the one song Apple lacks), with no link out.
+
+## Places: flat map (Dec 2026)
+- /travels is now a flat world map (`src/pages/Places.jsx`, `src/components/FlatMap.jsx`). Three looks to choose from: hue, dots, pins. The dev server has a switcher; `LOOK` in Places.jsx is what visitors get (hue until Jason picks).
+- The globe is kept as a backup: `src/pages/MapPage.jsx`, at /places/globe on the dev server only.
+- Places moved from `places.js` to `src/data/places.json`, so the editor at /places/edit (dev server only, `server/places.js`) can save text and photos. Photos are resized and lose their metadata, location included.
+- After Jason's first look: all four options (hue, dots, pins, globe) stay for now. The hue is smaller and stays by each place. Going from one place to another mostly pans, easing out by at most 30%, on the globe and the flat map. The wheel zooms the flat map on the cursor, as on maptap.gg.
+- Jason found the hand-made zooming awful and left the fix to Claude. The flat map now runs on MapLibre (`maplibre-gl`), with only our own country outlines: no tiles, keys or outside labels. Its shape is now Mercator. One turn of the wheel belongs to either the page or the map until it stops. On phones, two fingers move the map and one scrolls the page. The globe's wheel zoom now eases and holds the point under the cursor.
+- By the awful zooming Jason meant going from city to city. Those moves now hold the zoom exactly, on the flat map and the globe, including the globe's automatic tour. This replaces the 30% easing out above.
+- Legend (`MapKey.jsx`, on the flat map and the globe): "bucket list" instead of "someday", at reading size, with samples drawn like the marks on the map. People had found the colours confusing.
+- Jason then chose the globe. /travels shows it (`MapPage.jsx`), with no tour and no previous / next / tour buttons: it stays put until it is turned by hand or a place is picked. The flat map is now the backup, at /places/flat on the dev server only, so MapLibre isn't in the live site's build.
+- Dots and legend: lived (`lived: true` in places.json: Wyckoff, Charlottesville, Cambridge, València, Zahara de la Sierra, Mt. Pleasant), visited (all others), bucket list. "Home" is no longer marked. Bucket list: Armenia, Brazil, India, Mongolia, Nepal, Nigeria, South Korea. They had a dot each for a moment; Jason found it weird, so they are only filled.
+- Only lived places have the hue, on the globe, the flat map and in the legend. Visited places are a plain dot (Jason, 25 Dec 2026).

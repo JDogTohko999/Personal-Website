@@ -8,11 +8,14 @@ import SkyNav from './SkyNav.jsx';
     home   the photo is the page; the caption sits top-left in the sky (pages/Home.jsx).
     inner  the photo stays full screen behind the page (as on the home); the name and links sit in
            its sky, and an opaque haze sheet with one reading column scrolls over it (hung from
-           the left on wide screens so the hiker stays in view; centred below 1100px).
+           the left on wide screens so the hiker stays in view; centred below 1100px). Things is a wall
+           of pieces, so its sheet runs the full width.
 */
 export default function Layout() {
   const { pathname, hash } = useLocation();
   const home = pathname === '/' || pathname.startsWith('/cache'); // the geocache opens over the home page
+
+  const wide = pathname.replace(/\/$/, '') === '/things';
 
   // New page: start at the top (unless the URL points at an anchor, e.g. a footnote).
   useEffect(() => {
@@ -37,8 +40,8 @@ export default function Layout() {
             </div>
             <SkyNav className="sky-nav-inline" />
           </header>
-          <div className="sheet">
-            <main id="content" className="column" tabIndex={-1}>
+          <div className={wide ? 'sheet sheet-wide' : 'sheet'}>
+            <main id="content" className={wide ? undefined : 'column'} tabIndex={-1}>
               <Outlet />
             </main>
           </div>

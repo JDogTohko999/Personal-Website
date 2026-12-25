@@ -3,9 +3,9 @@ import { NavLink, useLocation } from 'react-router-dom';
 
 /*
   The tiny lowercase links, the same words on every page, in Jason's order:
-  about, now, work, writing, places (the URLs stay /involvements and /travels). The account icons (and the calendar for
+  about, now, work, writing, places, things (work's and places' URLs stay /involvements and /travels). The account icons (and the calendar for
   meeting) sit directly under the name instead (SocialIcons, in Home and the inner header).
-  (Places and VAISI still have pages at /places and /vaisi; they're just not in the nav.)
+  (VAISI still has a page at /vaisi; it's just not in the nav.)
 */
 export const PAGES = [
   ['/about', 'about'],
@@ -13,6 +13,7 @@ export const PAGES = [
   ['/involvements', 'work'],
   ['/blog', 'writing'],
   ['/travels', 'places'],
+  ['/things', 'things'],
 ];
 
 export default function SkyNav({ className = '' }) {

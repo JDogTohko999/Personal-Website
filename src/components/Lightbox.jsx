@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom';
     images: string[]   the URLs to show
     index, onClose, onStep(dir)
     alt: string        what the set is ("Bay"); each photo is announced as "Bay, photo 2 of 3"
+    children           optional, shown in place of the photo (a video)
     alts: string[]     optional per-photo descriptions, used instead when given
 
   It is a modal dialog: Escape closes and the arrow keys step. While it is open the page behind
@@ -13,7 +14,7 @@ import { createPortal } from 'react-dom';
 */
 const FOCUSABLE = 'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
 
-export default function Lightbox({ images, index, alt = '', alts, onClose, onStep }) {
+export default function Lightbox({ images, index, alt = '', alts, onClose, onStep, children }) {
   const dialog = useRef(null);
   const closeButton = useRef(null);
 
@@ -63,7 +64,8 @@ export default function Lightbox({ images, index, alt = '', alts, onClose, onSte
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose, onStep]);
 
-  if (index == null || !images[index]) return null;
+  const inside = React.Children.toArray(children); // drops false/undefined
+  if (index == null || (!images[index] && !inside.length)) return null;
   const many = images.length > 1 && onStep;
   const stop = (e) => e.stopPropagation();
   const described = alts?.[index] || (images.length > 1 ? `${alt}, photo ${index + 1} of ${images.length}` : alt);
@@ -74,7 +76,7 @@ export default function Lightbox({ images, index, alt = '', alts, onClose, onSte
         <span>{alt}</span>
         <button type="button" className="word" ref={closeButton} onClick={onClose}>close</button>
       </div>
-      <img src={images[index]} alt={described} onClick={stop} />
+      {inside.length ? <div className="lightbox-inside" onClick={stop}>{inside}</div> : <img src={images[index]} alt={described} onClick={stop} />}
       <div className="lightbox-bar" onClick={stop}>
         {many ? (
           <>

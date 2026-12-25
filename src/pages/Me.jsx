@@ -24,7 +24,8 @@ const TED_AI = (
     cognitive tasks. <Note text={chart}>AIFP&rsquo;s timelines</Note>
   </>
 );
-const GAMES = ['krillion.io', 'maptap.gg', 'eraly.io', 'dailyorbs.com'];
+// [site, Jason's personal best (shown in parentheses after the link)]
+const GAMES = [['krillion.io', 520], ['maptap.gg', 989], ['eraly.io'], ['dailyorbs.com']];
 
 export default function Me() {
   useTitle('About');
@@ -37,12 +38,12 @@ export default function Me() {
         <div className="about-text">
           <p className="about-hello"><span>Welcome to my corner of the internet!</span></p>
           <p className="about-bio">
-            I graduated from UVA in May and now live in Boston, working as an{' '}
+            I&rsquo;m a recent <Note text="UVA &rsquo;26, Go Hoos!">grad</Note> living in Boston working on{' '}
             <A href="https://80000hours.org/ai/">AI safety</A>{' '}
-            <A href="https://80000hours.org/career-reviews/ai-safety-fieldbuilding/">field-builder</A>. I found AI safety rather{' '}
+            <A href="https://80000hours.org/career-reviews/ai-safety-fieldbuilding/">field-building</A>. I discovered AI safety rather{' '}
             <Note text="half listening to a podcast while cementing a stone wall on a homestead in rural Spain">fortuitously</Note>{' '}
             in July 2025 and soon thereafter got heavily <Link to="/involvements">involved</Link>, mostly in
-            the early-career talent ecosystem. <Link to="/now">Now</Link> I&rsquo;m trying to reason about and reorient to shorter{' '}
+            the early-career talent ecosystem. <Link to="/now">Now</Link> I&rsquo;m trying to reason about (and potentially reorient to) shorter{' '}
             <Tele word="timelines">timelines until <Note text={TED_AI}>TED-AI</Note>, the implications of which I expect will
             massively change society</Tele>.
           </p>
@@ -52,7 +53,7 @@ export default function Me() {
               <details className="enjoy-more">
                 <summary>daily games</summary>
                 <ul>
-                  {GAMES.map((g) => <li key={g}><A href={`https://${g}`}>{g}</A></li>)}
+                  {GAMES.map(([g, pb]) => <li key={g}><A href={`https://${g}`}>{g}</A>{pb && ` (pb ${pb})`}</li>)}
                 </ul>
               </details>
             </li>
