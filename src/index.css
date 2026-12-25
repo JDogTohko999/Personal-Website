@@ -552,7 +552,7 @@ html[data-page='inner'] body { background: var(--sky); }
 .enjoy { margin: 0; padding-left: 1.2rem; list-style: disc; }
 .enjoy > li { margin: 0 0 0.35rem; padding-left: 0.2rem; }
 .enjoy > li::marker { color: var(--muted); }
-.enjoy-more summary { cursor: pointer; color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; width: max-content; }
+.enjoy-more summary { cursor: pointer; color: var(--link); text-decoration: none; width: max-content; } /* Jason: no underline */
 .enjoy-more summary:hover { color: var(--link-hover); }
 /* One marker only: the list bullet. The native triangle goes; a quiet +/– follows the words. */
 .enjoy-more summary { list-style: none; }
@@ -561,7 +561,7 @@ html[data-page='inner'] body { background: var(--sky); }
 .enjoy-more[open] summary::after { content: ' –'; }
 .enjoy-more ul { margin: 0.3rem 0 0.2rem; padding-left: 1.2rem; list-style: circle; }
 .enjoy-more ul li { margin: 0 0 0.2rem; }
-.enjoy-spin { padding: 0; font-size: inherit; }
+.enjoy-spin { padding: 0; font-size: inherit; text-decoration: none; } /* Jason: no underline */
 .jasoning-frame {
   display: block;
   width: 100%;
