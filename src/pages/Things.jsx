@@ -22,17 +22,12 @@ const label = ({ title, by }) => [title, by].filter(Boolean).join(', ');
 
 export function Piece({ item, onOpen, onPlay, song }) {
   const { type, title, by } = item;
-  // Albums side by side: only their covers, each one to press.
+  // Albums side by side: only their covers. The whole card is a link.
   if (item.albums) {
     return (
-      <div className="things-card things-albums">
-        {item.albums.map((a) => {
-          const cover = <span className="things-cover"><img src={a.image} alt={label(a)} loading="lazy" /><Bars /></span>;
-          return a.preview
-            ? <button key={a.id} type="button" aria-pressed={song === a.id} aria-label={`Play a clip of ${a.clip}, from ${label(a)}`} title={a.clip} onClick={() => onPlay(a)}>{cover}</button>
-            : <div key={a.id}>{cover}</div>;
-        })}
-      </div>
+      <a className="things-card things-albums" href={item.link} target="_blank" rel="noopener noreferrer" aria-label={`${item.albums.map(label).join('; ')}: playlist on Spotify`}>
+        {item.albums.map((a) => <span key={a.id} className="things-cover"><img src={a.image} alt="" loading="lazy" /></span>)}
+      </a>
     );
   }
   // Several songs on one card: one cover, and a play button for each.

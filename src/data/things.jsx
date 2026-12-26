@@ -6,8 +6,8 @@
                                                                     tracks: [{ id, title, preview }, …] in place of preview puts several songs on one card,
                                                                     under title when they share one;
                                                                     year, clip = for an album: when it came out, and the name of the song that plays;
-                                                                    albums: [{ id, title, by, image, clip, preview }, …] in place of the rest = covers in a row,
-                                                                    each playing its own clip (one with no preview yet is only a picture)
+                                                                    albums: [{ id, title, by, image }, …] in place of the rest = covers in a row, the whole card
+                                                                    going to link
     { id, type: 'video',   title, by, src, alt, ratio }             ratio = width / height; alt if there is no title
                                                                     (youtube: 'id' in place of src for a YouTube video;
                                                                     list: { id, note, picksNote, picks: [{ title, youtube }] } = a playlist:
@@ -83,7 +83,7 @@ export const pieces = [
   { id: 'white-village', type: 'art', title: 'zoom in to see a 90+ year old man doing his daily shepherding', src: '/things/white-village.jpg', alt: 'A white hillside village under a rocky cliff in golden light, with a small flock of sheep and olive trees in the mown field below', ratio: 1168 / 1558 },
   { id: 'untitled', type: 'music', title: 'Untitled (How Does It Feel)', by: 'D’Angelo', image: '/things/covers/untitled.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7b/cf/73/7bcf7371-4602-7fc5-1abb-271ad12793cd/mzaf_14567856399701536994.plus.aac.p.m4a' },
   {
-    id: 'doom', type: 'music',
+    id: 'doom', type: 'music', link: 'https://open.spotify.com/playlist/5WTD02oULCcIA8ax1faKSl',
     albums: [
       { id: 'doomsday', title: 'Operation: Doomsday (Complete)', by: 'MF DOOM', image: '/things/covers/doomsday.jpg' },
       { id: 'madvillainy', title: 'Madvillainy', by: 'Madvillain', image: '/things/covers/madvillainy.jpg' },
