@@ -1240,7 +1240,8 @@ details#now-bonus summary { cursor: pointer; color: var(--link); }
   padding: clamp(2rem, 4vw, 3.25rem) clamp(1.25rem, 4vw, 3.25rem) clamp(3rem, 6vw, 4.5rem);
 }
 .sheet-wide main { outline: none; }
-.things-top { display: flex; align-items: baseline; gap: 1.1rem; margin-bottom: 1.3rem; }
+.things-top { display: flex; align-items: baseline; gap: 1.1rem; margin-bottom: 0.35rem; }
+.things-sub { margin: 0 0 1.3rem; }
 .things-top .page-title { margin: 0; }
 .things-top .word { font-size: 1.0625rem; }
 .things-wall { columns: 4; column-gap: 14px; }
@@ -1267,10 +1268,24 @@ details#now-bonus summary { cursor: pointer; color: var(--link); }
 .things-track .things-bars i:nth-child(n + 6) { display: none; }
 .things-track:hover .things-title, .things-track[aria-pressed='true'] .things-title { color: var(--link); }
 .things-track:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+/* Albums in a row */
+.things-albums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: start; padding: 12px; }
+.things-albums > * { display: block; min-width: 0; padding: 0; border: 0; background: none; font: inherit; text-align: left; color: inherit; }
+.things-albums > button { cursor: pointer; }
+.things-cover { position: relative; display: block; }
+.things-cover::before { content: ''; position: absolute; top: 4%; right: -8px; height: 92%; aspect-ratio: 1; border-radius: 50%; background: repeating-radial-gradient(circle, #1a1d1a 0 2px, #2c302b 2px 3px); }
+.things-song .things-cover { flex: none; width: 76px; }
+.things-cover img { position: relative; display: block; background: var(--bg); width: 100%; aspect-ratio: 1; object-fit: cover; }
+.things-cover .things-bars { position: absolute; inset: auto 0 0; justify-content: center; height: 26px; padding: 6px 0 5px; color: #f0ead6; background: rgba(12, 18, 14, 0.72); opacity: 0; transition: opacity 0.2s; }
+.things-albums > button:hover .things-bars, .things-albums > button[aria-pressed='true'] .things-bars { opacity: 1; }
+.things-albums > button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .things-text { margin: 0.7rem 0 0; font-size: 1.0625rem; line-height: 1.55; }
 .things-text p { margin: 0 0 0.8em; }
 .things-text p:last-child { margin-bottom: 0; }
 .things-listen { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 0.6rem; font-size: 1rem; line-height: 1.2; color: var(--link); }
+/* One line only: a long song name must not make the card taller, which would move the wall. */
+.things-listen > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.things-listen .things-bars { flex: none; margin-left: 8px; }
 .things-listen > span:first-child::before { content: ''; display: inline-block; margin-right: 0.45em; border: solid transparent; border-width: 5px 0 5px 8px; border-left-color: currentColor; }
 .things-bars { display: flex; align-items: flex-end; gap: 3px; height: 22px; }
 .things-bars i { width: 3px; height: 45%; background: currentColor; }
@@ -1281,7 +1296,8 @@ details#now-bonus summary { cursor: pointer; color: var(--link); }
 .things-wall [aria-pressed='true'] .things-bars i:nth-child(3n) { animation-delay: -0.45s; }
 @container (max-width: 155px) { .things-track .things-bars { display: none; } }
 @container (max-width: 130px) { .things-track .things-title { font-size: 1rem; } }
-@media (min-width: 521px) and (max-width: 1200px) { .things-song img { width: 56px; height: 56px; } }
+@media (min-width: 521px) and (max-width: 1200px) { .things-song img { width: 56px; height: 56px; } .things-song .things-cover { width: 56px; } }
+@media (min-width: 521px) and (max-width: 600px) { .things-listen .things-bars i:nth-child(n + 6) { display: none; } }
 @keyframes things-bars { from { height: 18%; } to { height: 100%; } }
 .things-picture { position: relative; display: block; width: 100%; padding: 0; border: 0; overflow: hidden; background: #101815; cursor: pointer; }
 .things-picture > :first-child { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -1292,8 +1308,9 @@ details#now-bonus summary { cursor: pointer; color: var(--link); }
 .things-series { padding: 9px 14px 11px; border-top: 0; }
 .things-series p { margin: 3px 0 0; font-size: 1rem; line-height: 1.4; }
 .things-series p a { display: inline-block; padding: 2px 0; margin-right: 0.6em; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
-.things-play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid var(--rule); background: var(--bg); transition: transform 0.22s; }
-.things-play::after { content: ''; margin-left: 4px; border: solid transparent; border-width: 9px 0 9px 15px; border-left-color: var(--text); }
+.things-play { position: absolute; top: 10px; right: 10px; width: 28px; height: 20px; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45)); transition: transform 0.22s; }
+.things-play rect { fill: var(--bg); }
+.things-play path { fill: var(--text); }
 .things-picture:hover .things-play { transform: scale(1.1); }
 .lightbox-inside { display: grid; place-items: center; min-height: 0; max-width: 100%; }
 .lightbox-inside video { display: block; max-width: 100%; max-height: calc(100vh - 7rem); }

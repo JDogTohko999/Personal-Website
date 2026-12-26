@@ -1,15 +1,17 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
+import Albums from './Albums.jsx';
 import Board from './Board.jsx';
 import Gallery from './Gallery.jsx';
 import Gallery2 from './Gallery2.jsx';
 import Index from './Index.jsx';
+import Play from './Play.jsx';
 import Shell from './Shell.jsx';
 import Songs from './Songs.jsx';
 import Trail from './Trail.jsx';
 
 /* /misc-mocks: the list of mocks, plus what friends' sites do. /misc-mocks/<id>: one mock. */
-const PAGES = { gallery: Gallery, 'gallery-2': Gallery2, index: Index, board: Board, trail: Trail, songs: Songs };
+const PAGES = { gallery: Gallery, 'gallery-2': Gallery2, index: Index, board: Board, trail: Trail, songs: Songs, play: Play, albums: Albums };
 
 const ABOUT = [
   ['gallery-2', 'Gallery 2', 'Evie’s and Christine’s together. From Christine: four tight columns, pictures with no frame and a caption only when pointed at, small cards for songs and writing, and a shuffle. From Evie: a different card per type, and friends’ sites as tags, here below the wall.'],

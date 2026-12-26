@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Lightbox from '../components/Lightbox.jsx';
 import { pieces } from '../data/things.jsx';
+import shuffleWall from '../lib/shuffleWall.js';
 import useTitle from '../lib/useTitle.js';
 
 /*
@@ -8,12 +9,6 @@ import useTitle from '../lib/useTitle.js';
   shows when pointed at; songs and writing are small cards. "shuffle" deals them out again. Layout
   after Christine Corry's scrapbook (christinecorry.com/scrapbook).
 */
-const mix = (list) => {
-  const a = [...list];
-  for (let i = a.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  return a;
-};
-
 // A piece's picture; a video shows an early frame.
 function Picture({ item }) {
   if (item.youtube) return <img src={`https://i.ytimg.com/vi/${item.youtube}/maxresdefault.jpg`} alt="" loading="lazy" />;
@@ -27,6 +22,19 @@ const label = ({ title, by }) => [title, by].filter(Boolean).join(', ');
 
 export function Piece({ item, onOpen, onPlay, song }) {
   const { type, title, by } = item;
+  // Albums side by side: only their covers, each one to press.
+  if (item.albums) {
+    return (
+      <div className="things-card things-albums">
+        {item.albums.map((a) => {
+          const cover = <span className="things-cover"><img src={a.image} alt={label(a)} loading="lazy" /><Bars /></span>;
+          return a.preview
+            ? <button key={a.id} type="button" aria-pressed={song === a.id} aria-label={`Play a clip of ${a.clip}, from ${label(a)}`} title={a.clip} onClick={() => onPlay(a)}>{cover}</button>
+            : <div key={a.id}>{cover}</div>;
+        })}
+      </div>
+    );
+  }
   // Several songs on one card: one cover, and a play button for each.
   if (item.tracks) {
     return (
@@ -48,12 +56,13 @@ export function Piece({ item, onOpen, onPlay, song }) {
   if (type === 'music') {
     const playing = song === item.id;
     return (
-      <button type="button" className="things-card things-song" aria-pressed={playing} aria-label={`Play a clip of ${label(item)}${item.note ? `. Note: ${item.note}` : ''}`} onClick={() => onPlay(item)}>
-        <img src={item.image} alt="" loading="lazy" />
+      <button type="button" className="things-card things-song" aria-pressed={playing} aria-label={`Play a clip of ${item.clip ? `${item.clip}, from ` : ''}${label(item)}${item.note ? `. Note: ${item.note}` : ''}`} onClick={() => onPlay(item)}>
+        {/* An album has its year, and its record showing behind the cover. */}
+        {item.year ? <span className="things-cover"><img src={item.image} alt="" loading="lazy" /></span> : <img src={item.image} alt="" loading="lazy" />}
         <span className="things-words">
           <span className="things-title">{title}</span>
-          <span className="things-by">{by}</span>
-          <span className="things-listen"><span>{playing ? 'playing' : 'listen'}</span><Bars /></span>
+          <span className="things-by">{by}{item.year && `, ${item.year}`}</span>
+          <span className="things-listen"><span>{playing ? (item.clip || 'playing') : 'listen'}</span><Bars /></span>
         </span>
         {item.note && <span className="things-note">{item.note}</span>}
       </button>
@@ -73,7 +82,7 @@ export function Piece({ item, onOpen, onPlay, song }) {
   const picture = (
     <button type="button" className="things-picture" style={{ aspectRatio: item.ratio || 16 / 9 }} aria-label={`${type === 'video' ? 'Play' : 'Open'} ${label(item) || item.alt}`} onClick={() => onOpen(item)}>
       <Picture item={item} />
-      {type === 'video' && <span className="things-play" aria-hidden="true" />}
+      {type === 'video' && <svg className="things-play" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" /><path d="M11 5.6v8.8l7.6-4.4z" /></svg>}
       {label(item) && <span className="things-cap" aria-hidden="true"><em>{title}</em> {by}</span>}
     </button>
   );
@@ -128,7 +137,9 @@ export default function Things() {
 
   const shuffle = () => {
     before.current = new Map([...wall.current.children].map((el) => [el.dataset.id, el.getBoundingClientRect()]));
-    setItems(mix);
+    const columns = Number(getComputedStyle(wall.current).columnCount) || 1;
+    const next = shuffleWall(items, (p) => before.current.get(p.id).height, columns);
+    setItems(next);
   };
   // After a shuffle each piece slides from where it was to where it landed.
   useLayoutEffect(() => {
@@ -149,6 +160,7 @@ export default function Things() {
         <h1 className="page-title">Things</h1>
         {items.length > 1 && <button type="button" className="word" onClick={shuffle}>shuffle</button>}
       </div>
+      <p className="things-sub">A collection/scrapbook of media I enjoy</p>
       <div className="things-wall" ref={wall}>
         {items.map((i) => <div key={i.id} data-id={i.id}><Piece item={i} onOpen={(p) => { if (p.type === 'video') play(null); setOpen(p); }} onPlay={play} song={song} /></div>)}
       </div>

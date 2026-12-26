@@ -4,7 +4,10 @@
                                                                     preview = a 30-second clip; href = the song on Spotify, for reference, not shown (optional);
                                                                     note = Jason's own few words, under a line at the foot of the card (optional);
                                                                     tracks: [{ id, title, preview }, …] in place of preview puts several songs on one card,
-                                                                    under title when they share one
+                                                                    under title when they share one;
+                                                                    year, clip = for an album: when it came out, and the name of the song that plays;
+                                                                    albums: [{ id, title, by, image, clip, preview }, …] in place of the rest = covers in a row,
+                                                                    each playing its own clip (one with no preview yet is only a picture)
     { id, type: 'video',   title, by, src, alt, ratio }             ratio = width / height; alt if there is no title
                                                                     (youtube: 'id' in place of src for a YouTube video;
                                                                     list: { id, note, picksNote, picks: [{ title, youtube }] } = a playlist:
@@ -13,8 +16,9 @@
     { id, type: 'writing', title, by, text: ['paragraph', …] }      or lines: ['line', …] for a poem; href links the title
 */
 export const pieces = [
-  { id: 'give-love', type: 'music', title: 'Give Love', by: 'Labi Siffre', href: 'https://open.spotify.com/track/4MnM7lo6p63SIiSmvHGpgD', image: '/things/covers/give-love.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d0/ba/82/d0ba82dc-dd7c-db46-71e4-057b5266647d/mzaf_1810784332318984072.plus.aac.p.m4a' },
+  { id: 'crying-laughing', type: 'music', title: 'Crying Laughing Loving Lying', by: 'Labi Siffre', year: 1972, clip: 'Blue Lady', image: '/things/covers/crying-laughing.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e7/6b/44/e76b4481-5f4d-addb-c156-6e902b18ce40/mzaf_12408170867610125165.plus.aac.p.m4a' },
   { id: 'pink-clouds', type: 'art', src: '/things/pink-clouds.jpg', alt: 'Glowing pink clouds over a white village on a hillside, with a lone tower on the rocky peak above it', ratio: 1689 / 1266 },
+  { id: 'heaven-knows', type: 'music', title: 'Heaven Knows I’m Miserable Now', by: 'The Smiths', image: '/things/covers/heaven-knows.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/97/11/51/9711512f-2cff-9c03-7700-03b4813dfd36/mzaf_14959053674112909183.plus.aac.p.m4a' },
   { id: 'chariots', type: 'art', src: '/things/chariots.jpg', alt: 'Rooftop statues of two charioteers and their horses, dark against a deep orange sunset over a city', ratio: 2078 / 1558 },
   {
     id: 'broken-home', type: 'music', title: 'On Coming from a Broken Home', by: 'Gil Scott-Heron', image: '/things/covers/im-new-here.jpg',
@@ -26,9 +30,11 @@ export const pieces = [
   { id: 'wall-edge', type: 'art', src: '/things/wall-edge.jpg', alt: 'A person in a plaid shirt, seen from behind, crouching on the narrow top of a ruined wall high above a wooded valley', ratio: 1558 / 1558 },
   { id: 'strange-religion', type: 'music', title: 'Strange Religion', by: 'Mark Lanegan', href: 'https://open.spotify.com/track/1uub7ckJgztwNpyADV2cyT', image: '/things/covers/strange-religion.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e5/c1/bf/e5c1bf26-bebc-f930-e735-b9a2f3f04df4/mzaf_4565020507516294063.plus.aac.p.m4a' },
   { id: 'couple-minutes', type: 'video', title: 'A Couple Minutes', by: 'Faris Azim & Hae Ni', youtube: 'yauFdGREh8I', ratio: 16 / 9 },
+  { id: 'hello', type: 'music', title: 'Hello', by: 'Erykah Badu', image: '/things/covers/hello.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/97/02/709702b2-dd10-e125-fdf2-f0575a7cb044/mzaf_3713688096675045532.plus.aac.p.m4a' },
   { id: 'case-in-point', type: 'art', title: 'Case in point', src: '/things/case-in-point.jpg', alt: 'A person sitting in a brick and stone archway, pointing a small camera back at the photographer', ratio: 1248 / 1558 },
   { id: 'caught-in-a-jam', type: 'music', title: 'Caught In A Jam', by: 'Portraits Of Tracy', note: 'after 1:55 slaps', href: 'https://open.spotify.com/track/67aVjLV3z4QqlXMBrGoOOJ', image: '/things/covers/caught-in-a-jam.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/b0/24/c6b02434-3f5b-0e9a-48a2-7116abefe1d3/mzaf_2520526090746118764.plus.aac.p.m4a' },
   { id: 'raindrops', type: 'art', src: '/things/raindrops.jpg', alt: 'Raindrops on a window, each one holding a small orange sun, with the low sun glowing behind them', ratio: 1168 / 1558 },
+  { id: 'san-lucas', type: 'music', title: 'San Lucas', by: 'Kevin Kaarl', image: '/things/covers/san-lucas.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ac/35/85/ac3585d9-46f8-0762-98da-647c3691c1db/mzaf_2472566952749137465.plus.aac.p.m4a' },
   { id: 'red-rocks', type: 'art', src: '/things/red-rocks.jpg', alt: 'Three people in silhouette climbing a big red rock under a deep blue sky with sunbeams', ratio: 1558 / 1558 },
   { id: 'just-for-now', type: 'music', title: 'Just for Now', by: 'Imogen Heap', href: 'https://open.spotify.com/track/6ifbPf9vldlIJwYKrBFktx', image: '/things/covers/just-for-now.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/49/99/0f/49990f1d-33b8-34ad-7eb5-25806ca8d361/mzaf_7864332620560709118.plus.aac.p.m4a' },
   { id: 'bougainvillea', type: 'art', src: '/things/bougainvillea.jpg', alt: 'Bright pink bougainvillea spilling over a white wall, a lantern and a balcony full of potted flowers', ratio: 1246 / 1558 },
@@ -55,9 +61,11 @@ export const pieces = [
   },
   { id: 'call-it-morning', type: 'music', title: 'I Think I’ll Call It Morning', by: 'Gil Scott-Heron', image: '/things/covers/call-it-morning.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5f/ef/1e/5fef1e7d-84a3-f2e1-6d22-6a1be17cbf47/mzaf_4750889262689451468.plus.aac.p.m4a' },
   { id: 'field-walk', type: 'art', src: '/things/field-walk.jpg', alt: 'A person in a straw hat walking up a dry golden field with a stick, a black and white dog nearby and olive trees behind', ratio: 2078 / 1558 },
+  { id: 'day-dreaming', type: 'music', title: 'Day Dreaming', by: 'Aretha Franklin', image: '/things/covers/day-dreaming.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6c/eb/d6/6cebd6fa-3725-6bab-5e3b-ac5ef30d2086/mzaf_16908689151983963309.plus.aac.p.m4a' },
   { id: 'messy-room', type: 'video', title: 'sums up living in frat house pretty well', src: '/things/messy-room.mp4', alt: 'a five-second clip of two people in a messy attic bedroom', ratio: 9 / 16 },
   { id: 'riot', type: 'music', title: 'Riot', by: 'Hugh Masekela', href: 'https://open.spotify.com/track/0NgWjH7sR02ixho2k8Hfrj', image: '/things/covers/riot.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/19/21/bc/1921bc25-6086-f4b4-aaab-78bcb7ec6ebc/mzaf_6723034841058898284.plus.aac.p.m4a' },
   { id: 'sun-stick', type: 'art', src: '/things/sun-stick.jpg', alt: 'Two people on a rocky hilltop above a wide river, holding up a very tall stick that lines up with the sun', ratio: 1168 / 1558 },
+  { id: 'give-love', type: 'music', title: 'Give Love', by: 'Labi Siffre', href: 'https://open.spotify.com/track/4MnM7lo6p63SIiSmvHGpgD', image: '/things/covers/give-love.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d0/ba/82/d0ba82dc-dd7c-db46-71e4-057b5266647d/mzaf_1810784332318984072.plus.aac.p.m4a' },
   {
     id: 'this-is-water', type: 'writing', title: 'This Is Water', by: 'David Foster Wallace', href: 'https://fs.blog/david-foster-wallace-this-is-water/',
     text: [
@@ -65,13 +73,23 @@ export const pieces = [
     ],
   },
   { id: 'mossy-water', type: 'art', src: '/things/mossy-water.jpg', alt: 'Close-up of water running over a mossy, rust-coloured edge, blurred blue at the top', ratio: 1208 / 1207 },
+  { id: 'fleeting-moments', type: 'music', title: 'A Collection of Fleeting Moments and Daydreams', by: 'Orion Sun', year: 2020, clip: 'Space Jam - An Odyssey', image: '/things/covers/fleeting-moments.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/55/db/36/55db36ee-17c7-73cd-476e-1cc2187f42fe/mzaf_8951224709082930483.plus.aac.p.m4a' },
   { id: 'alley', type: 'art', title: 'tbc, not me', src: '/things/alley.jpg', alt: 'A lone figure in silhouette at the far end of a lamplit alley at night, with murals along one wall', ratio: 1238 / 928 },
   { id: 'the-end', type: 'music', title: 'The End', by: 'The Doors', href: 'https://open.spotify.com/track/5UgT7w6zVZjP3oyawMzbiK', image: '/things/covers/the-end.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/52/d2/78/52d2788f-5bc2-a486-a805-a7c00109a6ea/mzaf_15424530324779408736.plus.aac.p.m4a' },
   { id: 'samba-de-orfeu', type: 'video', title: 'Samba de Orfeu', by: 'Black Orpheus', youtube: '7wzC1OroCUk', ratio: 4 / 3 },
+  { id: 'never-have-sex', type: 'music', title: 'We’ll Never Have Sex', by: 'Leith Ross', image: '/things/covers/never-have-sex.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/aa/a5/e8/aaa5e8de-2015-e1be-6c5c-3cb5135ee135/mzaf_2644232104323332609.plus.aac.p.m4a' },
   { id: 'bus-ride', type: 'art', src: '/things/bus-ride.jpg', alt: 'On a city bus, a small child stands on a seat to look out of the window while two older passengers watch, a cactus poking out of a shopping bag between them', ratio: 1512 / 1209 },
   { id: 'lilac-wine', type: 'music', title: 'Lilac Wine', by: 'Nina Simone', image: '/things/covers/lilac-wine.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e0/54/b6/e054b6e7-9964-8d89-bb9e-ba4ed0f6a49d/mzaf_17565437350816950249.plus.aac.p.m4a' },
-  { id: 'white-village', type: 'art', src: '/things/white-village.jpg', alt: 'A white hillside village under a rocky cliff in golden light, with a mown field and olive trees below', ratio: 1168 / 1558 },
+  { id: 'white-village', type: 'art', title: 'zoom in to see a 90+ year old man doing his daily shepherding', src: '/things/white-village.jpg', alt: 'A white hillside village under a rocky cliff in golden light, with a small flock of sheep and olive trees in the mown field below', ratio: 1168 / 1558 },
   { id: 'untitled', type: 'music', title: 'Untitled (How Does It Feel)', by: 'D’Angelo', image: '/things/covers/untitled.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7b/cf/73/7bcf7371-4602-7fc5-1abb-271ad12793cd/mzaf_14567856399701536994.plus.aac.p.m4a' },
+  {
+    id: 'doom', type: 'music',
+    albums: [
+      { id: 'doomsday', title: 'Operation: Doomsday (Complete)', by: 'MF DOOM', image: '/things/covers/doomsday.jpg' },
+      { id: 'madvillainy', title: 'Madvillainy', by: 'Madvillain', image: '/things/covers/madvillainy.jpg' },
+      { id: 'mm-food', title: 'MM..FOOD', by: 'MF DOOM', image: '/things/covers/mm-food.jpg' },
+    ],
+  },
   { id: 'night-ride', type: 'art', src: '/things/night-ride.jpg', alt: 'A blurry night shot from a bike lane, following a cyclist with a red tail light past a row of street lamps', ratio: 1168 / 1558 },
   { id: 'pop-this-heat', type: 'music', title: 'Pop this Heat', by: 'JPEGMAFIA', href: 'https://open.spotify.com/track/5N6TbjoGugHK73oMOi66aV', image: '/things/covers/pop-this-heat.jpg', preview: 'https://p.scdn.co/mp3-preview/a56596c494b52f80a215e3de6b3f76110066e327' },
 ];
