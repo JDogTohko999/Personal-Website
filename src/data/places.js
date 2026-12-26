@@ -38,7 +38,7 @@ export const cities = places;
 // Going soon was dropped (Jason, Nov 2026): Armenia joined the bucket list. Kept empty so the category code still works.
 export const goingSoon = [];
 export const bucketList = [
-  'ARM', '051', 'BRA', '076', 'IND', '356', 'MNG', '496', 'NPL', '524', 'NGA', '566', 'KOR', '410',
+  'ARM', '051', 'BRA', '076', 'IND', '356', 'MNG', '496', 'NPL', '524', 'NGA', '566',
 ];
 
 export const visitedCountryCodes = new Set(
