@@ -63,6 +63,19 @@ export function Piece({ item, onOpen, onPlay, song }) {
       </button>
     );
   }
+  // A Substack piece: its own picture, then the words. The whole card is a link.
+  if (type === 'writing' && item.image) {
+    return (
+      <a className="things-card things-essay" href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`Read ${label(item)}, on Substack`}>
+        <img src={item.image} alt="" loading="lazy" style={{ aspectRatio: item.ratio }} />
+        <span className="things-essay-words">
+          <span className="things-title">{title}</span>
+          <span className="things-by">{by}</span>
+          <span className="things-read"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.46 0h21.08v2.84H1.46zM1.46 5.41h21.08v2.83H1.46zM1.46 10.81V24L12 18.11 22.54 24V10.81z" /></svg>read</span>
+        </span>
+      </a>
+    );
+  }
   if (type === 'writing') {
     return (
       <article className="things-card">

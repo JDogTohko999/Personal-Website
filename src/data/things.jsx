@@ -13,7 +13,9 @@
                                                                     list: { id, note, picksNote, picks: [{ title, youtube }] } = a playlist:
                                                                     linked under the picture, with a few of its videos to pick from)
     { id, type: 'art',     title, by, src, alt, ratio }             any picture: art, a photo, a meme (title and by are optional)
-    { id, type: 'writing', title, by, text: ['paragraph', …] }      or lines: ['line', …] for a poem; href links the title
+    { id, type: 'writing', title, by, text: ['paragraph', …] }      or lines: ['line', …] for a poem; href links the title;
+                                                                    image, ratio in place of text = a Substack piece: its picture on top, the whole
+                                                                    card going to href
 */
 export const pieces = [
   { id: 'guatemala', type: 'art', title: 'Guatemala', src: '/things/guatemala.jpg', alt: 'Red-barked trees and wildflowers above a rocky green river, with low cloud around a forested hilltop', ratio: 720 / 1280 },
@@ -34,6 +36,7 @@ export const pieces = [
   { id: 'hello', type: 'music', title: 'Hello', by: 'Erykah Badu', image: '/things/covers/hello.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/97/02/709702b2-dd10-e125-fdf2-f0575a7cb044/mzaf_3713688096675045532.plus.aac.p.m4a' },
   { id: 'case-in-point', type: 'art', title: 'Case in point', src: '/things/case-in-point.jpg', alt: 'A person sitting in a brick and stone archway, pointing a small camera back at the photographer', ratio: 1248 / 1558 },
   { id: 'caught-in-a-jam', type: 'music', title: 'Caught In A Jam', by: 'Portraits Of Tracy', note: 'after 1:55 slaps', href: 'https://open.spotify.com/track/67aVjLV3z4QqlXMBrGoOOJ', image: '/things/covers/caught-in-a-jam.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/b0/24/c6b02434-3f5b-0e9a-48a2-7116abefe1d3/mzaf_2520526090746118764.plus.aac.p.m4a' },
+  { id: 'looking-for-alice', type: 'writing', title: 'Looking for Alice', by: 'Henrik Karlsson', href: 'https://www.henrikkarlsson.xyz/p/looking-for-alice', image: '/things/looking-for-alice.jpg', ratio: 800 / 688 },
   { id: 'san-lucas', type: 'music', title: 'San Lucas', by: 'Kevin Kaarl', image: '/things/covers/san-lucas.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ac/35/85/ac3585d9-46f8-0762-98da-647c3691c1db/mzaf_2472566952749137465.plus.aac.p.m4a' },
   { id: 'red-rocks', type: 'art', src: '/things/red-rocks.jpg', alt: 'Three people in silhouette climbing a big red rock under a deep blue sky with sunbeams', ratio: 1558 / 1558 },
   { id: 'just-for-now', type: 'music', title: 'Just for Now', by: 'Imogen Heap', href: 'https://open.spotify.com/track/6ifbPf9vldlIJwYKrBFktx', image: '/things/covers/just-for-now.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/49/99/0f/49990f1d-33b8-34ad-7eb5-25806ca8d361/mzaf_7864332620560709118.plus.aac.p.m4a' },

@@ -1270,6 +1270,13 @@ details#now-bonus summary { cursor: pointer; color: var(--link); }
 .things-cover::before { content: ''; position: absolute; top: 4%; right: -8px; height: 92%; aspect-ratio: 1; border-radius: 50%; background: repeating-radial-gradient(circle, #1a1d1a 0 2px, #2c302b 2px 3px); }
 .things-song .things-cover { flex: none; width: 76px; }
 .things-cover img { position: relative; display: block; background: var(--bg); width: 100%; aspect-ratio: 1; object-fit: cover; }
+/* A Substack piece */
+.things-essay { padding: 0; }
+.things-essay:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.things-essay img { display: block; width: 100%; height: auto; object-fit: cover; }
+.things-essay-words { display: block; padding: 11px 16px 13px; }
+.things-read { display: flex; align-items: center; gap: 7px; margin-top: 0.6rem; font-size: 1rem; line-height: 1.2; color: var(--link); }
+.things-read svg { flex: none; width: 13px; height: 13px; fill: currentColor; }
 .things-text { margin: 0.7rem 0 0; font-size: 1.0625rem; line-height: 1.55; }
 .things-text p { margin: 0 0 0.8em; }
 .things-text p:last-child { margin-bottom: 0; }

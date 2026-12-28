@@ -342,6 +342,7 @@ Jason asked for a version over `background_screen saver_NOLS_2ppl_cropped.jpg` (
 - Videos are marked by a small YouTube-shaped logo in the site's colours, top right, instead of a big play button in the middle (Jason, 26 Dec 2026). Other options: `/misc-mocks/play`, dev server only.
 - Three MF DOOM albums share one card, covers side by side with no titles: Operation: Doomsday, Madvillainy, MM..FOOD. They play nothing; the whole card opens a Spotify playlist, the one music card that links out (Jason, 26 Dec 2026). The shuffle counts it as three songs, so no other song lands next to it.
 - Albums are told from songs by their year after the artist and the edge of a record behind the cover (Jason, 26 Dec 2026). The three DOOM covers have only the record, as they have no words. Other options: `/misc-mocks/albums`, dev server only.
+- Substack pieces show their own picture on top, then title, author and "read" with a small Substack mark; the whole card opens the piece (Jason, 28 Dec 2026).
 
 ## Places: flat map (Dec 2026)
 - /travels is now a flat world map (`src/pages/Places.jsx`, `src/components/FlatMap.jsx`). Three looks to choose from: hue, dots, pins. The dev server has a switcher; `LOOK` in Places.jsx is what visitors get (hue until Jason picks).
