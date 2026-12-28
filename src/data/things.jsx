@@ -16,6 +16,7 @@
     { id, type: 'writing', title, by, text: ['paragraph', …] }      or lines: ['line', …] for a poem; href links the title
 */
 export const pieces = [
+  { id: 'guatemala', type: 'art', title: 'Guatemala', src: '/things/guatemala.jpg', alt: 'Red-barked trees and wildflowers above a rocky green river, with low cloud around a forested hilltop', ratio: 720 / 1280 },
   { id: 'crying-laughing', type: 'music', title: 'Crying Laughing Loving Lying', by: 'Labi Siffre', year: 1972, clip: 'Blue Lady', image: '/things/covers/crying-laughing.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e7/6b/44/e76b4481-5f4d-addb-c156-6e902b18ce40/mzaf_12408170867610125165.plus.aac.p.m4a' },
   { id: 'pink-clouds', type: 'art', src: '/things/pink-clouds.jpg', alt: 'Glowing pink clouds over a white village on a hillside, with a lone tower on the rocky peak above it', ratio: 1689 / 1266 },
   { id: 'heaven-knows', type: 'music', title: 'Heaven Knows I’m Miserable Now', by: 'The Smiths', image: '/things/covers/heaven-knows.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/97/11/51/9711512f-2cff-9c03-7700-03b4813dfd36/mzaf_14959053674112909183.plus.aac.p.m4a' },
@@ -33,7 +34,6 @@ export const pieces = [
   { id: 'hello', type: 'music', title: 'Hello', by: 'Erykah Badu', image: '/things/covers/hello.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/97/02/709702b2-dd10-e125-fdf2-f0575a7cb044/mzaf_3713688096675045532.plus.aac.p.m4a' },
   { id: 'case-in-point', type: 'art', title: 'Case in point', src: '/things/case-in-point.jpg', alt: 'A person sitting in a brick and stone archway, pointing a small camera back at the photographer', ratio: 1248 / 1558 },
   { id: 'caught-in-a-jam', type: 'music', title: 'Caught In A Jam', by: 'Portraits Of Tracy', note: 'after 1:55 slaps', href: 'https://open.spotify.com/track/67aVjLV3z4QqlXMBrGoOOJ', image: '/things/covers/caught-in-a-jam.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/b0/24/c6b02434-3f5b-0e9a-48a2-7116abefe1d3/mzaf_2520526090746118764.plus.aac.p.m4a' },
-  { id: 'raindrops', type: 'art', src: '/things/raindrops.jpg', alt: 'Raindrops on a window, each one holding a small orange sun, with the low sun glowing behind them', ratio: 1168 / 1558 },
   { id: 'san-lucas', type: 'music', title: 'San Lucas', by: 'Kevin Kaarl', image: '/things/covers/san-lucas.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ac/35/85/ac3585d9-46f8-0762-98da-647c3691c1db/mzaf_2472566952749137465.plus.aac.p.m4a' },
   { id: 'red-rocks', type: 'art', src: '/things/red-rocks.jpg', alt: 'Three people in silhouette climbing a big red rock under a deep blue sky with sunbeams', ratio: 1558 / 1558 },
   { id: 'just-for-now', type: 'music', title: 'Just for Now', by: 'Imogen Heap', href: 'https://open.spotify.com/track/6ifbPf9vldlIJwYKrBFktx', image: '/things/covers/just-for-now.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/49/99/0f/49990f1d-33b8-34ad-7eb5-25806ca8d361/mzaf_7864332620560709118.plus.aac.p.m4a' },
@@ -59,6 +59,7 @@ export const pieces = [
     id: 'citizenship', type: 'writing', title: 'Citizenship in a Republic', by: 'Theodore Roosevelt', href: 'https://www.presidency.ucsb.edu/documents/address-the-sorbonne-paris-france-citizenship-republic',
     text: ['but who does actually strive to do the deeds'],
   },
+  { id: 'bikini-shop', type: 'art', src: '/things/bikini-shop.jpg', alt: 'A wooden sign with an arrow, reading “Bikini shop, witchy stuff, coffee”, in front of a stone wall and a porch with yellow railings', ratio: 1168 / 1558 },
   { id: 'call-it-morning', type: 'music', title: 'I Think I’ll Call It Morning', by: 'Gil Scott-Heron', image: '/things/covers/call-it-morning.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5f/ef/1e/5fef1e7d-84a3-f2e1-6d22-6a1be17cbf47/mzaf_4750889262689451468.plus.aac.p.m4a' },
   { id: 'field-walk', type: 'art', src: '/things/field-walk.jpg', alt: 'A person in a straw hat walking up a dry golden field with a stick, a black and white dog nearby and olive trees behind', ratio: 2078 / 1558 },
   { id: 'day-dreaming', type: 'music', title: 'Day Dreaming', by: 'Aretha Franklin', image: '/things/covers/day-dreaming.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6c/eb/d6/6cebd6fa-3725-6bab-5e3b-ac5ef30d2086/mzaf_16908689151983963309.plus.aac.p.m4a' },
@@ -66,6 +67,7 @@ export const pieces = [
   { id: 'riot', type: 'music', title: 'Riot', by: 'Hugh Masekela', href: 'https://open.spotify.com/track/0NgWjH7sR02ixho2k8Hfrj', image: '/things/covers/riot.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/19/21/bc/1921bc25-6086-f4b4-aaab-78bcb7ec6ebc/mzaf_6723034841058898284.plus.aac.p.m4a' },
   { id: 'sun-stick', type: 'art', src: '/things/sun-stick.jpg', alt: 'Two people on a rocky hilltop above a wide river, holding up a very tall stick that lines up with the sun', ratio: 1168 / 1558 },
   { id: 'give-love', type: 'music', title: 'Give Love', by: 'Labi Siffre', href: 'https://open.spotify.com/track/4MnM7lo6p63SIiSmvHGpgD', image: '/things/covers/give-love.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d0/ba/82/d0ba82dc-dd7c-db46-71e4-057b5266647d/mzaf_1810784332318984072.plus.aac.p.m4a' },
+  { id: 'idaho', type: 'art', src: '/things/idaho.jpg', alt: 'A piece of flatbread shaped like the state of Idaho, in a black frying pan on a white stove', ratio: 1168 / 1558 },
   {
     id: 'this-is-water', type: 'writing', title: 'This Is Water', by: 'David Foster Wallace', href: 'https://fs.blog/david-foster-wallace-this-is-water/',
     text: [
@@ -82,6 +84,7 @@ export const pieces = [
   { id: 'lilac-wine', type: 'music', title: 'Lilac Wine', by: 'Nina Simone', image: '/things/covers/lilac-wine.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e0/54/b6/e054b6e7-9964-8d89-bb9e-ba4ed0f6a49d/mzaf_17565437350816950249.plus.aac.p.m4a' },
   { id: 'white-village', type: 'art', title: 'zoom in to see a 90+ year old man doing his daily shepherding', src: '/things/white-village.jpg', alt: 'A white hillside village under a rocky cliff in golden light, with a small flock of sheep and olive trees in the mown field below', ratio: 1168 / 1558 },
   { id: 'untitled', type: 'music', title: 'Untitled (How Does It Feel)', by: 'D’Angelo', image: '/things/covers/untitled.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7b/cf/73/7bcf7371-4602-7fc5-1abb-271ad12793cd/mzaf_14567856399701536994.plus.aac.p.m4a' },
+  { id: 'point-reflection', type: 'art', src: '/things/point-reflection.jpg', alt: 'A split log in the woods with handwriting on it: “Point Reflection”, a star of arrows, and “you made it smile #33”', ratio: 2078 / 1558 },
   {
     id: 'doom', type: 'music', link: 'https://open.spotify.com/playlist/5WTD02oULCcIA8ax1faKSl',
     albums: [
@@ -92,4 +95,5 @@ export const pieces = [
   },
   { id: 'night-ride', type: 'art', src: '/things/night-ride.jpg', alt: 'A blurry night shot from a bike lane, following a cyclist with a red tail light past a row of street lamps', ratio: 1168 / 1558 },
   { id: 'pop-this-heat', type: 'music', title: 'Pop this Heat', by: 'JPEGMAFIA', href: 'https://open.spotify.com/track/5N6TbjoGugHK73oMOi66aV', image: '/things/covers/pop-this-heat.jpg', preview: 'https://p.scdn.co/mp3-preview/a56596c494b52f80a215e3de6b3f76110066e327' },
+  { id: 'raindrops', type: 'art', src: '/things/raindrops.jpg', alt: 'Raindrops on a window, each one holding a small orange sun, with the low sun glowing behind them', ratio: 1168 / 1558 },
 ];

@@ -155,7 +155,7 @@ export default function Things() {
         <h1 className="page-title">Things</h1>
         {items.length > 1 && <button type="button" className="word" onClick={shuffle}>shuffle</button>}
       </div>
-      <p className="things-sub">A collection/scrapbook of media I enjoy</p>
+      <p className="things-sub">A collection/scrapbook of things I enjoy</p>
       <div className="things-wall" ref={wall}>
         {items.map((i) => <div key={i.id} data-id={i.id}><Piece item={i} onOpen={(p) => { if (p.type === 'video') play(null); setOpen(p); }} onPlay={play} song={song} /></div>)}
       </div>
