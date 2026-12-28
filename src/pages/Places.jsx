@@ -7,6 +7,7 @@ import PlaceName from '../components/PlaceName.jsx';
 import { cities } from '../data/places.js';
 import { placesByCountry } from '../lib/geo.js';
 import useTitle from '../lib/useTitle.js';
+import { linked } from '../lib/words.jsx';
 
 /*
   The flat world map, kept as a backup at /places/flat (dev server only): the map, the picked place with what Jason wrote and
@@ -58,7 +59,7 @@ export default function Places() {
           {selected && (
             <div className="map-shown">
               <PlaceName place={selected} />
-              {selected.description.split(/\n+/).filter(Boolean).map((p, i) => <p key={i} className="map-text">{p}</p>)}
+              {selected.description.split(/\n+/).filter(Boolean).map((p, i) => <p key={i} className="map-text">{linked(p)}</p>)}
               {selected.images.length > 0 && <Photos key={selected.id} images={selected.images} alt={selected.name} />}
             </div>
           )}

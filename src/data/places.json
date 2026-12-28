@@ -1,11 +1,11 @@
 [
   {
     "id": 32,
-    "name": "Cambridge / Boston, MA",
+    "name": "Boston",
     "lived": true,
     "coordinates": [-71.0942,42.3601],
     "countryCode": ["USA","840"],
-    "description": "Moved here Sept 2026 for my current job. I feel very lucky to have a couple of my best also relocate to Boston postgrad!",
+    "description": "Moved to Cambridge Sept 2026 for my current job. I feel very lucky to have a couple of my best friends also relocate to Boston postgrad!",
     "images": ["/map/cambridge-boston-ma-1.jpg","/map/cambridge-boston-ma-2.jpg","/map/cambridge-boston-ma-3.jpg","/map/cambridge-boston-ma-4.jpg","/map/cambridge-boston-ma-5.jpg","/map/cambridge-boston-ma-6.jpg"],
     "captions": {"/map/cambridge-boston-ma-1.jpg":"S tier halloween costume"},
     "home": true,
@@ -92,7 +92,7 @@
     "name": "NYC",
     "coordinates": [-74.006,40.7128],
     "countryCode": ["USA","840"],
-    "description": "I only started going once I was in college for some reason. \nI ♡ NYC",
+    "description": "I only started going once I was in college for some reason. [More content](/blog/bores-and-a-backpack-lost).",
     "images": ["/map/nyc-1.jpg","/map/nyc-2.jpg"]
   },
   {
@@ -239,7 +239,8 @@
     "coordinates": [12.4964,41.9028],
     "countryCode": ["ITA","380"],
     "description": "Fun trip with big group. Easter in the Vatican!?",
-    "images": ["/map/rome-2.jpg","/map/rome-1.jpg"]
+    "images": ["/map/rome-2.jpg","/map/rome-1.jpg"],
+    "captions": {"/map/rome-1.jpg":"my friends and i got *random* checked in like 4 different countries"}
   },
   {
     "id": 12,
@@ -312,7 +313,8 @@
     "coordinates": [-71.1278,43.834],
     "countryCode": ["USA","840"],
     "description": "7 week sleep away camp for 8 summers straight and an ongoing annual family reunion. \nMy appreciation for the outdoors stems from my time here.",
-    "images": []
+    "images": ["/map/east-madison-nh-ridge.jpg"],
+    "captions": {"/map/east-madison-nh-ridge.jpg":"hey look it's me!"}
   },
   {
     "id": 14,

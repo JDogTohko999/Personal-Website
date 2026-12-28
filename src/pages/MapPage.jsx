@@ -7,6 +7,7 @@ import PlaceName from '../components/PlaceName.jsx';
 import { cities } from '../data/places.js';
 import { placesByCountry } from '../lib/geo.js';
 import useTitle from '../lib/useTitle.js';
+import { linked } from '../lib/words.jsx';
 
 /*
   The Places page before the wall of covers (PlacesWall.jsx), kept as a backup at /places/globe (dev server
@@ -75,7 +76,7 @@ export default function MapPage() {
           {selected && (
             <div className="map-shown">
               <PlaceName place={selected} />
-              {selected.description.split(/\n+/).filter(Boolean).map((p, i) => <p key={i} className="map-text">{p}</p>)}
+              {selected.description.split(/\n+/).filter(Boolean).map((p, i) => <p key={i} className="map-text">{linked(p)}</p>)}
               {selected.images.length > 0 && <Photos key={selected.id} images={selected.images} alt={selected.name} />}
             </div>
           )}

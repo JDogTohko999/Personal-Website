@@ -2,17 +2,15 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import Lightbox from './Lightbox.jsx';
 import { full, thumb } from './webImage.js';
 import fitRows from '../lib/fitRows.js';
+import { linked, plain, styled } from '../lib/words.jsx';
 
 /* Every photo of a set at once, large and uncropped, in rows that fill the width (lib/fitRows.js). Each opens in the
    Lightbox; an .mp4 plays there. captions (optional, { src: text }) show when a photo is pointed at, and under it in
-   the Lightbox, where [words](address) is a link. behind (optional, { src: { src, alt } }) is a second picture that
+   the Lightbox; links and italics as in lib/words.jsx. behind (optional, { src: { src, alt } }) is a second picture that
    peeks out from behind a photo when it is pointed at, and opens on its own. twins (optional, { src: { youtube, alt } })
    is a YouTube video joined to a photo's right side: one tile and one caption, and each half opens. onReady runs once the photos have their places. */
 const isVideo = (src) => /\.mp4$/i.test(src);
 const still = (id) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/;
-const plain = (text) => text.replace(new RegExp(LINK, 'g'), '$1');
-const linked = (text) => text.split(new RegExp(LINK, 'g')).map((bit, n, all) => (n % 3 === 0 ? bit : n % 3 === 1 ? <a key={n} href={all[n + 1]} target="_blank" rel="noopener noreferrer">{bit}</a> : null));
 const Play = () => <svg className="photos-play" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" /><path d="M11 5.6v8.8l7.6-4.4z" /></svg>;
 const shapes = new Map(); // src -> width / height, read from the small copies
 
@@ -76,7 +74,7 @@ export default function PhotoRows({ images, alt, captions, behind, twins, onRead
                   <Play />
                 </button>
               )}
-              {captions?.[src] && <span className="things-cap" aria-hidden="true"><span>{plain(captions[src])}</span></span>}
+              {captions?.[src] && <span className="things-cap" aria-hidden="true"><span>{styled(captions[src])}</span></span>}
             </div>
           );
         })}

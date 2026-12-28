@@ -4,6 +4,7 @@ import { cities, homePlace, tourPlaces as defaultTour } from '../data/places.js'
 import { DRAW_LAST, categoryOf, loadWorld } from '../lib/geo.js';
 import wheelOwner from '../lib/wheelOwner.js';
 import { copyCam, evalPlan, makePlan, nearestNext, targetIndex } from './tourMotion.js';
+import { plain } from '../lib/words.jsx';
 
 /**
  * TourGlobe: a calm, theme-aware canvas globe that drifts through Jason's places.
@@ -248,7 +249,7 @@ const TourGlobe = forwardRef(function TourGlobe(
     st.capPlace = place;
     st.pinsDirty = true;
     setCap({ place, moving: false, auto: !user });
-    if (user) setAnnounce(`${place.name}. ${place.description || ''}`);
+    if (user) setAnnounce(`${place.name}. ${plain(place.description || '')}`);
     propsRef.current.onStop?.(place, { auto: !user });
   };
 
@@ -1005,7 +1006,7 @@ const TourGlobe = forwardRef(function TourGlobe(
           }}
         >
           <strong className={cn.captionTitle} style={cn.captionTitle ? undefined : { display: 'block' }}>{place.name}</strong>
-          <span className={cn.captionText} style={cn.captionText ? undefined : { color: 'var(--muted)' }}>{place.description}</span>
+          <span className={cn.captionText} style={cn.captionText ? undefined : { color: 'var(--muted)' }}>{plain(place.description || '')}</span>
         </div>
       ))}
 

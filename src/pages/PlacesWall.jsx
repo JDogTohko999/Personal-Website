@@ -8,6 +8,7 @@ import { thumb } from '../components/webImage.js';
 import { cities } from '../data/places.js';
 import { countryName } from '../lib/geo.js';
 import useTitle from '../lib/useTitle.js';
+import { linked, styled } from '../lib/words.jsx';
 
 /*
   /places. A wall with every place's first photo as its cover, and the globe beside it (Jason's pick of six
@@ -134,7 +135,7 @@ export default function PlacesWall() {
               type="button" className="places-cover" data-id={p.id} data-lived={p.lived || undefined} aria-expanded={p === selected}
               onClick={() => pick(p === selected ? null : p)} onMouseEnter={() => point(p)} onMouseLeave={() => point(null)}
             >
-              {p.images[0] ? <img src={thumb(p.images[0])} alt="" loading="lazy" /> : <i>{lines(p)[0]}</i>}
+              {p.images[0] ? <img src={thumb(p.images[0])} alt="" loading="lazy" /> : <i>{lines(p)[0] && styled(lines(p)[0])}</i>}
               <b>{p.name}</b>
               <small>{countryName(p.countryCode[0])}</small>
             </button>
@@ -144,7 +145,7 @@ export default function PlacesWall() {
                   <PlaceName place={selected} />
                   <button type="button" className="word" onClick={() => { tile(selected)?.focus({ preventScroll: true }); pick(null); }}>close</button>
                 </div>
-                {lines(selected).map((l) => <p key={l} className="map-text">{l}</p>)}
+                {lines(selected).map((l) => <p key={l} className="map-text">{linked(l)}</p>)}
                 {selected.images.length > 0 && <PhotoRows images={selected.images} alt={selected.name} captions={selected.captions} behind={selected.behind} twins={selected.twins} onReady={show} />}
               </section>
             )}
