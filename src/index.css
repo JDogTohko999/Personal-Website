@@ -505,23 +505,6 @@ html[data-page='inner'] body { background: var(--sky); }
   text-align: left !important;
   color: var(--muted);
 }
-.prose-body .post-frame {
-  position: static !important;
-  max-width: 100%;
-  padding: 0 !important;
-  background: none !important;
-  box-shadow: none !important;
-  transform: none !important;
-}
-.prose-body .post-cluster {
-  position: static !important;
-  display: flex;
-  gap: 0.5rem;
-  width: auto !important;
-  height: auto !important;
-  max-width: 100%;
-}
-.prose-body .post-cluster > .post-frame { flex: 1 1 0; }
 .prose-body pre, .prose-body table { max-width: 100%; overflow-x: auto; }
 .prose-body p[id^='fn'] { font-size: 1rem; }
 

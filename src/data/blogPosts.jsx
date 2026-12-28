@@ -1,35 +1,11 @@
 import React from 'react';
 import { Note } from '../components/HoverNote.jsx';
+import './losing.css';
 
 /* Hover notes: <Note text="what pops up">the highlighted word</Note> (no footnotes any more). */
 
-// Cream photo frame ("polaroid"). Pass rotate for the tilted cluster photos.
-// (In the sky design, index.css flattens these: no tilt, no shadow, a hairline border.)
-const Frame = ({ children, rotate = 0, pad = 8, shadow = '0 10px 24px rgba(0,0,0,.45)', style = {} }) => (
-  <div
-    className="post-frame"
-    style={{
-      background: '#f5f3ec',
-      padding: pad,
-      borderRadius: 2,
-      boxShadow: shadow,
-      transform: `rotate(${rotate}deg)`,
-      ...style,
-    }}
-  >
-    {children}
-  </div>
-);
-
-// Caption that sits beside a photo.
-const Cap = ({ children, align = 'left' }) => (
-  <figcaption
-    className="text-portfolio-muted"
-    style={{ flex: 1, fontSize: 15, fontStyle: 'italic', lineHeight: 1.7, textAlign: align }}
-  >
-    {children}
-  </figcaption>
-);
+// A photo in "Losing" (layout in losing.css). Every photo there is a 3:4 portrait unless w and h say otherwise.
+const Pic = ({ name, alt, w = 1303, h = 1738 }) => <img src={`/blog/${name}`} alt={alt} width={w} height={h} />;
 
 const BoresBackpackContent = () => (
   <div>
@@ -42,94 +18,79 @@ const BoresBackpackContent = () => (
       {' '}in the NY-12 primary, and to see friends and family. Here are some things that happened.
     </p>
 
-    {/* canvassing hours — straight, large */}
-    <figure style={{ display: 'flex', gap: 30, alignItems: 'center', margin: '0 0 48px' }}>
-      <Frame pad={9} shadow="0 12px 28px rgba(0,0,0,.45)">
-        <img src="/blog/canvassing_hours.png" alt="Canvassing hours log" style={{ display: 'block', width: 430 }} />
-      </Frame>
-      <Cap>My feet started hurting on the 20th, bought new shoes which helped a bit.</Cap>
+    {/* canvassing hours: full width, so the chart's numbers can be read */}
+    <figure className="losing">
+      <Pic name="canvassing_hours.png" alt="Canvassing hours log" w={1855} h={1147} />
+      <figcaption>My feet started hurting on the 20th, bought new shoes which helped a bit.</figcaption>
     </figure>
 
-    {/* reeboks + curtis — same row, captions on the outer sides */}
-    <figure style={{ display: 'flex', gap: 22, alignItems: 'center', margin: '0 0 50px' }}>
-      <Cap align="right">RIP carpet reeboks, served me well these past few yrs.</Cap>
-      <Frame><img src="/blog/rip_reeboks.png" alt="Worn out Reeboks" style={{ display: 'block', width: 225 }} /></Frame>
-      <Frame><img src="/blog/curtisssss_SLIWAAAAA.png" alt="Curtis Sliwa" style={{ display: 'block', width: 225 }} /></Frame>
-      <Cap>Ran into the real mayor, he gave me his business card lol.</Cap>
-    </figure>
+    {/* reeboks + curtis: a pair, each with its own caption */}
+    <div className="losing losing-pair">
+      <figure>
+        <Pic name="rip_reeboks.png" alt="Worn out Reeboks" />
+        <figcaption>RIP carpet reeboks, served me well these past few yrs.</figcaption>
+      </figure>
+      <figure>
+        <Pic name="curtisssss_SLIWAAAAA.png" alt="Curtis Sliwa" />
+        <figcaption>Ran into the real mayor, he gave me his business card lol.</figcaption>
+      </figure>
+    </div>
 
-    {/* indian joint — straight */}
-    <figure style={{ display: 'flex', flexDirection: 'row-reverse', gap: 30, alignItems: 'center', margin: '0 0 44px' }}>
-      <Frame><img src="/blog/indian_joint.JPG" alt="Hole in the wall Indian restaurant" style={{ display: 'block', width: 210 }} /></Frame>
-      <Cap>
+    {/* indian joint: photo on the right */}
+    <figure className="losing losing-beside losing-right">
+      <Pic name="indian_joint.JPG" alt="Hole in the wall Indian restaurant" />
+      <figcaption>
         Found a hole-in-the-wall Indian joint. Based on the cleanliness of the kitchen and serving area, the fact that I had the lightest skin tone in there, that nobody was speaking English, and things were cheap, I knew it was either going to absolutely slap or give me food poisoning. I got lucky — slap it did :)
-      </Cap>
+      </figcaption>
     </figure>
 
-    {/* flatiron — 4 photos, slight overlap, tilted */}
-    <figure style={{ display: 'flex', gap: 30, alignItems: 'center', margin: '0 0 60px' }}>
-      <div style={{ flex: 'none', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0, width: 290 }}>
-        <img src="/blog/flatiron1.jpg" alt="Flatiron 1" style={{ display: 'block', width: '100%' }} />
-        <img src="/blog/flatiron2.jpg" alt="Flatiron 2" style={{ display: 'block', width: '100%' }} />
-        <img src="/blog/flatiron3.jpg" alt="Flatiron 3" style={{ display: 'block', width: '100%' }} />
-        <img src="/blog/flatiron4.jpg" alt="Flatiron 4" style={{ display: 'block', width: '100%' }} />
+    {/* flatiron: 4 photos in one block, on the left */}
+    <figure className="losing losing-beside">
+      <div className="losing-four">
+        <Pic name="flatiron1.jpg" alt="Flatiron 1" />
+        <Pic name="flatiron2.jpg" alt="Flatiron 2" />
+        <Pic name="flatiron3.jpg" alt="Flatiron 3" />
+        <Pic name="flatiron4.jpg" alt="Flatiron 4" />
       </div>
-      <Cap>
+      <figcaption>
         Took a pic of Flatiron. Post processed it a few times for fun. Top two are cool, bottoms not so much.
-      </Cap>
+      </figcaption>
     </figure>
 
-    {/* bores signs — anti on the left, pro on the right, caption between */}
-    <figure style={{ display: 'flex', gap: 18, alignItems: 'center', margin: '0 0 60px' }}>
-      <div className="post-cluster" style={{ flex: 'none', position: 'relative', width: 250, height: 215 }}>
-        <Frame pad={6} rotate={-5} shadow="0 8px 20px rgba(0,0,0,.45)" style={{ position: 'absolute', left: 0, top: 0, zIndex: 2 }}><img src="/blog/anti_bores.jpg" alt="Anti-Bores sign" style={{ display: 'block', width: 138 }} /></Frame>
-        <Frame pad={6} rotate={3} shadow="0 8px 20px rgba(0,0,0,.45)" style={{ position: 'absolute', left: 115, top: 38, zIndex: 1 }}><img src="/blog/anti_bores2.jpg" alt="Anti-Bores sign 2" style={{ display: 'block', width: 138 }} /></Frame>
+    {/* bores signs: anti on the left, pro on the right, tilted and overlapping */}
+    <figure className="losing losing-signs">
+      <div className="losing-stack">
+        <Pic name="anti_bores.jpg" alt="Anti-Bores sign" />
+        <Pic name="anti_bores2.jpg" alt="Anti-Bores sign 2" />
       </div>
-      <figcaption className="text-portfolio-muted" style={{ flex: 1, fontSize: 22, fontStyle: 'italic', lineHeight: 1.7, textAlign: 'center' }}>
+      <figcaption>
         "Looks like it's gonna be a great day today"<br />
         <a href="https://genius.com/Mf-doom-great-day-lyrics" target="_blank" rel="noopener noreferrer" className="text-portfolio-gold" style={{ fontSize: 8, textDecoration: 'none' }}>"DOOM, are you pondering what I'm pondering"</a>
       </figcaption>
-      <div className="post-cluster" style={{ flex: 'none', position: 'relative', width: 250, height: 215 }}>
-        <Frame pad={6} rotate={4} shadow="0 8px 20px rgba(0,0,0,.45)" style={{ position: 'absolute', right: 0, top: 0, zIndex: 2 }}><img src="/blog/pro_bores.jpg" alt="Pro-Bores sign" style={{ display: 'block', width: 138 }} /></Frame>
-        <Frame pad={6} rotate={-4} shadow="0 8px 20px rgba(0,0,0,.45)" style={{ position: 'absolute', right: 115, top: 38, zIndex: 1 }}><img src="/blog/pro_bores2.jpg" alt="Pro-Bores sign 2" style={{ display: 'block', width: 138 }} /></Frame>
+      <div className="losing-stack losing-stack-flip">
+        <Pic name="pro_bores2.jpg" alt="Pro-Bores sign 2" />
+        <Pic name="pro_bores.jpg" alt="Pro-Bores sign" />
       </div>
     </figure>
 
-  {/* judy — straight, large */}
-  <figure style={{ display: 'flex', flexDirection: 'row', gap: 30, alignItems: 'center', margin: '0 0 44px' }}>
-    <Cap>
-      Meet Judy. She's showing off her shirt that says 'Life Goal: Pet All The Dogs'. She was awesome. She came for an hour or so as a Lasher volunteer, though I'm not sure she really knew much at all about him. A good example of the type of older folks that are so consistent in their civic duties. Met at least 3 people on their way to vote that walked at something like .5mph.
-    </Cap>
-    <Frame pad={9} shadow="0 12px 28px rgba(0,0,0,.45)">
-      <img src="/blog/judy.jpg" alt="Judy" style={{ display: 'block', width: 300 }} />
-    </Frame>
-  </figure>
+    {/* judy: photo on the right */}
+    <figure className="losing losing-beside losing-right">
+      <Pic name="judy.jpg" alt="Judy" />
+      <figcaption>
+        Meet Judy. She's showing off her shirt that says 'Life Goal: Pet All The Dogs'. She was awesome. She came for an hour or so as a Lasher volunteer, though I'm not sure she really knew much at all about him. A good example of the type of older folks that are so consistent in their civic duties. Met at least 3 people on their way to vote that walked at something like .5mph.
+      </figcaption>
+    </figure>
 
-  {/* monday canvassing — video on the left, photos slightly overlapping on the right */}
-  <figure style={{ display: 'flex', gap: 22, alignItems: 'center', margin: '0 0 60px' }}>
-    <Frame pad={9} shadow="0 12px 28px rgba(0,0,0,.45)">
-      <video 
-        src="/blog/canvassing_bores.mp4" 
-        autoPlay 
-        loop 
-        muted 
-        controls
-        playsInline 
-        style={{ display: 'block', width: 215 }} 
-      />
-    </Frame>
-    <figcaption className="text-portfolio-muted" style={{ flex: 1, fontSize: 15, fontStyle: 'italic', lineHeight: 1.7, textAlign: 'center' }}>
-      My Monday morning canvassing. Got to meet Alex himself!
-    </figcaption>
-    <div className="post-cluster" style={{ flex: 'none', position: 'relative', width: 265, height: 330 }}>
-      <Frame pad={6} rotate={4} shadow="0 8px 20px rgba(0,0,0,.45)" style={{ position: 'absolute', left: 0, top: 0, zIndex: 1 }}>
-        <img src="/blog/AlexBores.png" alt="Alex Bores" style={{ display: 'block', width: 125 }} />
-      </Frame>
-      <Frame pad={6} rotate={-3} shadow="0 8px 20px rgba(0,0,0,.45)" style={{ position: 'absolute', left: 122, top: 42, zIndex: 2 }}>
-        <img src="/blog/AlexBores2.png" alt="Alex Bores 2" style={{ display: 'block', width: 155 }} />
-      </Frame>
-    </div>
-  </figure>
+    {/* monday canvassing: video on the left, two overlapping photos on the right */}
+    <figure className="losing losing-monday">
+      <video src="/blog/canvassing_bores.mp4" width={1080} height={1920} autoPlay loop muted controls playsInline />
+      <div className="losing-stack">
+        <Pic name="AlexBores.png" alt="Alex Bores" w={803} h={1738} />
+        <Pic name="AlexBores2.png" alt="Alex Bores 2" w={803} h={1738} />
+      </div>
+      <figcaption>My Monday morning canvassing. Got to meet Alex himself!</figcaption>
+    </figure>
+
     <h2 className="text-xl font-bold text-portfolio-text mt-14 mb-3">June 23rd</h2>
     <p className="mb-5">
       Woke up at 4am, got to my pollsite, PS87, at 5:50am, and put down my backpack by our table of things to go tape up some flyers. Came back 40min later to find nobody by our table and that my backpack was gone. I liked that backpack. Luckily had nothing especially valuable in it, but damn. I got over it pretty quick though. Met a bunch of cool people, namely two fellow Bores fellows, Jack and Tobias, and two Lasher volunteers, Benji and some older guy that was kind, level-headed, and well-read. All of them were very sharp and knowledgeable about Bores, Lasher, and NYC politics.
@@ -144,10 +105,10 @@ const BoresBackpackContent = () => (
       We stayed out there until 9pm. My feet were struggling, but my body never actually got tired.
     </p>
 
-    {/* kalshi — straight */}
-    <figure style={{ display: 'flex', flexDirection: 'row-reverse', gap: 30, alignItems: 'center', margin: '0 0 44px' }}>
-      <Frame><img src="/blog/kalshi_bores.png" alt="Kalshi odds for Bores" style={{ display: 'block', width: 500 }} /></Frame>
-      <Cap>Jack and I watched it go from 25% to 1% in just a few minutes after 9pm when the results were just starting to come out. Rough stuff.</Cap>
+    {/* kalshi: full width */}
+    <figure className="losing">
+      <Pic name="kalshi_bores.png" alt="Kalshi odds for Bores" w={2205} h={1095} />
+      <figcaption>Jack and I watched it go from 25% to 1% in just a few minutes after 9pm when the results were just starting to come out. Rough stuff.</figcaption>
     </figure>
 
     <p className="mb-5">

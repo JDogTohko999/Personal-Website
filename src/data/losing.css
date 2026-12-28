@@ -1,0 +1,61 @@
+/* Photo layout for the post "Losing — A Bores and a backpack", after the old site: captions beside
+   the photos, sides alternating, and tilted overlapping pairs, but with bigger photos.
+   index.css sets post figures with !important, so the few rules here that undo it need it too. */
+
+.prose-body .losing {
+  --bleed: clamp(0px, 3vw, 2.25rem); /* photos run a little wider than the text */
+  display: block;
+  max-width: none;
+  margin: 3.25rem calc(-1 * var(--bleed)) !important;
+}
+.prose-body .losing img,
+.prose-body .losing video { display: block; width: 100%; height: auto; }
+.prose-body .losing figcaption { margin-top: 0.7rem; font-size: 0.9375rem !important; font-style: italic; text-wrap: pretty; }
+.prose-body > div > div > .losing > figcaption:last-child { padding-inline: var(--bleed); }
+
+/* two photos in a row, each with its caption */
+.prose-body .losing-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.prose-body .losing-pair figure { margin: 0 !important; }
+
+/* a big photo with its caption beside it */
+.prose-body .losing-beside { display: grid; grid-template-columns: 58fr 42fr; align-items: center; gap: 1.75rem !important; }
+.prose-body .losing-beside > figcaption { margin: 0; padding: 0 var(--bleed) 0 0 !important; }
+.prose-body .losing-right { grid-template-columns: 42fr 58fr; }
+.prose-body .losing-right > :first-child { order: 2; }
+.prose-body .losing-right > figcaption { padding: 0 0 0 var(--bleed) !important; }
+.prose-body .losing-four { display: grid; grid-template-columns: 1fr 1fr; }
+.prose-body .losing-four img { border: 0 !important; }
+
+/* two prints, tilted, the second one lower and overlapping the first */
+.prose-body .losing-stack { display: flex; align-items: flex-start; }
+.prose-body .losing-stack img {
+  flex: none;
+  width: 54%;
+  border: 5px solid #f7f6f0 !important;
+  box-shadow: 0 1px 2px rgba(24, 32, 21, 0.25), 0 6px 16px rgba(24, 32, 21, 0.2);
+  transform: rotate(-3deg);
+}
+.prose-body .losing-stack img + img { margin: 2.25rem 0 0 -8%; transform: rotate(2.5deg); }
+.prose-body .losing-stack-flip img { margin-top: 2.25rem; }
+.prose-body .losing-stack-flip img + img { margin-top: 0; }
+
+/* anti | pro, with the lyric under them */
+.prose-body .losing-signs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.25rem !important; }
+.prose-body .losing-signs > figcaption { grid-column: 1 / -1; order: 3; margin: 0; font-size: 1.3125rem !important; text-align: center !important; }
+
+/* video | alex, the same height or close to it */
+.prose-body .losing-monday { display: grid; grid-template-columns: 43fr 57fr; align-items: center; gap: 0 1.75rem !important; }
+.prose-body .losing-monday > figcaption { grid-column: 1 / -1; margin-top: 1rem; }
+
+@media (max-width: 40rem) {
+  .prose-body .losing { margin-block: 2.5rem !important; }
+  .prose-body .losing-pair { gap: 0.75rem; }
+  .prose-body .losing-beside { display: block; }
+  .prose-body .losing-beside > figcaption { margin-top: 0.7rem; padding: 0 var(--bleed) !important; }
+  /* the lyric goes back between the two pairs */
+  .prose-body .losing-signs { grid-template-columns: 1fr; }
+  .prose-body .losing-signs > figcaption { order: 0; }
+  .prose-body .losing-monday { grid-template-columns: 1fr; gap: 1.75rem !important; }
+  .prose-body .losing-monday > figcaption { margin: 0; }
+  .prose-body .losing-stack { margin-inline: 0.5rem; } /* keeps the tilted corners on the screen */
+}
