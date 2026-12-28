@@ -7,7 +7,7 @@ import { createPortal } from 'react-dom';
     index, onClose, onStep(dir)
     alt: string        what the set is ("Bay"); each photo is announced as "Bay, photo 2 of 3"
     children           optional, shown in place of the photo (a video)
-    caption: node      optional, shown under this photo
+    caption: node      optional, shown under this photo (when it is the same as alt, alt is not shown again at the top)
     alts: string[]     optional per-photo descriptions, used instead when given
 
   It is a modal dialog: Escape closes and the arrow keys step. While it is open the page behind
@@ -74,7 +74,7 @@ export default function Lightbox({ images, index, alt = '', alts, caption, onClo
   return createPortal(
     <div className="lightbox" role="dialog" aria-modal="true" aria-label={alt || 'Photo'} ref={dialog} onClick={onClose}>
       <div className="lightbox-bar" onClick={stop}>
-        <span>{alt}</span>
+        <span>{caption !== alt && alt}</span>
         <button type="button" className="word" ref={closeButton} onClick={onClose}>close</button>
       </div>
       {inside.length ? <div className="lightbox-inside" onClick={stop}>{inside}</div> : <img src={images[index]} alt={described} onClick={stop} />}

@@ -173,7 +173,7 @@ export default function Things() {
         {items.map((i) => <div key={i.id} data-id={i.id}><Piece item={i} onOpen={(p) => { if (p.type === 'video') play(null); setOpen(p); }} onPlay={play} song={song} /></div>)}
       </div>
       {open && (
-        <Lightbox images={[open.src]} index={0} alt={name} alts={open.alt ? [open.alt] : undefined} onClose={() => setOpen(null)}>
+        <Lightbox images={[open.src]} index={0} alt={name} caption={name} alts={open.alt ? [open.alt] : undefined} onClose={() => setOpen(null)}>
           {open.type === 'video' && open.src && <video src={open.src} controls autoPlay playsInline aria-label={name || open.alt} />}
           {open.youtube && (
             <iframe

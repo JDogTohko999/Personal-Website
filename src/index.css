@@ -666,6 +666,7 @@ html[data-page='inner'] body { background: var(--sky); }
 .lightbox:has(.lightbox-cap) :is(img, video) { flex: 0 1 auto; min-height: 0; }
 /* the player leaves room for its caption */
 .lightbox:has(.lightbox-cap) .lightbox-youtube { width: min(92vw, calc((100vh - 13rem) * var(--ratio))); }
+.lightbox:has(.lightbox-cap) .lightbox-inside video { max-height: calc(100vh - 10rem); }
 .lightbox-cap a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .lightbox-cap a:hover { color: #fff; }
 .lightbox-bar {
