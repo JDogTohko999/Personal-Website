@@ -39,7 +39,7 @@ export const pieces = [
   { id: 'looking-for-alice', type: 'writing', title: 'Looking for Alice', by: 'Henrik Karlsson', href: 'https://www.henrikkarlsson.xyz/p/looking-for-alice', image: '/things/looking-for-alice.jpg', ratio: 800 / 688 },
   { id: 'san-lucas', type: 'music', title: 'San Lucas', by: 'Kevin Kaarl', image: '/things/covers/san-lucas.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ac/35/85/ac3585d9-46f8-0762-98da-647c3691c1db/mzaf_2472566952749137465.plus.aac.p.m4a' },
   { id: 'red-rocks', type: 'art', src: '/things/red-rocks.jpg', alt: 'Three people in silhouette climbing a big red rock under a deep blue sky with sunbeams', ratio: 1558 / 1558 },
-  { id: 'just-for-now', type: 'music', title: 'Just for Now', by: 'Imogen Heap', href: 'https://open.spotify.com/track/6ifbPf9vldlIJwYKrBFktx', image: '/things/covers/just-for-now.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/49/99/0f/49990f1d-33b8-34ad-7eb5-25806ca8d361/mzaf_7864332620560709118.plus.aac.p.m4a' },
+  { id: 'pop-this-heat', type: 'music', title: 'Pop this Heat', by: 'JPEGMAFIA', href: 'https://open.spotify.com/track/5N6TbjoGugHK73oMOi66aV', image: '/things/covers/pop-this-heat.jpg', preview: 'https://p.scdn.co/mp3-preview/a56596c494b52f80a215e3de6b3f76110066e327' },
   { id: 'bougainvillea', type: 'art', src: '/things/bougainvillea.jpg', alt: 'Bright pink bougainvillea spilling over a white wall, a lantern and a balcony full of potted flowers', ratio: 1246 / 1558 },
   { id: 'bag-lady', type: 'music', title: 'Bag Lady (Cheeba Sac Radio Edit)', by: 'Erykah Badu', href: 'https://open.spotify.com/track/7uAL8lsESR9Nl03BzHlKhF', image: '/things/covers/bag-lady.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8e/7a/37/8e7a375e-1f13-9696-bbc2-3c0fe773e1a5/mzaf_4013681361112285386.plus.aac.p.m4a' },
   { id: 'bebe-para-olvidar', type: 'art', title: 'Bebe para olvidar, pero no te olvides de pagar, Zahara de la Sierra', src: '/things/bebe-para-olvidar.jpg', alt: 'An orange painted tile set in a white wall, with hills and a yellow sky behind a railing. It reads "Bebe para olvidar, pero no te olvides de pagar."', ratio: 1168 / 1558 },
@@ -97,6 +97,6 @@ export const pieces = [
     ],
   },
   { id: 'night-ride', type: 'art', src: '/things/night-ride.jpg', alt: 'A blurry night shot from a bike lane, following a cyclist with a red tail light past a row of street lamps', ratio: 1168 / 1558 },
-  { id: 'pop-this-heat', type: 'music', title: 'Pop this Heat', by: 'JPEGMAFIA', href: 'https://open.spotify.com/track/5N6TbjoGugHK73oMOi66aV', image: '/things/covers/pop-this-heat.jpg', preview: 'https://p.scdn.co/mp3-preview/a56596c494b52f80a215e3de6b3f76110066e327' },
+  { id: 'just-for-now', type: 'music', title: 'Just for Now', by: 'Imogen Heap', href: 'https://open.spotify.com/track/6ifbPf9vldlIJwYKrBFktx', image: '/things/covers/just-for-now.jpg', preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/49/99/0f/49990f1d-33b8-34ad-7eb5-25806ca8d361/mzaf_7864332620560709118.plus.aac.p.m4a' },
   { id: 'raindrops', type: 'art', src: '/things/raindrops.jpg', alt: 'Raindrops on a window, each one holding a small orange sun, with the low sun glowing behind them', ratio: 1168 / 1558 },
 ];
