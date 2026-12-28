@@ -11,7 +11,7 @@ export const JASONINGS = [
   { label: 'field rushing', src: '/jasoning/field%20rushing.jpg' },
   { label: 'sacking', src: '/jasoning/sacking.jpg' },
   { label: 'stalling', src: '/jasoning/stalling.JPG' },
-  { label: 'jim carey-ing', src: '/jasoning/jim-careying.JPG' },
+  { label: 'jim carrey-ing', src: '/jasoning/jim-careying.JPG' },
   { label: 'napoleoning', src: '/jasoning/napoleoning.jpg' },
   { label: 'pointing', src: '/jasoning/pointing.jpg' },
   { label: 'hanging', src: '/jasoning/hanging.jpg' },

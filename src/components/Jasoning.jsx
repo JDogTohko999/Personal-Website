@@ -13,14 +13,16 @@ import { thumb } from './webImage.js';
     ← / →          slide one word along the reel (~420ms): the buttons, or the arrow keys. Only
                    twice per spin (Jason): after two steps both arrows lock until the next spin.
   The word itself isn't clickable (no list of all of them): you spin and step to see more.
-  It spins once by itself about a second after the page opens. The first spin lands on one of the
+  It spins once by itself: 0.1s after the hello's arrow (pages/Me.jsx) reaches the photo, about
+  2.8s after the page opens. The first spin lands on one of the
   openers; after that every word lands once before any repeats. The canvassing clip plays as a
   real muted, looping video.
 */
 const N = JASONINGS.length;
 const SPIN_MS = 2000;
 const NUDGE_MS = 420;
-const AUTO_SPIN_MS = 1000;
+const AFTER_ARROW_MS = 100;
+const AUTO_SPIN_MS = 4500; // only if the arrow never says it's done
 const EASE = 'cubic-bezier(.16, .68, .26, 1)';
 const NUDGE_EASE = 'cubic-bezier(.22, .61, .36, 1)';
 const PAD = 2; // words parked either side so the reel never shows empty space
@@ -51,7 +53,7 @@ function keyIsFree(e) {
   return !document.querySelector('.lightbox');
 }
 
-const Jasoning = forwardRef(function Jasoning(_props, ref) {
+const Jasoning = forwardRef(function Jasoning({ onLand }, ref) { // onLand: called each time the reel comes to rest
   const [i, setI] = useState(startIndex);
   // Arrow steps per spin (Jason: two). Counts steps taken since the last spin.
   const [steps, setSteps] = useState(0);
@@ -84,11 +86,14 @@ const Jasoning = forwardRef(function Jasoning(_props, ref) {
     }
     spins.current += 1;
     setSteps(0);
-    const others = shuffle([...Array(N).keys()].filter((n) => n !== i && n !== target));
-    const seq = [...others.slice(0, PAD), i, ...others.slice(PAD * 2), target, ...others.slice(PAD, PAD * 2)];
+    // The words already showing stay put, so nothing swaps as the reel starts to move.
+    const before = reel.slice(center - PAD, center);
+    const after = reel.slice(center + 1, center + 1 + PAD);
+    const others = shuffle([...Array(N).keys()].filter((n) => n !== i && n !== target && !before.includes(n) && !after.includes(n)));
+    const seq = [...before, i, ...after, ...others.slice(PAD), target, ...others.slice(0, PAD)];
     setReel(seq);
     setMotion({ id: Date.now(), from: PAD, to: seq.length - 1 - PAD, ms: SPIN_MS, ease: EASE });
-  }, [spinning, i]);
+  }, [spinning, i, reel, center]);
   const spinOnce = useCallback(() => spin(), [spin]);
 
   const figRef = useRef(null);
@@ -102,6 +107,7 @@ const Jasoning = forwardRef(function Jasoning(_props, ref) {
     }
   }, [spinning, spin]);
   useImperativeHandle(ref, () => ({
+    arrowLanded() { openIn(AFTER_ARROW_MS); },
     spinTo(label) {
       // Bring the photo into view first if it's off screen (phones: it sits under the text).
       const r = figRef.current?.getBoundingClientRect();
@@ -138,15 +144,21 @@ const Jasoning = forwardRef(function Jasoning(_props, ref) {
       if (m) { setCenter(m.to); setI(reel[m.to]); }
       return null;
     });
-  }, [reel]);
+    onLand?.();
+  }, [reel, onLand]);
 
-  // Spin once on arrival, after a short pause, as the live site does.
+  // Spin once on arrival, when the arrow has landed.
   const spinRef = useRef(spinOnce);
   spinRef.current = spinOnce;
+  const openTimer = useRef(0);
+  const openIn = (ms) => {
+    clearTimeout(openTimer.current);
+    openTimer.current = setTimeout(() => { if (spins.current === 0) spinRef.current?.(); }, ms);
+  };
   useEffect(() => {
     if (reduceMotion()) return undefined;
-    const t = setTimeout(() => { if (spins.current === 0) spinRef.current?.(); }, AUTO_SPIN_MS);
-    return () => clearTimeout(t);
+    openIn(AUTO_SPIN_MS);
+    return () => clearTimeout(openTimer.current);
   }, []);
 
   useEffect(() => {
