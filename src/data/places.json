@@ -93,7 +93,7 @@
     "coordinates": [-74.006,40.7128],
     "countryCode": ["USA","840"],
     "description": "I only started going once I was in college for some reason. [More content](/blog/bores-and-a-backpack-lost).",
-    "images": ["/map/nyc-1.jpg","/map/nyc-2.jpg"]
+    "images": ["/map/nyc-3.jpg","/map/nyc-1.jpg","/map/nyc-2.jpg"]
   },
   {
     "id": 30,
@@ -279,7 +279,7 @@
     "name": "Marrakesh",
     "coordinates": [-7.9811,31.6295],
     "countryCode": ["MAR","504"],
-    "description": "Highlight of trip was playing soccer and rock paper scissors with local kids for an hour. Desert was cool but somehow felt very touristy/exploitative.",
+    "description": "Highlight of trip was playing soccer and rock paper scissors with local kids for an hour. Desert was cool but somehow felt very touristy/exploitative.\nAlso half of the local shopkeepers thought I was a Moroccan and giving a tour to my friends. I learned a few arabic phrases to keep up the mirage for a few extra seconds :)",
     "images": ["/map/marrakesh-3.jpg","/map/marrakesh-17.jpg","/map/marrakesh-4.jpg","/map/marrakesh-1.jpg","/map/marrakesh-10.jpg","/map/marrakesh-18.jpg"],
     "tour": 5
   },
