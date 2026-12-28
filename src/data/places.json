@@ -256,7 +256,7 @@
     "coordinates": [0.4065,40.3575],
     "countryCode": ["ESP","724"],
     "description": "Not much here besides the castle. Dope ass castle tho.",
-    "images": ["/map/peniscola-1.jpg","/map/peniscola-2.jpg","/map/peniscola-4.jpg","/map/peniscola-7.jpg","/map/peniscola-3.jpg","/map/peniscola-6.jpg"]
+    "images": ["/map/peniscola-1.jpg","/map/peniscola-4.jpg","/map/peniscola-7.jpg","/map/peniscola-3.jpg","/map/peniscola-6.jpg"]
   },
   {
     "id": 34,
@@ -313,8 +313,8 @@
     "coordinates": [-71.1278,43.834],
     "countryCode": ["USA","840"],
     "description": "7 week sleep away camp for 8 summers straight and an ongoing annual family reunion. \nMy appreciation for the outdoors stems from my time here.",
-    "images": ["/map/east-madison-nh-ridge.jpg"],
-    "captions": {"/map/east-madison-nh-ridge.jpg":"hey look it's me!"}
+    "images": ["/map/east-madison-nh-camp.jpg"],
+    "captions": {"/map/east-madison-nh-camp.jpg":"hey look it's me!"}
   },
   {
     "id": 14,

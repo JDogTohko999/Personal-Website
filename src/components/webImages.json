@@ -182,7 +182,6 @@
   "/map/granada-1.jpg": "/web/thumb/map/granada-1.jpg",
   "/map/cordoba-3.jpg": "/web/thumb/map/cordoba-3.jpg",
   "/map/cordoba-4.jpg": "/web/thumb/map/cordoba-4.jpg",
-  "/map/peniscola-2.jpg": "/web/thumb/map/peniscola-2.jpg",
   "/map/peniscola-3.jpg": "/web/thumb/map/peniscola-3.jpg",
   "/map/mallorca-2.jpg": "/web/thumb/map/mallorca-2.jpg",
   "/map/mallorca-3.jpg": "/web/thumb/map/mallorca-3.jpg",
@@ -218,7 +217,7 @@
   "/map/zahara-de-la-sierra-chess-poster.jpg": "/web/thumb/map/zahara-de-la-sierra-chess-poster.jpg",
   "/map/charlottesville-va-rotunda-costume.jpg": "/web/thumb/map/charlottesville-va-rotunda-costume.jpg",
   "/map/charlottesville-va-cavalier-selfie.jpg": "/web/thumb/map/charlottesville-va-cavalier-selfie.jpg",
-  "/map/east-madison-nh-ridge.jpg": "/web/thumb/map/east-madison-nh-ridge.jpg"
+  "/map/east-madison-nh-camp.jpg": "/web/thumb/map/east-madison-nh-camp.jpg"
  },
  "tiny": {
   "/jasoning/big backing.jpg": "/web/tiny/jasoning/big backing.jpg",
@@ -382,7 +381,6 @@
   "/map/granada-1.jpg": "/web/tiny/map/granada-1.jpg",
   "/map/cordoba-3.jpg": "/web/tiny/map/cordoba-3.jpg",
   "/map/cordoba-4.jpg": "/web/tiny/map/cordoba-4.jpg",
-  "/map/peniscola-2.jpg": "/web/tiny/map/peniscola-2.jpg",
   "/map/peniscola-3.jpg": "/web/tiny/map/peniscola-3.jpg",
   "/map/mallorca-2.jpg": "/web/tiny/map/mallorca-2.jpg",
   "/map/mallorca-3.jpg": "/web/tiny/map/mallorca-3.jpg",
@@ -418,6 +416,6 @@
   "/map/zahara-de-la-sierra-chess-poster.jpg": "/web/tiny/map/zahara-de-la-sierra-chess-poster.jpg",
   "/map/charlottesville-va-rotunda-costume.jpg": "/web/tiny/map/charlottesville-va-rotunda-costume.jpg",
   "/map/charlottesville-va-cavalier-selfie.jpg": "/web/tiny/map/charlottesville-va-cavalier-selfie.jpg",
-  "/map/east-madison-nh-ridge.jpg": "/web/tiny/map/east-madison-nh-ridge.jpg"
+  "/map/east-madison-nh-camp.jpg": "/web/tiny/map/east-madison-nh-camp.jpg"
  }
 }
