@@ -8,14 +8,14 @@ import SkyNav from './SkyNav.jsx';
     home   the photo is the page; the caption sits top-left in the sky (pages/Home.jsx).
     inner  the photo stays full screen behind the page (as on the home); the name and links sit in
            its sky, and an opaque haze sheet with one reading column scrolls over it (hung from
-           the left on wide screens so the hiker stays in view; centred below 1100px). Things is a wall
-           of pieces, so its sheet runs the full width.
+           the left on wide screens so the hiker stays in view; centred below 1100px). Things and
+           Places are walls of pieces, so their sheet runs the full width.
 */
 export default function Layout() {
   const { pathname, hash } = useLocation();
   const home = pathname === '/' || pathname.startsWith('/cache'); // the geocache opens over the home page
 
-  const wide = pathname.replace(/\/$/, '') === '/things';
+  const wide = ['/things', '/places'].includes(pathname.replace(/\/$/, ''));
 
   // New page: start at the top (unless the URL points at an anchor, e.g. a footnote).
   useEffect(() => {

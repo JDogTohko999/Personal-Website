@@ -1,13 +1,15 @@
 [
   {
-    "id": 1,
-    "name": "Wyckoff, NJ",
+    "id": 32,
+    "name": "Cambridge / Boston, MA",
     "lived": true,
-    "coordinates": [-74.1629,41.0068],
+    "coordinates": [-71.0942,42.3601],
     "countryCode": ["USA","840"],
-    "description": "I grew up my entire life here, a suburb of NYC.",
-    "images": [],
-    "tour": 2
+    "description": "Moved here Sept 2026 for my current job. I feel very lucky to have a couple of my best also relocate to Boston postgrad!",
+    "images": ["/map/cambridge-boston-ma-1.jpg","/map/cambridge-boston-ma-2.jpg","/map/cambridge-boston-ma-3.jpg","/map/cambridge-boston-ma-4.jpg","/map/cambridge-boston-ma-5.jpg","/map/cambridge-boston-ma-6.jpg"],
+    "captions": {"/map/cambridge-boston-ma-1.jpg":"S tier halloween costume"},
+    "home": true,
+    "tour": 1
   },
   {
     "id": 2,
@@ -15,8 +17,10 @@
     "lived": true,
     "coordinates": [-78.4767,38.0293],
     "countryCode": ["USA","840"],
-    "description": "Wahoowa!",
-    "images": []
+    "description": "Greatest college experience ever. Shoutout the Boomsticks.",
+    "images": ["/map/charlottesville-va-8.jpg","/map/charlottesville-va-4.jpg","/map/charlottesville-va-1.jpg","/map/charlottesville-va-14.jpg","/map/charlottesville-va-9.jpg","/map/charlottesville-va-10.jpg","/map/charlottesville-va-11.jpg","/map/charlottesville-va-13.jpg","/map/charlottesville-va-18.jpg","/map/charlottesville-va-24.jpg","/map/charlottesville-va-rotunda-costume.jpg","/map/charlottesville-va-cavalier-selfie.jpg"],
+    "captions": {"/map/charlottesville-va-1.jpg":"1st year W","/map/charlottesville-va-4.jpg":"2nd year W","/map/charlottesville-va-8.jpg":"3rd year W","/map/charlottesville-va-14.jpg":"Best CFL field rush... ever?? Was exhilarating and super dangerous (almost trampled a girl)."},
+    "twins": {"/map/charlottesville-va-14.jpg":{"youtube":"Lc8aprRz3j4","alt":"ESPN's video of the field rush after Virginia beat Florida State"}}
   },
   {
     "id": 3,
@@ -24,25 +28,36 @@
     "lived": true,
     "coordinates": [-0.3763,39.4699],
     "countryCode": ["ESP","724"],
-    "description": "I spent a semester abroad here with the two most amazing host parents, shoutout Elena and Enrique.",
-    "images": [],
+    "description": "I spent a semester abroad here with the two most amazing host parents.",
+    "images": ["/map/valencia-17.jpg","/map/valencia-5.jpg","/map/valencia-22.jpg","/map/valencia-6.jpg","/map/valencia-14.jpg","/map/valencia-20.jpg","/map/valencia-19.jpg","/map/valencia-10.jpg","/map/valencia-8.jpg","/map/valencia-23.jpg"],
     "tour": 4
   },
   {
-    "id": 4,
-    "name": "Sevilla",
-    "coordinates": [-5.9845,37.3891],
-    "countryCode": ["ESP","724"],
-    "description": "Visited twice, very pretty and fun.",
-    "images": []
+    "id": 1,
+    "name": "Wyckoff, NJ",
+    "lived": true,
+    "coordinates": [-74.1629,41.0068],
+    "countryCode": ["USA","840"],
+    "description": "Hometown",
+    "images": ["/map/wyckoff-nj-1.jpg","/map/wyckoff-nj-2.jpg"],
+    "tour": 2
   },
   {
-    "id": 5,
-    "name": "Madrid",
-    "coordinates": [-3.7038,40.4168],
-    "countryCode": ["ESP","724"],
-    "description": "Visited many times, got the vibe. I prefer other Spanish cities.",
-    "images": []
+    "id": 20,
+    "name": "Mt. Pleasant, SC",
+    "lived": true,
+    "coordinates": [-79.869,32.7935],
+    "countryCode": ["USA","840"],
+    "description": "Carpet bagged from NJ.",
+    "images": ["/map/mt-pleasant-sc-3.jpg","/map/mt-pleasant-sc-2.jpg","/map/mt-pleasant-sc-1.jpg"]
+  },
+  {
+    "id": 19,
+    "name": "Olympic Mountain Range",
+    "coordinates": [-123.5,47.8333],
+    "countryCode": ["USA","840"],
+    "description": "Month long NOLS backpacking trip. An incredibly formative trip. I'd rec everyone try something like this once in their life, no matter the stage of life.",
+    "images": ["/map/olympic-mountain-range-1.jpg","/map/olympic-mountain-range-3.jpg","/map/olympic-mountain-range-10.jpg","/map/olympic-mountain-range-4.jpg","/map/olympic-mountain-range-7.jpg","/map/olympic-mountain-range-14.jpg","/map/olympic-mountain-range-6.jpg","/map/olympic-mountain-range-16.jpg"]
   },
   {
     "id": 6,
@@ -50,34 +65,148 @@
     "lived": true,
     "coordinates": [-5.392,36.8406],
     "countryCode": ["ESP","724"],
-    "description": "2 month workaway summer '25.",
-    "images": []
+    "description": "2 month Workaway summer '25 with a friend. \nBig life changes happened here.",
+    "images": ["/map/zahara-de-la-sierra-9.jpg","/map/zahara-de-la-sierra-14.jpg","/map/zahara-de-la-sierra-1.jpg","/map/zahara-de-la-sierra-8.jpg","/map/zahara-de-la-sierra-15.jpg","/map/zahara-de-la-sierra-2.jpg","/map/zahara-de-la-sierra-4.jpg","/map/zahara-de-la-sierra-13.jpg","/map/zahara-de-la-sierra-10.jpg","/map/zahara-de-la-sierra-5.jpg","/map/zahara-de-la-sierra-6.jpg"],
+    "captions": {"/map/zahara-de-la-sierra-10.jpg":"It just so happened that there was an official chess tourney in my little town while I was there so I entered it and won a prize for most elo gained (went from unrated to 16 or 1700 lol). [Results](https://info64.org/v-abierto-de-ajedrez-clasico-sub-2200-villa-de-zahara). Awesome experience, and I got to learn just how gut wrenching it is to blunder a winning position."},
+    "behind": {"/map/zahara-de-la-sierra-10.jpg":{"src":"/map/zahara-de-la-sierra-chess-poster.jpg","alt":"Poster for the chess tournament in Zahara"}}
   },
   {
-    "id": 7,
-    "name": "London",
-    "coordinates": [-0.1276,51.5074],
-    "countryCode": ["GBR","826"],
-    "description": "Visited.",
-    "images": [],
-    "tour": 3
+    "id": 31,
+    "name": "SF/Berkeley",
+    "coordinates": [-122.35,37.82],
+    "countryCode": ["USA","840"],
+    "description": "Berkeley: Spent a week here in August 2026 for a workshop and conference. \nSan Francisco: Didn't actually explore, only did the Batteries to Bluffs hike shortly after sunset. \nI'll probably be back not too far in the future bunch.",
+    "images": ["/map/SF_hike1.JPG","/map/SF_hike2.jpg","/map/SF_hike3.jpg","/map/sf-berkeley-4.jpg"],
+    "tour": 8
   },
   {
-    "id": 8,
-    "name": "Marrakesh",
-    "coordinates": [-7.9811,31.6295],
-    "countryCode": ["MAR","504"],
-    "description": "Highlight of trip was playing soccer and rock paper scissors with local kids for an hour.",
-    "images": [],
-    "tour": 5
+    "id": 36,
+    "name": "Cádiz",
+    "coordinates": [-6.2886,36.5271],
+    "countryCode": ["ESP","724"],
+    "description": "Fun side quests here. (i got reprimanded by coast guard for climbing up there)",
+    "images": ["/map/cadiz-1.jpg"]
+  },
+  {
+    "id": 39,
+    "name": "NYC",
+    "coordinates": [-74.006,40.7128],
+    "countryCode": ["USA","840"],
+    "description": "I only started going once I was in college for some reason. \nI ♡ NYC",
+    "images": ["/map/nyc-1.jpg","/map/nyc-2.jpg"]
+  },
+  {
+    "id": 30,
+    "name": "Manuel Antonio",
+    "coordinates": [-84.137,9.392],
+    "countryCode": ["CRI","188"],
+    "description": "May 2026.",
+    "images": ["/map/manuel-antonio-2.jpg","/map/manuel-antonio-1.jpg","/map/manuel-antonio-3.jpg"]
+  },
+  {
+    "id": 29,
+    "name": "Monteverde",
+    "coordinates": [-84.826,10.301],
+    "countryCode": ["CRI","188"],
+    "description": "May 2026.",
+    "images": ["/map/monteverde-1.jpg"]
+  },
+  {
+    "id": 28,
+    "name": "La Fortuna",
+    "coordinates": [-84.6453,10.4706],
+    "countryCode": ["CRI","188"],
+    "description": "May 2026. Ate 2+ casados a day.",
+    "images": ["/map/la-fortuna-1.jpg"]
+  },
+  {
+    "id": 27,
+    "name": "Tikal & Flores",
+    "coordinates": [-89.8917,16.9286],
+    "countryCode": ["GTM","320"],
+    "description": "Spring break 2026. \nEl chucho se llama Scooby.",
+    "images": ["/map/tikal-flores-1.jpg","/map/tikal-flores-2.jpg","/map/tikal-flores-3.jpg","/map/tikal-flores-4.jpg","/map/tikal-flores-5.jpg","/map/tikal-flores-6.jpg"]
+  },
+  {
+    "id": 26,
+    "name": "Semuc Champey",
+    "coordinates": [-89.9667,15.5333],
+    "countryCode": ["GTM","320"],
+    "description": "Spring break 2026.",
+    "images": ["/map/semuc-champey-1.jpg","/map/semuc-champey-2.jpg","/map/semuc-champey-3.jpg","/map/semuc-champey-4.jpg","/map/semuc-champey-5.jpg"]
+  },
+  {
+    "id": 41,
+    "name": "Lake Atitlán",
+    "coordinates": [-91.19,14.69],
+    "countryCode": ["GTM","320"],
+    "description": "",
+    "images": ["/map/antigua-acatenango-lago-atitlan-11.jpg","/map/antigua-acatenango-lago-atitlan-12.jpg","/map/antigua-acatenango-lago-atitlan-7.jpg"]
+  },
+  {
+    "id": 25,
+    "name": "Antigua & Acatenango",
+    "coordinates": [-90.7339,14.5586],
+    "countryCode": ["GTM","320"],
+    "description": "Spring break 2026. Those little girls were such a fun nuisance.\nProbably my favorite 4 day stretch of traveling ever!? Volcano, lake, friends.",
+    "images": ["/map/antigua-acatenango-lago-atitlan-2.jpg","/map/antigua-acatenango-lago-atitlan-4.jpg","/map/antigua-acatenango-lago-atitlan-5.jpg","/map/antigua-acatenango-lago-atitlan-8.jpg","/map/antigua-acatenango-lago-atitlan-9.jpg","/map/antigua-acatenango-lago-atitlan-10.jpg","/map/antigua-acatenango-lago-atitlan-13.mp4"],
+    "tour": 7
+  },
+  {
+    "id": 4,
+    "name": "Sevilla",
+    "coordinates": [-5.9845,37.3891],
+    "countryCode": ["ESP","724"],
+    "description": "Visited in 2024 and 2025. Great architecture, vibes, and bread.",
+    "images": ["/map/sevilla-1.jpg","/map/sevilla-2.jpg"]
+  },
+  {
+    "id": 33,
+    "name": "Córdoba",
+    "coordinates": [-4.7794,37.8882],
+    "countryCode": ["ESP","724"],
+    "description": "Very chill vibes. Would be a great place to bum around and enjoy life for some time.",
+    "images": ["/map/cordoba-2.jpg","/map/cordoba-3.jpg","/map/cordoba-4.jpg","/map/cordoba-5.jpg","/map/cordoba-1.jpg"]
+  },
+  {
+    "id": 24,
+    "name": "Sedona, AZ",
+    "coordinates": [-111.761,34.8697],
+    "countryCode": ["USA","840"],
+    "description": "Spring break 2025.",
+    "images": ["/map/sedona-az-3.jpg","/map/sedona-az-4.jpg","/map/sedona-az-7.jpg","/map/sedona-az-10.jpg"]
+  },
+  {
+    "id": 23,
+    "name": "Zion National Park, UT",
+    "coordinates": [-113.0263,37.2982],
+    "countryCode": ["USA","840"],
+    "description": "Spring break 2025.",
+    "images": ["/map/zion-national-park-ut-1.jpg","/map/zion-national-park-ut-4.jpg","/map/zion-national-park-ut-6.jpg","/map/zion-national-park-ut-7.jpg"]
+  },
+  {
+    "id": 22,
+    "name": "Grand Canyon, AZ",
+    "coordinates": [-112.1401,36.0544],
+    "countryCode": ["USA","840"],
+    "description": "Spring break 2025.",
+    "images": ["/map/grand-canyon-az-2.jpg","/map/grand-canyon-az-3.jpg","/map/grand-canyon-az-4.jpg"]
+  },
+  {
+    "id": 21,
+    "name": "Paris",
+    "coordinates": [2.3522,48.8566],
+    "countryCode": ["FRA","250"],
+    "description": "Befriended some of the most interesting people I've ever met. Awesome first time solo travelling.",
+    "images": ["/map/paris-1.jpg","/map/paris-4.jpg","/map/paris-5.jpg","/map/paris-2.jpg","/map/paris-6.jpg","/map/paris-3.jpg"]
   },
   {
     "id": 9,
     "name": "Annecy",
     "coordinates": [6.1293,45.8992],
     "countryCode": ["FRA","250"],
-    "description": "Beautiful town and awesome hiking.",
-    "images": []
+    "description": "Beautiful town and awesome hiking. Wonderful colors.",
+    "images": ["/map/annecy-1.jpg","/map/annecy-3.jpg","/map/annecy-4.jpg","/map/annecy-2.jpg"]
   },
   {
     "id": 10,
@@ -85,23 +214,7 @@
     "coordinates": [6.1432,46.2044],
     "countryCode": ["CHE","756"],
     "description": "Spent just a day here. Super cool (especially the lake), but everything was so expensive.",
-    "images": []
-  },
-  {
-    "id": 11,
-    "name": "Rome",
-    "coordinates": [12.4964,41.9028],
-    "countryCode": ["ITA","380"],
-    "description": "Fun trip with big group.",
-    "images": []
-  },
-  {
-    "id": 12,
-    "name": "Florence",
-    "coordinates": [11.2558,43.7696],
-    "countryCode": ["ITA","380"],
-    "description": "Didn't plan anything, wandered around with a friend. Still fun.",
-    "images": []
+    "images": ["/map/geneva-1.jpg","/map/geneva-2.jpg","/map/geneva-3.jpg"]
   },
   {
     "id": 13,
@@ -109,6 +222,96 @@
     "coordinates": [4.9041,52.3676],
     "countryCode": ["NLD","528"],
     "description": "Had a local show us around, avoided touristy things for better or for worse.",
+    "images": ["/map/amsterdam-3.jpg","/map/amsterdam-5.jpg","/map/amsterdam-6.jpg","/map/amsterdam-8.jpg"]
+  },
+  {
+    "id": 7,
+    "name": "London",
+    "coordinates": [-0.1276,51.5074],
+    "countryCode": ["GBR","826"],
+    "description": "Last stop of a long trip so I was a bit too exhausted to fully enjoy it I think.",
+    "images": ["/map/london-1.jpg","/map/london-3.jpg","/map/london-4.jpg"],
+    "tour": 3
+  },
+  {
+    "id": 11,
+    "name": "Rome",
+    "coordinates": [12.4964,41.9028],
+    "countryCode": ["ITA","380"],
+    "description": "Fun trip with big group. Easter in the Vatican!?",
+    "images": ["/map/rome-2.jpg","/map/rome-1.jpg"]
+  },
+  {
+    "id": 12,
+    "name": "Florence",
+    "coordinates": [11.2558,43.7696],
+    "countryCode": ["ITA","380"],
+    "description": "Planned literally nothing and wandered around with a friend. Still fun.",
+    "images": ["/map/florence-1.jpg","/map/florence-2.jpg","/map/florence-3.jpg"]
+  },
+  {
+    "id": 37,
+    "name": "Peñíscola",
+    "coordinates": [0.4065,40.3575],
+    "countryCode": ["ESP","724"],
+    "description": "Not much here besides the castle. Dope ass castle tho.",
+    "images": ["/map/peniscola-1.jpg","/map/peniscola-2.jpg","/map/peniscola-4.jpg","/map/peniscola-7.jpg","/map/peniscola-3.jpg","/map/peniscola-6.jpg"]
+  },
+  {
+    "id": 34,
+    "name": "Málaga",
+    "coordinates": [-4.4214,36.7213],
+    "countryCode": ["ESP","724"],
+    "description": "",
+    "images": ["/map/malaga-1.jpg","/map/malaga-2.jpg","/map/malaga-5.jpg","/map/malaga-6.jpg"]
+  },
+  {
+    "id": 35,
+    "name": "Granada",
+    "coordinates": [-3.5986,37.1773],
+    "countryCode": ["ESP","724"],
+    "description": "Memories of beautiful views, music, and architecture.",
+    "images": ["/map/granada-1.jpg","/map/granada-2.jpg","/map/granada-3.jpg"]
+  },
+  {
+    "id": 8,
+    "name": "Marrakesh",
+    "coordinates": [-7.9811,31.6295],
+    "countryCode": ["MAR","504"],
+    "description": "Highlight of trip was playing soccer and rock paper scissors with local kids for an hour. Desert was cool but somehow felt very touristy/exploitative.",
+    "images": ["/map/marrakesh-3.jpg","/map/marrakesh-17.jpg","/map/marrakesh-4.jpg","/map/marrakesh-1.jpg","/map/marrakesh-10.jpg","/map/marrakesh-18.jpg"],
+    "tour": 5
+  },
+  {
+    "id": 38,
+    "name": "Mallorca",
+    "coordinates": [2.9956,39.6213],
+    "countryCode": ["ESP","724"],
+    "description": "Started my enamorment with small islands.",
+    "images": ["/map/mallorca-2.jpg","/map/mallorca-3.jpg"]
+  },
+  {
+    "id": 5,
+    "name": "Madrid",
+    "coordinates": [-3.7038,40.4168],
+    "countryCode": ["ESP","724"],
+    "description": "Visited many times, got the vibe. I prefer other cities in Spain.",
+    "images": ["/map/madrid-1.jpg","/map/madrid-2.jpg","/map/madrid-3.jpg","/map/madrid-4.jpg"]
+  },
+  {
+    "id": 40,
+    "name": "NH section of AT",
+    "coordinates": [-71.6445,44.1607],
+    "countryCode": ["USA","840"],
+    "description": "Thru-hiked NH AT summer before college with 2 friends.",
+    "images": ["/map/nh-section-of-at-2.jpg","/map/nh-section-of-at-6.jpg","/map/nh-section-of-at-1.jpg","/map/nh-section-of-at-3.jpg","/map/nh-section-of-at-5.jpg","/map/nh-section-of-at-4.jpg"]
+  },
+  {
+    "id": 18,
+    "name": "East Madison, NH",
+    "coordinates": [-71.1278,43.834],
+    "countryCode": ["USA","840"],
+    "description": "7 week sleep away camp for 8 summers straight and an ongoing annual family reunion. \nMy appreciation for the outdoors stems from my time here.",
     "images": []
   },
   {
@@ -116,7 +319,7 @@
     "name": "Kingston",
     "coordinates": [-76.7936,17.9714],
     "countryCode": ["JAM","388"],
-    "description": "Family vacations.",
+    "description": "Family vacation at a resort. I hope to actually explore Jamaica someday.",
     "images": [],
     "tour": 6
   },
@@ -125,7 +328,7 @@
     "name": "Punta Cana",
     "coordinates": [-68.4055,18.5601],
     "countryCode": ["DOM","214"],
-    "description": "Family vacation.",
+    "description": "Family vacation at a resort when I was young.",
     "images": []
   },
   {
@@ -133,7 +336,7 @@
     "name": "Cancun",
     "coordinates": [-86.8475,21.1619],
     "countryCode": ["MEX","484"],
-    "description": "Family Vacations.",
+    "description": "Vacation with family friends at a resort.",
     "images": []
   },
   {
@@ -141,133 +344,7 @@
     "name": "Montreal",
     "coordinates": [-73.5673,45.5017],
     "countryCode": ["CAN","124"],
-    "description": "Visit 2nd cousins.",
+    "description": "Visited relatives. Barely remember this.",
     "images": []
-  },
-  {
-    "id": 18,
-    "name": "East Madison, NH",
-    "coordinates": [-71.1278,43.834],
-    "countryCode": ["USA","840"],
-    "description": "7 week sleepaway camp for 8 summers straight.",
-    "images": []
-  },
-  {
-    "id": 19,
-    "name": "Olympic Mountain Range",
-    "coordinates": [-123.5,47.8333],
-    "countryCode": ["USA","840"],
-    "description": "Month long NOLS backpacking trip.",
-    "images": []
-  },
-  {
-    "id": 20,
-    "name": "Mt. Pleasant, SC",
-    "lived": true,
-    "coordinates": [-79.869,32.7935],
-    "countryCode": ["USA","840"],
-    "description": "Parents moved south from NJ in late 2025!",
-    "images": []
-  },
-  {
-    "id": 21,
-    "name": "Paris",
-    "coordinates": [2.3522,48.8566],
-    "countryCode": ["FRA","250"],
-    "description": "Befriended some of the most interesting people I've met, awesome first time solo travelling.",
-    "images": []
-  },
-  {
-    "id": 22,
-    "name": "Grand Canyon, AZ",
-    "coordinates": [-112.1401,36.0544],
-    "countryCode": ["USA","840"],
-    "description": "Spring break 2025.",
-    "images": []
-  },
-  {
-    "id": 23,
-    "name": "Zion National Park, UT",
-    "coordinates": [-113.0263,37.2982],
-    "countryCode": ["USA","840"],
-    "description": "Spring break 2025.",
-    "images": []
-  },
-  {
-    "id": 24,
-    "name": "Sedona, AZ",
-    "coordinates": [-111.761,34.8697],
-    "countryCode": ["USA","840"],
-    "description": "Spring break 2025.",
-    "images": []
-  },
-  {
-    "id": 25,
-    "name": "Antigua, Acatenango & Lago Atitlán",
-    "coordinates": [-90.7339,14.5586],
-    "countryCode": ["GTM","320"],
-    "description": "Spring break 2026.",
-    "images": [],
-    "tour": 7
-  },
-  {
-    "id": 26,
-    "name": "Semuc Champey",
-    "coordinates": [-89.9667,15.5333],
-    "countryCode": ["GTM","320"],
-    "description": "Spring break 2026.",
-    "images": []
-  },
-  {
-    "id": 27,
-    "name": "Tikal & Flores",
-    "coordinates": [-89.8917,16.9286],
-    "countryCode": ["GTM","320"],
-    "description": "Spring break 2026.",
-    "images": []
-  },
-  {
-    "id": 28,
-    "name": "La Fortuna",
-    "coordinates": [-84.6453,10.4706],
-    "countryCode": ["CRI","188"],
-    "description": "May 2026.",
-    "images": []
-  },
-  {
-    "id": 29,
-    "name": "Monteverde",
-    "coordinates": [-84.826,10.301],
-    "countryCode": ["CRI","188"],
-    "description": "May 2026.",
-    "images": []
-  },
-  {
-    "id": 30,
-    "name": "Manuel Antonio",
-    "coordinates": [-84.137,9.392],
-    "countryCode": ["CRI","188"],
-    "description": "May 2026.",
-    "images": []
-  },
-  {
-    "id": 31,
-    "name": "SF/Berkeley",
-    "coordinates": [-122.35,37.82],
-    "countryCode": ["USA","840"],
-    "description": "Berkeley: Spent a week here in August 2026 for a workshop and conference, met a lot of young AIS folks! San Francisco: Didn't actually explore, only did the Batteries to Bluffs hike shortly after sunset.",
-    "images": ["/map/SF_hike1.JPG","/map/SF_hike2.jpg","/map/SF_hike3.jpg"],
-    "tour": 8
-  },
-  {
-    "id": 32,
-    "name": "Cambridge / Boston, MA",
-    "lived": true,
-    "coordinates": [-71.0942,42.3601],
-    "countryCode": ["USA","840"],
-    "description": "Moved here Sept 2026 for AI safety field-building.",
-    "images": [],
-    "home": true,
-    "tour": 1
   }
 ]

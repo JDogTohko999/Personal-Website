@@ -168,6 +168,12 @@ export function placesApi(root) {
             const next = [...new Set(change.images)].filter((src) => place.images.includes(src));
             dropped.push(...place.images.filter((src) => !next.includes(src)));
             place.images = next;
+            // A caption, a picture tucked behind and a joined video go with their photo.
+            for (const key of ['captions', 'behind', 'twins']) {
+              if (!place[key]) continue;
+              place[key] = Object.fromEntries(Object.entries(place[key]).filter(([src]) => next.includes(src)));
+              if (!Object.keys(place[key]).length) delete place[key];
+            }
           }
           await write(data, print(places));
           for (const src of dropped) if (!places.some((p) => p.images.includes(src))) await dropPhoto(src);

@@ -74,7 +74,7 @@ export function Viewer({ item, onClose }) {
         {item.type === 'travels' && <TourGlobe aspect="1" frame={false} showCaption={false} showControls={false} />}
         <p className="mm-credit"><span>{item.title}</span><span>{item.by}</span></p>
         <p className="mm-credit">
-          {item.type === 'travels' ? <Link to="/travels" onClick={onClose}>open places</Link> : <span />}
+          {item.type === 'travels' ? <Link to="/places" onClick={onClose}>open places</Link> : <span />}
           <button type="button" className="word" ref={close} onClick={onClose}>close</button>
         </p>
       </div>

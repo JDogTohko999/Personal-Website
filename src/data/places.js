@@ -9,7 +9,7 @@ import places from './places.json';
 //   To drop a stop, delete its `tour` line (or set `tour: false`). To add one, give it a number.
 //   The caption shows the place's `name` and `description`.
 //   Current tour: Cambridge (home) -> Wyckoff -> London -> Valencia -> Marrakesh -> Kingston
-//                 -> Antigua/Atitlan -> the Bay -> back to Cambridge.
+//                 -> Antigua -> the Bay -> back to Cambridge.
 //
 // Exports:
 //   geoUrl               TopoJSON of world countries (world-atlas 110m) for react-simple-maps.
@@ -32,6 +32,8 @@ export const geoUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m
 
 // VISITED places only (with markers and popups). They live in places.json so the editor at
 // /places/edit (dev server only, server/places.js) can write to them; editing the file by hand works too.
+// The file's order is the order on the Places wall: where Jason has lived first, in the order given (Dec 2026), then
+// newest first by each place's latest photo, and the ones without photos last.
 export const cities = places;
 
 // Countries for going soon and bucket list

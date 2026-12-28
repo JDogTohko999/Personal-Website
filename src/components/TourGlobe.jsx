@@ -42,6 +42,8 @@ import { copyCam, evalPlan, makePlan, nearestNext, targetIndex } from './tourMot
  *                                      (Name kept from the version that stopped.)
  * @param {function} onPick             (place) when a pin is clicked/tapped (not on drags).
  * @param {number}   selectedId         Fly to this place and stay; null resumes the tour.
+ * @param {object}   look               A place to turn to and name without zooming or picking it (e.g. the
+ *                                      cover under the cursor elsewhere on the page); null lets go.
  * @param {function} onZoomed           (boolean) when the globe goes in from, or back to, its whole view.
  * @param {number}   homeId             The place a reduced-motion tour sits on (default: the `home: true` place).
  * @param {boolean}  reducedMotion      Override prefers-reduced-motion (true/false); default follows it.
@@ -194,6 +196,7 @@ const TourGlobe = forwardRef(function TourGlobe(
     onPick,
     onZoomed,
     selectedId = null,
+    look = null,
     homeId = homePlace?.id,
     reducedMotion,
     className = '',
@@ -213,7 +216,7 @@ const TourGlobe = forwardRef(function TourGlobe(
   const [failed, setFailed] = useState(false);
 
   const propsRef = useRef({});
-  propsRef.current = { tour, places, tourPlaces, legMs, flyMs, zoomIn, maxZoom, interactive, zoomable, onStop, onPick, onZoomed, homeId, frame };
+  propsRef.current = { tour, places, tourPlaces, legMs, flyMs, zoomIn, maxZoom, interactive, zoomable, onStop, onPick, onZoomed, homeId, frame, look };
 
   const home = places.find((p) => p.id === homeId) || tourPlaces[0] || places[0];
 
@@ -665,6 +668,23 @@ const TourGlobe = forwardRef(function TourGlobe(
       const dt = clamp(raw, 0, 60);                 // physics (inertia, speed easing)
       const tdt = raw > 200 ? 1000 / 60 : raw;       // tour clock: a long gap never jumps the camera
       const p = propsRef.current;
+
+      if (p.look !== st.looking) {
+        if (st.hover === st.looking) st.hover = null;
+        st.looking = p.look;
+        if (p.look) { st.hover = p.look; st.plan = null; st.zoom = null; st.vel = [0, 0]; }
+        st.pinsDirty = true;
+      }
+      if (p.look && !st.drag && !st.pinch) {
+        const [lon, lat] = p.look.coordinates;
+        const dx = ((lon - st.cam.lon + 540) % 360) - 180;
+        const dy = clamp(lat, -MAX_TILT, MAX_TILT) - st.cam.lat;
+        const f = st.reduced || Math.abs(dx) + Math.abs(dy) < 0.02 ? 1 : 1 - Math.exp(-dt / 170);
+        st.cam.lon += dx * f;
+        st.cam.lat += dy * f;
+        st.manual = true;
+        st.resumeAt = now + HOVER_RESUME_MS;
+      }
 
       // The wheel sets a zoom to ease towards, turning the globe to keep what's under the cursor there.
       if (st.zoom && (!st.manual || st.drag || st.pinch)) st.zoom = null;

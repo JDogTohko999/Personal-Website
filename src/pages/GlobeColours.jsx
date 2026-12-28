@@ -3,7 +3,7 @@ import TourGlobe from '../components/TourGlobe.jsx';
 import useTitle from '../lib/useTitle.js';
 
 /*
-  Review page (not in the nav): the Travels globe in a few colourings, starting from what /travels
+  Review page (not in the nav): the Travels globe in a few colourings, starting from what /places
   uses now, with the green that fills visited countries moved to a city glow instead (glow mode:
   --globe-glow). Each variant just overrides the globe's CSS colour tokens on a wrapper.
   ?v=G1 shows one variant; the globe holds still on home (reduced motion) so they compare.

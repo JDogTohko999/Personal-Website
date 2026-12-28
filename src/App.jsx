@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
 import Me from './pages/Me.jsx';
@@ -12,7 +12,8 @@ import Things from './pages/Things.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 // The map page pulls in d3-geo + topojson; keep it out of the main bundle.
-const MapPage = lazy(() => import('./pages/MapPage.jsx'));
+const PlacesWall = lazy(() => import('./pages/PlacesWall.jsx'));
+const MapPage = import.meta.env.DEV ? lazy(() => import('./pages/MapPage.jsx')) : null; // the big globe, kept as a backup
 const FlatPlaces = import.meta.env.DEV ? lazy(() => import('./pages/Places.jsx')) : null; // the flat map, kept as a backup
 const PlacesEdit = import.meta.env.DEV ? lazy(() => import('./pages/PlacesEdit.jsx')) : null;
 // Pages kept only on Jason's computer (src/local, not in git): places.x.jsx opens at /places/x.
@@ -23,6 +24,8 @@ const GlobeColours = import.meta.env.DEV ? lazy(() => import('./pages/GlobeColou
 const FontChoices = import.meta.env.DEV ? lazy(() => import('./pages/FontChoices.jsx')) : null;
 const MiscMocks = import.meta.env.DEV ? lazy(() => import('./mocks/misc/MiscMocks.jsx')) : null;
 const HighlightChoices = import.meta.env.DEV ? lazy(() => import('./pages/HighlightChoices.jsx')) : null;
+
+const ToPlaces = () => <Navigate to={{ pathname: '/places', search: useLocation().search }} replace />;
 
 export default function App() {
   return (
@@ -45,20 +48,11 @@ export default function App() {
         <Route path="/now" element={<Now />} />
         <Route path="/now/bonus" element={<Now />} />
         <Route path="/things" element={<Things />} />
-        {/* "places" is the nav word (/travels); /places and /map stay as aliases. */}
-        {['/travels', '/places', '/map'].map((path) => (
-          <Route
-            key={path}
-            path={path}
-            element={
-              <Suspense fallback={<p className="quiet">Loading the map…</p>}>
-                <MapPage />
-              </Suspense>
-            }
-          />
-        ))}
+        <Route path="/places" element={<Suspense fallback={<p className="quiet">Loading the map…</p>}><PlacesWall /></Suspense>} />
+        {/* The page's old addresses: links to them still land on /places, on the same place. */}
+        {['/travels', '/map'].map((path) => <Route key={path} path={path} element={<ToPlaces />} />)}
         {import.meta.env.DEV && <Route path="/places/flat" element={<Suspense fallback={<p className="quiet">Loading the map…</p>}><FlatPlaces /></Suspense>} />}
-        {import.meta.env.DEV && <Route path="/places/globe" element={<Navigate to="/travels" replace />} />}
+        {import.meta.env.DEV && <Route path="/places/globe" element={<Suspense fallback={<p className="quiet">Loading the map…</p>}><MapPage /></Suspense>} />}
         {/* Review page for the map colours (not in the nav). */}
         {/* Colour review pages: dev server only, not on the live site. */}
         {import.meta.env.DEV && <Route path="/zoom-prototype" element={<Navigate to="/?outline" replace />} />}

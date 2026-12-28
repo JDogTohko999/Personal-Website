@@ -5,7 +5,7 @@ import React from 'react';
 function Mark({ look, lived }) {
   const fill = lived ? 'var(--globe-pin-home)' : 'var(--globe-pin)';
   return (
-    <svg viewBox="-12 -12 24 24" aria-hidden="true">
+    <svg className={look === 'pins' ? undefined : 'map-key-dot'} viewBox={look === 'pins' ? '-12 -12 24 24' : '-6 -6 12 12'} aria-hidden="true">
       {look === 'hue' && lived && (
         <>
           <radialGradient id="key-glow">

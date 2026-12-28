@@ -29,7 +29,7 @@ function Piece({ item, open }) {
     return (
       <figure className="mh-globe">
         <TourGlobe aspect="1" zoomIn={1} frame={false} showCaption={false} showControls={false} />
-        <figcaption><Link className="mg-title" to="/travels">{item.title}</Link><span className="mg-by">{item.by}</span></figcaption>
+        <figcaption><Link className="mg-title" to="/places">{item.title}</Link><span className="mg-by">{item.by}</span></figcaption>
       </figure>
     );
   }

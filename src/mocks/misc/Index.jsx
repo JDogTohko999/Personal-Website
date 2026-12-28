@@ -40,7 +40,7 @@ function Line({ item, on, show, inline }) {
           <span className="mi-by">{travels ? cities.slice(0, 5).map((c) => c.name.split(',')[0]).join(', ') + '…' : item.by}</span>
         </span>
       </button>
-      {travels && <Link className="mi-go" to="/travels">open places</Link>}
+      {travels && <Link className="mi-go" to="/places">open places</Link>}
       {inline && on && <Preview item={item} />}
     </li>
   );

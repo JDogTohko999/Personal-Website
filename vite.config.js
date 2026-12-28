@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
@@ -36,7 +36,7 @@ const placesEditor = {
   async configureServer(server) {
     server.middlewares.use("/api/places", placesApi(fileURLToPath(new URL(".", import.meta.url))));
     const local = new URL("src/local/server.js", import.meta.url);
-    if (existsSync(local)) (await import(local.href)).default(server);
+    if (existsSync(local)) (await import(`${local.href}?v=${statSync(local).mtimeMs}`)).default(server); // ?v: a restart picks up changes
   },
 };
 

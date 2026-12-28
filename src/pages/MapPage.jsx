@@ -3,12 +3,14 @@ import { Link, useSearchParams } from 'react-router-dom';
 import TourGlobe from '../components/TourGlobe.jsx';
 import MapKey from '../components/MapKey.jsx';
 import Photos from '../components/Photos.jsx';
+import PlaceName from '../components/PlaceName.jsx';
 import { cities } from '../data/places.js';
 import { placesByCountry } from '../lib/geo.js';
 import useTitle from '../lib/useTitle.js';
 
 /*
-  /places (nav: "places", at /travels). A globe to turn by hand; under it, the picked place with what
+  The Places page before the wall of covers (PlacesWall.jsx), kept as a backup at /places/globe (dev server
+  only). To switch back, point the /places route in App.jsx here. A globe to turn by hand; under it, the picked place with what
   Jason wrote and its photos; then every place, grouped by country. Picking a word or a dot sets
   ?place=<id> and turns the globe there. Nothing moves on its own: Jason dropped the tour (Dec 2026).
   ?motion=reduce forces the reduced-motion path. The flat map is kept in Places.jsx (/places/flat, dev).
@@ -42,10 +44,10 @@ export default function MapPage() {
   return (
     <>
       <h1 className="page-title" style={{ marginBottom: '0.5rem' }}>Places</h1>
-      <p className="travels-note">In progress, more info to be added soon.</p>
       {import.meta.env.DEV && (
         <p className="map-controls map-trying">
           <span>only on your Mac:</span>
+          <Link to="/places">wall</Link>
           <Link to="/places/flat">flat map</Link>
           <Link to={selected ? `/places/edit?place=${selected.id}` : '/places/edit'}>add info and photos</Link>
         </p>
@@ -72,8 +74,8 @@ export default function MapPage() {
           </p>
           {selected && (
             <div className="map-shown">
-              <h2 className="map-place">{selected.name}</h2>
-              {selected.description.split(/\n+/).map((p, i) => <p key={i} className="map-text">{p}</p>)}
+              <PlaceName place={selected} />
+              {selected.description.split(/\n+/).filter(Boolean).map((p, i) => <p key={i} className="map-text">{p}</p>)}
               {selected.images.length > 0 && <Photos key={selected.id} images={selected.images} alt={selected.name} />}
             </div>
           )}
