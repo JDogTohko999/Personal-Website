@@ -525,33 +525,13 @@ html[data-page='inner'] body { background: var(--sky); }
 .about-text { flex: 1; min-width: 0; }
 .about-text p { margin: 0 0 1rem; }
 .about-text .about-bio { margin-bottom: 2.8rem; } /* the usual gap plus one blank line */
-/* After the first spin: the bio fades in, then the list and its line soon after. */
-.about-rest { pointer-events: none; }
-.about-rest > * { opacity: 0; transition: opacity 1.8s 1.2s ease; }
-.about-rest > .about-bio { transition-delay: 0.3s; }
-.about-rest.is-in, .about-rest:focus-within { pointer-events: auto; }
-.about-rest.is-in > *, .about-rest:focus-within > * { opacity: 1; } /* tabbing into it shows it early */
-.about { container: about / inline-size; }
-.about-hello span { display: block; white-space: nowrap; }
-.about-hello > span:first-child { margin-bottom: 1rem; } /* the usual gap between paragraphs, after "Hi!" */
-.about-text .about-hello-end { position: relative; display: flex; }
-.hello-arrow { pointer-events: none; }
-.hello-arrow svg { display: block; overflow: visible; fill: none; stroke: var(--link); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.about-text .hello-arrow { position: absolute; left: calc(100% - 3.6px); top: 1.08rem; } /* starts on the period */
-.about-text .hello-arrow-near, .about-text .hello-arrow-down { display: none; }
-.about-text .hello-arrow-far { position: static; flex: 1; min-width: 0; margin: 1.08rem -1.1rem -1.08rem -3.6px; } /* fills the space up to the photo */
-@container about (min-width: 38.75rem) { /* the line fits on one row beside the photo */
-  .about-text .about-hello { white-space: nowrap; }
-  .about-hello > span:not(:first-child), .about-text .about-hello-end { display: inline-block; }
-  .about-text .hello-arrow-far { display: none; }
-  .about-text .hello-arrow-near { display: block; }
-}
-/* Drawn at a steady hand, then the head flicked on. */
-.hello-line, .hello-head { stroke-dasharray: 1 2; }
-.hello-line { animation: hello-draw 1.08s 1.4s cubic-bezier(0.45, 0.05, 0.4, 1) backwards; }
-.hello-head { animation: hello-draw 0.22s 2.48s ease-out backwards; }
-@keyframes hello-draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) { .hello-line, .hello-head { animation: none; } }
+.about-hello { text-wrap: balance; }
+.about-hello span { display: block; margin-bottom: 1rem; } /* "Hi!" on its own line, the usual gap between paragraphs after it */
+/* The bio comes in 0.2s after the page opens, then the list and its line 0.2s after that. */
+.about-rest > * { animation: about-in 1.2s 0.4s ease backwards; }
+.about-rest > .about-bio { animation-delay: 0.2s; }
+@keyframes about-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .about-rest > * { animation: none; } }
 .tele { display: inline; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .tele:hover { color: var(--link-hover); }
 .tele-more { outline: none; animation: tele-in 0.7s ease; }
@@ -605,15 +585,12 @@ html[data-page='inner'] body { background: var(--sky); }
 /* "spin" is underlined so it reads as clickable (the arrows stay plain) */
 .jasoning-steps .jasoning-spin { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .jasoning-steps .jasoning-spin:hover:not(:disabled) { text-decoration: underline; }
-/* Phones: the photo goes right under the hello, so an arrow can point at it, a little wider. */
+/* Phones: the photo goes right under the hello, a little wider. */
 @media (max-width: 40rem) {
   .about { flex-direction: column; align-items: stretch; gap: 0; }
   .about-text { display: contents; }
   .about-text > * { order: 2; }
-  .about-text > .about-hello { order: 0; margin-bottom: 4rem; } /* room for the arrow */
-  .about-text .about-hello-end { width: max-content; }
-  .about-text .hello-arrow-far { display: none; }
-  .about-text .hello-arrow-down { display: block; }
+  .about-text > .about-hello { order: 0; }
   .jasoning { order: 1; width: min(17rem, 100%); align-self: center; margin: 0 0 1.5rem; }
 }
 

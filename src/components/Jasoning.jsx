@@ -13,16 +13,14 @@ import { thumb } from './webImage.js';
     ← / →          slide one word along the reel (~420ms): the buttons, or the arrow keys. Only
                    twice per spin (Jason): after two steps both arrows lock until the next spin.
   The word itself isn't clickable (no list of all of them): you spin and step to see more.
-  It spins once by itself: 0.1s after the hello's arrow (pages/Me.jsx) reaches the photo, about
-  2.8s after the page opens. The first spin lands on one of the
+  It spins once by itself about a second after the page opens. The first spin lands on one of the
   openers; after that every word lands once before any repeats. The canvassing clip plays as a
   real muted, looping video.
 */
 const N = JASONINGS.length;
 const SPIN_MS = 2000;
 const NUDGE_MS = 420;
-const AFTER_ARROW_MS = 100;
-const AUTO_SPIN_MS = 4500; // only if the arrow never says it's done
+const AUTO_SPIN_MS = 1000;
 const EASE = 'cubic-bezier(.16, .68, .26, 1)';
 const NUDGE_EASE = 'cubic-bezier(.22, .61, .36, 1)';
 const PAD = 2; // words parked either side so the reel never shows empty space
@@ -53,7 +51,7 @@ function keyIsFree(e) {
   return !document.querySelector('.lightbox');
 }
 
-const Jasoning = forwardRef(function Jasoning({ onLand }, ref) { // onLand: called each time the reel comes to rest
+const Jasoning = forwardRef(function Jasoning(_props, ref) {
   const [i, setI] = useState(startIndex);
   // Arrow steps per spin (Jason: two). Counts steps taken since the last spin.
   const [steps, setSteps] = useState(0);
@@ -107,7 +105,6 @@ const Jasoning = forwardRef(function Jasoning({ onLand }, ref) { // onLand: call
     }
   }, [spinning, spin]);
   useImperativeHandle(ref, () => ({
-    arrowLanded() { openIn(AFTER_ARROW_MS); },
     spinTo(label) {
       // Bring the photo into view first if it's off screen (phones: it sits under the text).
       const r = figRef.current?.getBoundingClientRect();
@@ -144,21 +141,15 @@ const Jasoning = forwardRef(function Jasoning({ onLand }, ref) { // onLand: call
       if (m) { setCenter(m.to); setI(reel[m.to]); }
       return null;
     });
-    onLand?.();
-  }, [reel, onLand]);
+  }, [reel]);
 
-  // Spin once on arrival, when the arrow has landed.
+  // Spin once on arrival, after a short pause.
   const spinRef = useRef(spinOnce);
   spinRef.current = spinOnce;
-  const openTimer = useRef(0);
-  const openIn = (ms) => {
-    clearTimeout(openTimer.current);
-    openTimer.current = setTimeout(() => { if (spins.current === 0) spinRef.current?.(); }, ms);
-  };
   useEffect(() => {
     if (reduceMotion()) return undefined;
-    openIn(AUTO_SPIN_MS);
-    return () => clearTimeout(openTimer.current);
+    const t = setTimeout(() => { if (spins.current === 0) spinRef.current?.(); }, AUTO_SPIN_MS);
+    return () => clearTimeout(t);
   }, []);
 
   useEffect(() => {
